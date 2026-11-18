@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Web page CSS -->
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Simple lightbox CSS -->
+    <link rel="stylesheet" href="css/simple-lightbox.css" />
+
+    <!-- Favicons -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/icons/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/icons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/icons/favicon-16x16.png"
+    />
+	
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <title>UniVoyage Welcome Page</title>
+  </head>
+  <body>
+    <nav> 
+		<a href="#" class="logo">
+			<h1>
+				<span class="uni">Uni</span><span class="voyage">Voyage</span>
+			</h1>
+		</a>
+		
+		<ul id="nav-menu">
+			<li class="nav item">
+				<a href="course_equivalency" class="nav-link" id="nav-link">
+					Course Equivalency
+				</a>
+			</li>
+			<li class="nav item">
+				<a href="about_us" class="nav-link" id="nav-link">
+					About Us
+				</a>
+			</li>
+			<li class="nav item">
+				<a href="discussion" class="nav-link" id="nav-link">
+					Discussion
+				</a>
+			</li>
+			<li class="nav item">
+				<a href="map" class="nav-link" id="nav-link">
+					Map
+				</a>
+			</li>
+			<li class="nav item">
+				<a href="my_profile" class="nav-link" id="nav-link">
+					My Profile
+				</a>
+			</li>
+		</ul>
+		
+		<div class="hamburger" id="hamburger">
+			<span class="row"></span>
+			<span class="row"></span>
+			<span class="row"></span>
+		</div>
+	</nav>
+
+    <!-- Dark/light theme switcher -->
+
+    <!-- Bars -->
+
+    <!-- Hero section -->
+	<section class="hero">
+		<video autoplay muted loop poster disablePictureInPicture class="background-video">
+			<source src="media/background.mp4" type="video/mp4">
+				Your browser does not support the video tag.
+		</video>
+		
+		<div class="intro">
+			<h1>
+			</br>
+				<span class="filler"> Find the </span>
+				<span class="pop">People</span>
+				<span class="filler">, </span>
+				<span class="pop">Places</span>
+				<span class="filler">, and</span>
+				<span class="pop">Programs </span>
+				<span class="filler">for </br> Your Dream Semester </span>
+			</h1> </br></br></br></br>
+			<p>
+				An online platform for McGill students looking to go on exchange. 
+				Get in contact with other students and universities to find the ideal location for you to spend your time abroad. 
+				
+			</p>
+		</div>
+		
+		<ul>
+			<a class="registration"><h1>Register</h1></a>
+			<a class="sign-in"><h1>Sign-in</h1></a>
+		</ul>
+    </section>
+    
+	<section class="explore">
+		<div class="parent">
+			<div class="card">
+				<h3>Explore Universities</h3>
+				<p>Find international partner univerties and explore the cities they are in.</p>
+				<div class="visual">				
+					<img src="media/explore_universities.jpg">
+				</div>
+			</div>
+			<div class="card">
+				<h3>Find Your Classes</h3>
+				<p>Compare your required McGill courses to avalible classes across the globe.</p>
+				<div class="visual">
+					<img src="media/find_classes.jpg">
+				</div>
+			</div>
+			<div class="card">
+				<h3>Post Your Updates</h3>
+				<p>Upload your updates and travel plans and see what your community and international universities are also saying. </p>
+				<div class="visual">
+					<img src="media/post.jpg">
+				</div>
+			</div>
+		</div> 
+	</section>
+
+    <script src="assets/js/app.js"></script>
+
+    <!-- Ion icons CDN -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+
+    <!-- Simple lightbox -->
+    <script src="assets/js/simple-lightbox.min.js"></script>
+    <script>
+      // Simple lightbox initializer
+    </script>
+	
+	<script>
+		const hamburger = document.getElementById('hamburger');
+		const navMenu = document.getElementById("nav-menu");
+
+		hamburger.addEventListener('click', () => {
+			hamburger.classList.toggle('is-active');
+			navMenu.classList.toggle('active');
+		});
+	</script>
+  </body>
+</html>

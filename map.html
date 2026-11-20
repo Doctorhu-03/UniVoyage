@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniVoyage - Explore Map</title>
+
+    <link rel="stylesheet" href="css/map_styles.css">
+
+    <!-- Leaflet Map Library -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="Landing_Page.html" class="logo">
+        <h1>
+            <span class="uni">Uni</span><span class="voyage">Voyage</span>
+        </h1>
+    </a>
+
+    <ul id="nav-menu">
+        <li><a href="about_us" class="nav-link">About Us</a></li>
+        <li><a href="Course_Comparison.html" class="nav-link">Compare Courses</a></li>
+        <li><a href="discussion" class="nav-link">Discussion</a></li>
+        <li><a href="Map.html" class="nav-link active">Map</a></li>
+        <li><a href="my_profile" class="nav-link">My Profile</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+        <span class="row"></span>
+        <span class="row"></span>
+        <span class="row"></span>
+    </div>
+</nav>
+
+<!-- Main Map Section -->
+<main class="map-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2 id="sidebar-title">Explore the World</h2>
+            <p id="sidebar-description">
+                Discover universities offering exchange opportunities.
+            </p>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="university-search"
+                placeholder="Search universities or cities..."
+            >
+        </div>
+
+        <!-- World View -->
+        <div id="world-panel">
+
+            <h3>Partner Universities</h3>
+
+            <div id="university-list"></div>
+
+        </div>
+
+        <!-- City View -->
+        <div id="city-panel" hidden>
+
+            <button id="back-button">
+                ← Back to World Map
+            </button>
+
+            <div class="university-info">
+                <span class="tag">Exchange University</span>
+
+                <h2 id="university-name"></h2>
+
+                <p id="university-location"></p>
+
+                <p id="university-description"></p>
+
+                <button class="profile-button">
+                    View University Profile →
+                </button>
+            </div>
+
+            <hr>
+
+            <h3>Explore Nearby</h3>
+
+            <div id="attraction-list"></div>
+
+        </div>
+
+    </aside>
+
+    <!-- Interactive Map -->
+    <section class="map-section">
+
+        <div id="map"></div>
+
+        <div class="map-legend">
+            <div>
+                <span class="university-dot"></span>
+                University
+            </div>
+
+            <div>
+                <span class="attraction-dot"></span>
+                Attraction
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+// --------------------------------
+// UNIVERSITY DATA
+// --------------------------------
+
+
+const universities = [
+    {
+        name: "McGill University",
+        city: "Montreal",
+        country: "Canada",
+        coordinates: [45.5048, -73.5772],
+        description: "Explore student life and exchange opportunities in Montreal.",
+        attractions: [
+            { name: "Mount Royal", coordinates: [45.5048, -73.5878] },
+            { name: "Old Montreal", coordinates: [45.5075, -73.5540] },
+            { name: "Notre-Dame Basilica", coordinates: [45.5048, -73.5560] }
+        ]
+    },
+    {
+        name: "Tsinghua University",
+        city: "Beijing",
+        country: "China",
+        coordinates: [40.0000, 116.3260],
+        description: "Discover studying and living in Beijing, China.",
+        attractions: [
+            { name: "Summer Palace", coordinates: [39.9990, 116.2755] },
+            { name: "Old Summer Palace", coordinates: [40.0085, 116.3030] },
+            { name: "Wudaokou", coordinates: [39.9920, 116.3370] }
+        ]
+    },
+    {
+        name: "Waseda University",
+        city: "Tokyo",
+        country: "Japan",
+        coordinates: [35.7090, 139.7190],
+        description: "Explore exchange opportunities and student life in Tokyo.",
+        attractions: [
+            { name: "Shinjuku Gyoen", coordinates: [35.6852, 139.7100] },
+            { name: "Meiji Shrine", coordinates: [35.6764, 139.6993] },
+            { name: "Tokyo Tower", coordinates: [35.6586, 139.7454] }
+        ]
+    },
+    {
+        name: "University of Melbourne",
+        city: "Melbourne",
+        country: "Australia",
+        coordinates: [-37.7963, 144.9614],
+        description: "Discover exchange opportunities in Melbourne, Australia.",
+        attractions: [
+            { name: "Queen Victoria Market", coordinates: [-37.8076, 144.9568] },
+            { name: "Royal Botanic Gardens", coordinates: [-37.8304, 144.9796] },
+            { name: "Federation Square", coordinates: [-37.8179, 144.9690] }
+        ]
+    },
+    {
+        name: "Nanyang Technological University",
+        city: "Singapore",
+        country: "Singapore",
+        coordinates: [1.3483, 103.6831],
+        description: "Explore campus life and exchange opportunities at NTU.",
+        attractions: [
+            { name: "Jurong Lake Gardens", coordinates: [1.3410, 103.7290] },
+            { name: "Chinese Garden", coordinates: [1.3427, 103.7300] },
+            { name: "Jewel Changi Airport", coordinates: [1.3602, 103.9890] }
+        ]
+    },
+    {
+        name: "National University of Singapore",
+        city: "Singapore",
+        country: "Singapore",
+        coordinates: [1.2966, 103.7764],
+        description: "Discover studying and living in Singapore at NUS.",
+        attractions: [
+            { name: "Kent Ridge Park", coordinates: [1.2760, 103.7910] },
+            { name: "National Orchid Garden", coordinates: [1.3138, 103.8159] },
+            { name: "Sentosa Island", coordinates: [1.2494, 103.8303] }
+        ]
+    },
+    {
+        name: "University of Toronto",
+        city: "Toronto",
+        country: "Canada",
+        coordinates: [43.6629, -79.3957],
+        description: "Explore exchange opportunities in Toronto, Canada.",
+        attractions: [
+            { name: "CN Tower", coordinates: [43.6426, -79.3871] },
+            { name: "Royal Ontario Museum", coordinates: [43.6677, -79.3948] },
+            { name: "Kensington Market", coordinates: [43.6547, -79.4000] }
+        ]
+    },
+    {
+        name: "University of Strasbourg",
+        city: "Strasbourg",
+        country: "France",
+        coordinates: [48.5794, 7.7680],
+        description: "Discover exchange opportunities in Strasbourg, France.",
+        attractions: [
+            { name: "Strasbourg Cathedral", coordinates: [48.5818, 7.7508] },
+            { name: "Petite France", coordinates: [48.5800, 7.7410] },
+            { name: "Parc de l'Orangerie", coordinates: [48.5960, 7.7770] }
+        ]
+    },
+    {
+        name: "University of Leeds",
+        city: "Leeds",
+        country: "United Kingdom",
+        coordinates: [53.8067, -1.5550],
+        description: "Explore student life and exchange opportunities in Leeds.",
+        attractions: [
+            { name: "Leeds Art Gallery", coordinates: [53.7997, -1.5480] },
+            { name: "Royal Armouries Museum", coordinates: [53.7890, -1.5320] },
+            { name: "Roundhay Park", coordinates: [53.8390, -1.4970] }
+        ]
+    },
+    {
+        name: "Technical University of Denmark",
+        city: "Kongens Lyngby",
+        country: "Denmark",
+        coordinates: [55.7856, 12.5210],
+        description: "Discover exchange opportunities at DTU in Denmark.",
+        attractions: [
+            { name: "Lyngby Lake", coordinates: [55.7760, 12.4920] },
+            { name: "Dyrehaven", coordinates: [55.7900, 12.5600] },
+            { name: "Frederiksborg Castle", coordinates: [55.9330, 12.3000] }
+        ]
+    }
+];
+
+
+// --------------------------------
+// INITIALIZE MAP
+// --------------------------------
+
+const map = L.map("map").setView([25, 10], 2);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+
+// Marker layers
+let universityMarkers = [];
+let attractionMarkers = [];
+
+// Custom markers
+
+const universityIcon = L.divIcon({
+    className: "university-marker",
+    html: '<span class="marker-symbol">🎓</span>',
+    iconSize: [40, 40],
+    iconAnchor: [20, 20]
+});
+
+const attractionIcon = L.divIcon({
+    className: "attraction-marker",
+    html: '<span class="marker-symbol attraction-symbol">🏛️</span>',
+    iconSize: [36, 36],
+    iconAnchor: [18, 18]
+});
+
+
+// --------------------------------
+// WORLD MAP
+// --------------------------------
+
+function showWorldMap() {
+
+    map.flyTo([25, 10], 2, {
+        duration: 1.5
+    });
+
+    attractionMarkers.forEach(marker => map.removeLayer(marker));
+    attractionMarkers = [];
+
+    universityMarkers.forEach(marker => map.removeLayer(marker));
+    universityMarkers = [];
+
+    universities.forEach(university => {
+
+        const marker = L.marker(
+            university.coordinates,
+            { icon: universityIcon }
+        ).addTo(map);
+
+        marker.bindPopup(`<b>${university.name}</b><br>${university.city}, ${university.country}`);
+
+        marker.on("click", () => {
+            showCityMap(university);
+        });
+
+        universityMarkers.push(marker);
+    });
+
+    document.getElementById("world-panel").hidden = false;
+    document.getElementById("city-panel").hidden = true;
+
+    document.getElementById("sidebar-title").textContent = "Explore the World";
+
+    document.getElementById("sidebar-description").textContent =
+        "Discover universities offering exchange opportunities.";
+
+    renderUniversityList(universities);
+}
+
+// --------------------------------
+// DISPLAY UNIVERSITY LIST
+// --------------------------------
+
+function renderUniversityList(list) {
+
+    const container = document.getElementById("university-list");
+
+    container.innerHTML = "";
+
+    list.forEach(university => {
+
+        const item = document.createElement("button");
+
+        item.className = "university-item";
+
+        item.textContent =
+            university.name + " • " + university.country;
+
+        item.addEventListener("click", () => {
+            showCityMap(university);
+        });
+
+        container.appendChild(item);
+    });
+}
+
+// --------------------------------
+// CITY MAP
+// --------------------------------
+
+function showCityMap(university) {
+
+    map.flyTo(university.coordinates, 13, {
+        duration: 2
+    });
+
+    // Remove old markers
+    universityMarkers.forEach(marker => map.removeLayer(marker));
+    attractionMarkers.forEach(marker => map.removeLayer(marker));
+
+    universityMarkers = [];
+    attractionMarkers = [];
+
+    // Selected university marker
+    const universityMarker = L.marker(
+        university.coordinates,
+        { icon: universityIcon }
+    ).addTo(map);
+
+    universityMarker.bindPopup(
+        `<b>${university.name}</b><br>${university.city}`
+    );
+
+    universityMarkers.push(universityMarker);
+
+    // Nearby attractions
+    university.attractions.forEach(place => {
+
+        const marker = L.marker(
+            place.coordinates,
+            { icon: attractionIcon }
+        ).addTo(map);
+
+        marker.bindPopup(`<b>${place.name}</b>`);
+
+        attractionMarkers.push(marker);
+    });
+
+    // Update sidebar
+    document.getElementById("world-panel").hidden = true;
+    document.getElementById("city-panel").hidden = false;
+
+    document.getElementById("sidebar-title").textContent =
+        university.city;
+
+    document.getElementById("sidebar-description").textContent =
+        university.country;
+
+    document.getElementById("university-name").textContent =
+        university.name;
+
+    document.getElementById("university-location").textContent =
+        university.city + ", " + university.country;
+
+    document.getElementById("university-description").textContent =
+        university.description;
+
+    // Display attraction list
+    const list = document.getElementById("attraction-list");
+
+    list.innerHTML = "";
+
+    university.attractions.forEach(place => {
+
+        const item = document.createElement("button");
+
+        item.className = "attraction-item";
+        item.textContent = "📍 " + place.name;
+
+        item.addEventListener("click", () => {
+            map.flyTo(place.coordinates, 16, {
+                duration: 1.2
+            });
+
+            const marker = attractionMarkers.find(
+                m => m.getLatLng().lat === place.coordinates[0] &&
+                     m.getLatLng().lng === place.coordinates[1]
+            );
+
+            if (marker) marker.openPopup();
+        });
+
+        list.appendChild(item);
+    });
+}
+
+// --------------------------------
+// SEARCH FUNCTION
+// --------------------------------
+
+
+// --------------------------------
+// SEARCH FUNCTION
+// --------------------------------
+
+document.getElementById("university-search")
+.addEventListener("input", function() {
+
+    // Remove unnecessary spaces and convert to lowercase
+    const search = this.value.trim().toLowerCase();
+
+    // Split search into individual words
+    const searchTerms = search
+        .split(/[,\s]+/)
+        .filter(term => term.length > 0);
+
+    // Find matching universities
+    const results = universities.filter(university => {
+
+        // Combine searchable information
+        const searchableText = (
+            university.name + " " +
+            university.city + " " +
+            university.country
+        ).toLowerCase();
+
+        // Every search word must match somewhere
+        return searchTerms.every(term =>
+            searchableText.includes(term)
+        );
+    });
+
+    // Return to world map if currently viewing a city
+    if (!document.getElementById("city-panel").hidden) {
+        showWorldMap();
+    }
+
+    // Display matching universities
+    renderUniversityList(results);
+
+});
+
+
+// --------------------------------
+// BACK BUTTON
+// --------------------------------
+
+document.getElementById("back-button")
+.addEventListener("click", showWorldMap);
+
+// --------------------------------
+// UNIVERSITY PROFILE BUTTON
+// --------------------------------
+
+document.querySelector(".profile-button")
+.addEventListener("click", () => {
+    alert("University profile page will be connected here.");
+});
+
+// --------------------------------
+// MOBILE NAVIGATION
+// --------------------------------
+
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("nav-menu");
+
+hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("is-active");
+    navMenu.classList.toggle("active");
+});
+
+// Load initial world map
+showWorldMap();
+
+</script>
+
+</body>
+</html>

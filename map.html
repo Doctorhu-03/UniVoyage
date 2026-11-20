@@ -451,23 +451,48 @@ function showCityMap(university) {
 // SEARCH FUNCTION
 // --------------------------------
 
+
+// --------------------------------
+// SEARCH FUNCTION
+// --------------------------------
+
 document.getElementById("university-search")
 .addEventListener("input", function() {
 
-    const search = this.value.toLowerCase();
+    // Remove unnecessary spaces and convert to lowercase
+    const search = this.value.trim().toLowerCase();
 
-    const results = universities.filter(university =>
-        university.name.toLowerCase().includes(search) ||
-        university.city.toLowerCase().includes(search) ||
-        university.country.toLowerCase().includes(search)
-    );
+    // Split search into individual words
+    const searchTerms = search
+        .split(/[,\s]+/)
+        .filter(term => term.length > 0);
 
+    // Find matching universities
+    const results = universities.filter(university => {
+
+        // Combine searchable information
+        const searchableText = (
+            university.name + " " +
+            university.city + " " +
+            university.country
+        ).toLowerCase();
+
+        // Every search word must match somewhere
+        return searchTerms.every(term =>
+            searchableText.includes(term)
+        );
+    });
+
+    // Return to world map if currently viewing a city
     if (!document.getElementById("city-panel").hidden) {
         showWorldMap();
     }
 
+    // Display matching universities
     renderUniversityList(results);
+
 });
+
 
 // --------------------------------
 // BACK BUTTON

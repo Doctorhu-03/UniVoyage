@@ -131,7 +131,6 @@
 // UNIVERSITY DATA
 // --------------------------------
 
-
 const universities = [
     {
         name: "McGill University",
@@ -260,17 +259,27 @@ const universities = [
 // INITIALIZE MAP
 // --------------------------------
 
-const map = L.map("map").setView([25, 10], 2);
+// maxBounds stops vertical scrolling past the poles, while the huge
+// longitude range keeps horizontal scrolling effectively endless.
+// If it jumps on tall screens, change minZoom to 3.
+const map = L.map("map", {
+    minZoom: 2,
+    maxBounds: [[-85, -100000], [85, 100000]],
+    maxBoundsViscosity: 1.0
+}).setView([25, 10], 2);
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     referrerPolicy: 'strict-origin-when-cross-origin'
-    
 }).addTo(map);
 
 // Marker layers
 let universityMarkers = [];
 let attractionMarkers = [];
+
+// Used to redraw pins as you scroll sideways across repeated worlds
+let inWorldView = true;
+let lastWorld = null;
 
 // Custom markers
 
@@ -290,6 +299,50 @@ const attractionIcon = L.divIcon({
 
 
 // --------------------------------
+// WORLD PINS (repeat on every copy of the world)
+// --------------------------------
+
+function drawWorldPins(force = false) {
+
+    // Which copy of the world is in the centre of the screen?
+    const currentWorld = Math.round(map.getCenter().lng / 360);
+
+    // Only redraw when you've moved into a different copy
+    if (!force && currentWorld === lastWorld) return;
+    lastWorld = currentWorld;
+
+    universityMarkers.forEach(marker => map.removeLayer(marker));
+    universityMarkers = [];
+
+    // Pins for the current world and 2 on each side
+    for (let w = currentWorld - 2; w <= currentWorld + 2; w++) {
+
+        universities.forEach(university => {
+
+            const [lat, lng] = university.coordinates;
+
+            const marker = L.marker(
+                [lat, lng + w * 360],
+                { icon: universityIcon }
+            ).addTo(map);
+
+            marker.bindPopup(`<b>${university.name}</b><br>${university.city}, ${university.country}`);
+
+            marker.on("click", () => {
+                showCityMap(university);
+            });
+
+            universityMarkers.push(marker);
+        });
+    }
+}
+
+map.on("moveend", () => {
+    if (inWorldView) drawWorldPins();
+});
+
+
+// --------------------------------
 // WORLD MAP
 // --------------------------------
 
@@ -305,21 +358,8 @@ function showWorldMap() {
     universityMarkers.forEach(marker => map.removeLayer(marker));
     universityMarkers = [];
 
-    universities.forEach(university => {
-
-        const marker = L.marker(
-            university.coordinates,
-            { icon: universityIcon }
-        ).addTo(map);
-
-        marker.bindPopup(`<b>${university.name}</b><br>${university.city}, ${university.country}`);
-
-        marker.on("click", () => {
-            showCityMap(university);
-        });
-
-        universityMarkers.push(marker);
-    });
+    inWorldView = true;
+    drawWorldPins(true);
 
     document.getElementById("world-panel").hidden = false;
     document.getElementById("city-panel").hidden = true;
@@ -364,6 +404,9 @@ function renderUniversityList(list) {
 // --------------------------------
 
 function showCityMap(university) {
+
+    // Stop redrawing world pins while zoomed into a city
+    inWorldView = false;
 
     map.flyTo(university.coordinates, 13, {
         duration: 2
@@ -448,11 +491,6 @@ function showCityMap(university) {
         list.appendChild(item);
     });
 }
-
-// --------------------------------
-// SEARCH FUNCTION
-// --------------------------------
-
 
 // --------------------------------
 // SEARCH FUNCTION

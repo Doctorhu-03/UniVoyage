@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+:root {
+	--normal-font:400;
+	--bold-font: 600;
+	--enhansed-font:900;
+	--primary-color: #427AA1;
+	--secondary-color: #ABE188;
+	--background-color: #F7F4F3;
+	--border-color: #EFE8E6;
+	--text-color: white;
+	--line-height: 1.5rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: var(--transition);
+}
+
+
+ body {
+  font-family: "Raleway", Raleway;
+  background-color: var(--background-color);
+ }
+
+
+section, header, footer {
+  width: 100%;        
+  overflow: hidden;
+}
+
+.hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-direction: column;
+
+	width: 100%;
+	min-height: 700px;
+	margin: 0 auto;
+	position: relative;
+}
+
+.intro h1 {
+	font-size: clamp(2rem, 1.2rem + 3.5vw, 3.5rem);
+}
+
+.intro p {
+	font-size: clamp(1.5rem, 0.95rem + 0.25vw, 1.75rem);
+	color:white;
+}
+
+.filler {
+	color: white;
+}
+
+.pop {
+	color: var(--secondary-color);
+}
+
+.background-video {
+	position: absolute; 
+	width: 100%;
+	height: 850px;
+	object-fit: cover; /* Crops the video cleanly so it fills the box without stretching */
+	z-index: 1;
+}
+
+.intro {
+	margin:2rem;
+	position:relative; /* Or position: absolute if you want exact top/left coordinates */
+	z-index:2; /* Higher number puts this layer on top of the video */
+
+}
+
+.registration {
+    z-index: 2;
+    position: relative;
+    background-color: var(--background-color);
+    font-size:clamp(0.85rem, 1rem + 1vw, 1rem);
+    padding: 10px;
+    border-radius: 12px;
+	
+}
+
+.sign-in {
+	z-index: 2;
+    position: relative;
+    background-color: var(--background-color);
+    font-size:clamp(0.85rem, 1rem + 1vw, 1rem);
+    padding: 10px;
+    border-radius: 12px;
+	
+}
+
+.hero ul {
+	display: flex;
+	gap: 45px; 
+	padding: 50px;
+}
+
+.parent {
+    min-height: 500px;
+	display: grid;
+	grid-gap: 1rem;
+	grid-template-columns: repeat(3, 1fr);
+	background-color: var(--background-color);
+	
+}
+
+.visual {
+    height: 200px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	padding: 2rem;
+	justify-content: space-between;
+	background-color: var(--primary-color);
+	margin: 2rem;
+	color:white;
+	align-items: center;
+	border-radius: 12px;
+}
+
+.card:hover {
+	cursor: pointer;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card h3 {
+	font-size: 40px;	
+}
+
+.card p {
+	font-size: 20px;
+}
+@media (max-width: 768px) {
+
+	.hero {
+        flex-direction: column;
+    }
+	
+	.parent {
+		display: flex;
+		flex-direction: column;
+	}
+}

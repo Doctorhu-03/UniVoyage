@@ -268,7 +268,7 @@ th {
 
 .header {
   color: var(--primary-color);
-  margin-top: 10px; 
+  margin-top: 20px; 
 }
 
 .post-box {
@@ -280,7 +280,6 @@ th {
 .post-box form {
   display: flex;
   flex-direction: column;
-
 }
 
 .post-input {
@@ -292,7 +291,31 @@ th {
   border: none;
   flex: 1;
   margin-left: 20px;
+  background-color: var(--background-color);
   outline: none;
+}
+
+.post-button {
+  background-color: #3a6220;
+  color: var(--text-color);
+  border: none;
+  font-weight: 900;
+  border-radius: 30px;
+  width: 80px;
+  height: 40px;
+  margin-top: 20px;
+  margin-left: auto;
+}
+
+.filter-button {
+  background-color: #3a6220;
+  color: var(--text-color);
+  border: none;
+  font-weight: 900;
+  border-radius: 30px;
+  width: 80px;
+  height: 40px;
+  margin-top: 20px;
 }
 
 @media (max-width: 600px) {

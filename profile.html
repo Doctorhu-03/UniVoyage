@@ -103,37 +103,33 @@
 // Replace with: fetch("/api/me").then(r => r.json()) once the backend exists
 // --------------------------------
 
-const user = {
-    name: "John Smith",
-    age: 21,
-    homeSchool: "McGill University",
-    major: "Computer Science",
-    year: "U3",
-    bio: "Hoping to spend a semester abroad in Asia. Ask me about course transfers!",
-    joined: "September 2025",
-    wantList: [
-        { school: "Tsinghua University" },
-        { school: "National University of Singapore" }
-    ],
-    pastList: [
-        { school: "University of Strasbourg", term: "Winter 2026" }
-    ],
-    friends: [
-        { id: 2, name: "Mina Park", school: "McGill University", major: "Economics" },
-        { id: 3, name: "Chin Chong", school: "McGill University", major: "Biology" },
-        { id: 4, name: "Kevin Nguyen", school: "University of Leeds", major: "Engineering" }
-    ],
-    requests: [
-        { id: 5, name: "Sam Okafor", school: "University of Toronto", major: "Political Science" }
-    ],
-    activity: [
-        { id: 1, type: "posted", title: "Best housing near Tsinghua?", date: "2026-11-12", replies: 4 },
-        { id: 2, type: "replied", title: "Does COMP 307 transfer to NUS?", date: "2026-11-03" },
-        { id: 3, type: "posted", title: "Strasbourg winter semester tips", date: "2026-09-21", replies: 7 }
-    ]
+let user = {
+    name: "", age: null, homeSchool: "", major: "", year: "", bio: "",
+    wantList: [], pastList: [], friends: [], requests: [], activity: []
 };
 
 let editing = false;
+
+
+// --------------------------------
+// API HELPER
+// --------------------------------
+
+async function api(url, body) {
+    const res = await fetch(url, body ? {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+    } : undefined);
+
+    if (res.status === 401) {
+        window.location.href = "Landing_Page.html";
+        throw new Error("Not logged in");
+    }
+    if (!res.ok) throw new Error("Request failed");
+    return res.json();
+}
+
 
 // --------------------------------
 // HELPERS
@@ -147,7 +143,7 @@ function el(tag, className, text) {
 }
 
 function initials(name) {
-    return name.split(" ").filter(Boolean).slice(0, 2)
+    return (name || "?").split(" ").filter(Boolean).slice(0, 2)
         .map(w => w[0].toUpperCase()).join("");
 }
 
@@ -188,8 +184,7 @@ function renderIntro() {
         ["Age", user.age],
         ["Home university", user.homeSchool],
         ["Major", user.major],
-        ["Year", user.year],
-        ["Member since", user.joined]
+        ["Year", user.year]
     ];
     rows.forEach(([label, value]) => {
         if (!value) return;
@@ -381,7 +376,10 @@ function setEditing(on) {
 }
 
 editBtn.addEventListener("click", () => setEditing(true));
-document.getElementById("cancel-btn").addEventListener("click", () => setEditing(false));
+document.getElementById("cancel-btn").addEventListener("click", () => {
+    loadProfile();
+    setEditing(false);
+});
 
 editForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -395,8 +393,12 @@ editForm.addEventListener("submit", event => {
 
     // Later: fetch("/api/me", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(user) });
 
-    setEditing(false);
-    renderAll();
+      api("php/update_profile.php", user)
+        .then(() => {
+            setEditing(false);
+            renderAll();
+        })
+        .catch(() => alert("Could not save your profile. Please try again."));
 });
 
 // --------------------------------
@@ -433,7 +435,14 @@ function renderAll() {
     renderRequests();
 }
 
-renderAll();
+function loadProfile() {
+    return api("php/get_profile.php")
+        .then(data => { user = data; renderAll(); })
+        .catch(err => console.error(err));
+}
+
+// CHANGED: was `renderAll();` with sample data. Now loads real data first.
+loadProfile();
 
 </script>
 

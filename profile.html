@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniVoyage - My Profile</title>
+
+    <link rel="stylesheet" href="css/profile_styles.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="Landing_Page.html" class="logo">
+        <h1><span class="uni">Uni</span><span class="voyage">Voyage</span></h1>
+    </a>
+
+    <ul id="nav-menu">
+        <li><a href="course_comparison.php" class="nav-link">Compare Courses</a></li>
+        <li><a href="discussion.html" class="nav-link">Discussion</a></li>
+        <li><a href="map.html" class="nav-link">Map</a></li>
+        <li><a href="profile.html" class="nav-link active">My Profile</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+        <span class="row"></span>
+        <span class="row"></span>
+        <span class="row"></span>
+    </div>
+</nav>
+
+<main class="profile-wrap">
+
+    <!-- Header: cover, avatar, name, actions -->
+    <header class="profile-header">
+        <div class="cover"></div>
+        <div class="header-row">
+            <div class="avatar" id="avatar" aria-hidden="true"></div>
+            <div class="header-text">
+                <h2 id="name"></h2>
+                <p id="headline"></p>
+                <p class="sub" id="stats"></p>
+            </div>
+            <div class="header-actions">
+                <button class="btn" id="edit-btn" type="button">Edit profile</button>
+                <button class="btn btn-light" id="logout-btn" type="button">Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Edit form (hidden until "Edit profile") -->
+    <form class="panel" id="edit-form" hidden>
+        <h3>Edit profile</h3>
+        <div class="form-grid">
+            <label>Name <input type="text" id="in-name" required></label>
+            <label>Age <input type="number" id="in-age" min="16" max="99"></label>
+            <label>Home university <input type="text" id="in-school"></label>
+            <label>Major <input type="text" id="in-major"></label>
+            <label>Year of study <input type="text" id="in-year" placeholder="e.g. U2"></label>
+        </div>
+        <label>Bio <textarea id="in-bio" rows="3"></textarea></label>
+        <p class="sub">Add or remove exchange schools in the Exchange box below while editing.</p>
+        <div class="form-actions">
+            <button class="btn" type="submit">Save</button>
+            <button class="btn btn-light" type="button" id="cancel-btn">Cancel</button>
+        </div>
+    </form>
+
+    <div class="profile-grid">
+
+        <!-- Left column -->
+        <div class="col">
+            <section class="panel" id="intro"></section>
+            <section class="panel" id="exchange"></section>
+        </div>
+
+        <!-- Right column: tabs -->
+        <div class="col">
+            <section class="panel">
+                <div class="tabs" role="tablist">
+                    <button type="button" role="tab" data-tab="activity" aria-selected="true">Activity</button>
+                    <button type="button" role="tab" data-tab="friends" aria-selected="false">Friends</button>
+                    <button type="button" role="tab" data-tab="requests" aria-selected="false">
+                        Requests <span class="badge" id="requests-badge" hidden></span>
+                    </button>
+                </div>
+
+                <ul id="tab-activity"></ul>
+                <ul id="tab-friends" hidden></ul>
+                <ul id="tab-requests" hidden></ul>
+            </section>
+        </div>
+
+    </div>
+</main>
+
+<script>
+
+// --------------------------------
+// SAMPLE USER DATA
+// Replace with: fetch("/api/me").then(r => r.json()) once the backend exists
+// --------------------------------
+
+const user = {
+    name: "John Smith",
+    age: 21,
+    homeSchool: "McGill University",
+    major: "Computer Science",
+    year: "U3",
+    bio: "Hoping to spend a semester abroad in Asia. Ask me about course transfers!",
+    joined: "September 2025",
+    wantList: [
+        { school: "Tsinghua University" },
+        { school: "National University of Singapore" }
+    ],
+    pastList: [
+        { school: "University of Strasbourg", term: "Winter 2026" }
+    ],
+    friends: [
+        { id: 2, name: "Mina Park", school: "McGill University", major: "Economics" },
+        { id: 3, name: "Chin Chong", school: "McGill University", major: "Biology" },
+        { id: 4, name: "Kevin Nguyen", school: "University of Leeds", major: "Engineering" }
+    ],
+    requests: [
+        { id: 5, name: "Sam Okafor", school: "University of Toronto", major: "Political Science" }
+    ],
+    activity: [
+        { id: 1, type: "posted", title: "Best housing near Tsinghua?", date: "2026-11-12", replies: 4 },
+        { id: 2, type: "replied", title: "Does COMP 307 transfer to NUS?", date: "2026-11-03" },
+        { id: 3, type: "posted", title: "Strasbourg winter semester tips", date: "2026-09-21", replies: 7 }
+    ]
+};
+
+let editing = false;
+
+// --------------------------------
+// HELPERS
+// --------------------------------
+
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+function initials(name) {
+    return name.split(" ").filter(Boolean).slice(0, 2)
+        .map(w => w[0].toUpperCase()).join("");
+}
+
+function emptyItem(text) {
+    return el("li", "empty", text);
+}
+
+function button(label, className, onClick) {
+    const b = el("button", "btn btn-small " + className, label);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
+}
+
+// --------------------------------
+// HEADER + INTRO
+// --------------------------------
+
+function renderHeader() {
+    document.getElementById("avatar").textContent = initials(user.name);
+    document.getElementById("name").textContent = user.name;
+
+    document.getElementById("headline").textContent =
+        [user.homeSchool, user.major].filter(Boolean).join(" • ");
+
+    document.getElementById("stats").textContent =
+        user.friends.length + " friends • " + user.activity.length + " posts and replies";
+}
+
+function renderIntro() {
+    const box = document.getElementById("intro");
+    box.innerHTML = "";
+    box.appendChild(el("h3", "", "About"));
+    box.appendChild(el("p", "bio", user.bio || "No bio yet."));
+
+    const info = el("dl", "info");
+    const rows = [
+        ["Age", user.age],
+        ["Home university", user.homeSchool],
+        ["Major", user.major],
+        ["Year", user.year],
+        ["Member since", user.joined]
+    ];
+    rows.forEach(([label, value]) => {
+        if (!value) return;
+        info.appendChild(el("dt", "", label));
+        info.appendChild(el("dd", "", String(value)));
+    });
+    box.appendChild(info);
+}
+
+// --------------------------------
+// EXCHANGE (wants to go / has been)
+// --------------------------------
+
+function chip(text, onRemove) {
+    const li = el("li", "chip");
+    li.appendChild(el("span", "", text));
+    if (editing) {
+        const x = el("button", "chip-x", "×");
+        x.type = "button";
+        x.setAttribute("aria-label", "Remove " + text);
+        x.addEventListener("click", onRemove);
+        li.appendChild(x);
+    }
+    return li;
+}
+
+function addRow(placeholders, onAdd) {
+    const row = el("form", "add-row");
+    const inputs = placeholders.map(ph => {
+        const input = el("input");
+        input.type = "text";
+        input.placeholder = ph;
+        input.setAttribute("aria-label", ph);
+        row.appendChild(input);
+        return input;
+    });
+    const add = el("button", "btn btn-small", "Add");
+    add.type = "submit";
+    row.appendChild(add);
+
+    row.addEventListener("submit", event => {
+        event.preventDefault();
+        const values = inputs.map(i => i.value.trim());
+        if (values[0]) onAdd(values);
+    });
+    return row;
+}
+
+function renderExchange() {
+    const box = document.getElementById("exchange");
+    box.innerHTML = "";
+    box.appendChild(el("h3", "", "Exchange"));
+
+    // Wants to go
+    box.appendChild(el("h4", "", "Wants to go on exchange"));
+    const want = el("ul", "chips");
+    if (user.wantList.length === 0) want.appendChild(emptyItem("No schools added yet."));
+    user.wantList.forEach((item, i) => {
+        want.appendChild(chip(item.school, () => { user.wantList.splice(i, 1); renderExchange(); }));
+    });
+    box.appendChild(want);
+    if (editing) {
+        box.appendChild(addRow(["School name"], ([school]) => {
+            user.wantList.push({ school });
+            renderExchange();
+        }));
+    }
+
+    // Has been
+    box.appendChild(el("h4", "", "Has been on exchange"));
+    const past = el("ul", "chips");
+    if (user.pastList.length === 0) past.appendChild(emptyItem("No past exchanges yet."));
+    user.pastList.forEach((item, i) => {
+        const label = item.school + (item.term ? " • " + item.term : "");
+        past.appendChild(chip(label, () => { user.pastList.splice(i, 1); renderExchange(); }));
+    });
+    box.appendChild(past);
+    if (editing) {
+        box.appendChild(addRow(["School name", "Term (optional)"], ([school, term]) => {
+            user.pastList.push({ school, term });
+            renderExchange();
+        }));
+    }
+}
+
+// --------------------------------
+// TABS: ACTIVITY / FRIENDS / REQUESTS
+// --------------------------------
+
+function personRow(person, buttons) {
+    const li = el("li", "person");
+    li.appendChild(el("span", "mini-avatar", initials(person.name)));
+
+    const info = el("div", "person-info");
+    info.appendChild(el("strong", "", person.name));
+    info.appendChild(el("span", "sub", [person.school, person.major].filter(Boolean).join(" • ")));
+    li.appendChild(info);
+
+    buttons.forEach(b => li.appendChild(b));
+    return li;
+}
+
+function renderActivity() {
+    const list = document.getElementById("tab-activity");
+    list.innerHTML = "";
+    if (user.activity.length === 0) return list.appendChild(emptyItem("No activity yet."));
+
+    user.activity.forEach(item => {
+        const li = el("li", "post");
+        const verb = item.type === "posted" ? "Posted: " : "Replied to: ";
+        li.appendChild(el("strong", "", verb + item.title));
+
+        const detail = item.date + (item.replies !== undefined ? " • " + item.replies + " replies" : "");
+        li.appendChild(el("span", "sub", detail));
+        list.appendChild(li);
+    });
+}
+
+function renderFriends() {
+    const list = document.getElementById("tab-friends");
+    list.innerHTML = "";
+    if (user.friends.length === 0) return list.appendChild(emptyItem("No friends yet."));
+
+    user.friends.forEach(friend => {
+        const remove = button("Remove", "btn-light", () => {
+            user.friends = user.friends.filter(f => f.id !== friend.id);
+            renderAll();
+        });
+        list.appendChild(personRow(friend, [remove]));
+    });
+}
+
+function renderRequests() {
+    const list = document.getElementById("tab-requests");
+    list.innerHTML = "";
+
+    const badge = document.getElementById("requests-badge");
+    badge.hidden = user.requests.length === 0;
+    badge.textContent = user.requests.length;
+
+    if (user.requests.length === 0) return list.appendChild(emptyItem("No pending requests."));
+
+    user.requests.forEach(person => {
+        const accept = button("Accept", "", () => {
+            user.requests = user.requests.filter(r => r.id !== person.id);
+            user.friends.push(person);
+            renderAll();
+        });
+        const decline = button("Decline", "btn-light", () => {
+            user.requests = user.requests.filter(r => r.id !== person.id);
+            renderAll();
+        });
+        list.appendChild(personRow(person, [accept, decline]));
+    });
+}
+
+document.querySelectorAll(".tabs button").forEach(tab => {
+    tab.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach(t =>
+            t.setAttribute("aria-selected", t === tab));
+
+        ["activity", "friends", "requests"].forEach(name => {
+            document.getElementById("tab-" + name).hidden = name !== tab.dataset.tab;
+        });
+    });
+});
+
+// --------------------------------
+// EDIT PROFILE
+// --------------------------------
+
+const editForm = document.getElementById("edit-form");
+const editBtn = document.getElementById("edit-btn");
+
+function setEditing(on) {
+    editing = on;
+    editForm.hidden = !on;
+    editBtn.hidden = on;
+
+    if (on) {
+        document.getElementById("in-name").value = user.name;
+        document.getElementById("in-age").value = user.age || "";
+        document.getElementById("in-school").value = user.homeSchool;
+        document.getElementById("in-major").value = user.major;
+        document.getElementById("in-year").value = user.year;
+        document.getElementById("in-bio").value = user.bio;
+    }
+    renderExchange();
+}
+
+editBtn.addEventListener("click", () => setEditing(true));
+document.getElementById("cancel-btn").addEventListener("click", () => setEditing(false));
+
+editForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    user.name = document.getElementById("in-name").value.trim() || user.name;
+    user.age = Number(document.getElementById("in-age").value) || null;
+    user.homeSchool = document.getElementById("in-school").value.trim();
+    user.major = document.getElementById("in-major").value.trim();
+    user.year = document.getElementById("in-year").value.trim();
+    user.bio = document.getElementById("in-bio").value.trim();
+
+    // Later: fetch("/api/me", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(user) });
+
+    setEditing(false);
+    renderAll();
+});
+
+// --------------------------------
+// LOG OUT
+// --------------------------------
+
+document.getElementById("logout-btn").addEventListener("click", () => {
+    // Later: fetch("/api/logout", to end the session on the server
+    window.location.href = "Landing_Page.html";
+});
+
+// --------------------------------
+// MOBILE NAVIGATION
+// --------------------------------
+
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("nav-menu");
+
+hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("is-active");
+    navMenu.classList.toggle("active");
+});
+
+// --------------------------------
+// START
+// --------------------------------
+
+function renderAll() {
+    renderHeader();
+    renderIntro();
+    renderExchange();
+    renderActivity();
+    renderFriends();
+    renderRequests();
+}
+
+renderAll();
+
+</script>
+
+</body>
+</html>

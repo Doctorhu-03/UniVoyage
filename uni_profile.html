@@ -5,149 +5,65 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="css/landing_styles.css" />
+    <link rel="stylesheet" href="css/uni_profile_style.css" />
 
     <title>University Profile</title>
 
-    <style>
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .logo {
-            width: 230px;
-            height: 345px;
-            object-fit: cover;
-            border-radius: 5px;
-        }
-
-        .uni-header {
-            display: flex;
-            gap: 35px;
-            align-items: flex-start;
-            margin-bottom: 35px;
-        }
-
-        .logo {
-            width: 230px;
-            height: 345px;
-            object-fit: cover;
-            border-radius: 5px;
-        }
-
-        .uni-info {
-            flex: 1;
-        }
-
-        .uni-info h1 {
-            font-size: 36px;
-            margin-top: 0;
-            margin-bottom: 8px;
-        }
-
-        /*tabs*/
-        .tabs {
-            display: flex;
-            width: 100%;
-            border-bottom: 1px solid gray;
-            margin-bottom: 25px;
-        }
-
-        .tab {
-            flex: 1;
-            background: none;
-            border: none;
-            color: #9ab;
-            padding: 15px 5px;
-            font-size: 16px;
-            cursor: pointer;
-            text-align: center;
-            border-bottom: 3px solid transparent;
-        }
-
-        .tab:hover {
-            color: #427AA1;
-        }
-
-        .tab.active {
-            color: #427AA1;
-            border-bottom: 5px solid #a0fb64;
-            background-color: #F7F4F3
-            b
-        }
-
-        /*tab content*/
-        .tab-content {
-            display: none;
-            padding: 10px 0;
-            color: #427AA1;
-            line-height: 1.7;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .tab-content h2 {
-            color: #427AA1;
-            font-size: 25px;
-        }
-
-        .tab-content ul {
-            padding-left: 20px;
-        }
-
-        @media (max-width: 600px) {
-
-            body {
-                padding: 20px;
-            }
-
-            .uni-header {
-                flex-direction: column;
-            }
-
-            .logo {
-                width: 180px;
-                height: 270px;
-                margin: auto;
-            }
-
-            .uni-info h1 {
-                font-size: 28px;
-            }
-
-            .tab {
-                font-size: 12px;
-                padding: 12px 2px;
-            }
-
-        }
-    </style>
 
   </head>
   <body>
-    
+    <nav> 
+		<a href="Landing_Page.html" class="logo">
+			<h1>
+				<span class="uni">Uni</span><span class="voyage">Voyage</span>
+			</h1>
+		</a>
+		
+		<ul id="nav-menu">
+			<li class="nav item">
+				<a href="Course_Comparison.html" class="nav-link" id="nav-link">
+					Compare Courses
+				</a>
+			</li>
+			<li class="nav item">
+				<a href="discussion.html" class="nav-link" id="nav-link">
+					Discussion
+				</a>
+			</li>
+			<li class="nav item">
+				<a href="map.html" class="nav-link" id="nav-link">
+					Map
+				</a>
+			</li>
+			<li class="nav item">
+				<a href="my_profile.html" class="nav-link" id="nav-link">
+					My Profile
+				</a>
+			</li>
+		</ul>
+		
+		<div class="hamburger" id="hamburger">
+			<span class="row"></span>
+			<span class="row"></span>
+			<span class="row"></span>
+		</div>
+	</nav>
     
     <div class="container">
-
-
     
         <div class="uni-header">
     
-            <img
-                class="logo"
-                src="https://thumb.wikimedia.org/wikipedia/en/thumb/2/29/McGill_University_CoA.svg/960px-McGill_University_CoA.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail&_=20250626092314"
-                alt="University logo"
-            >
+            <img class="uni-logo" src="media/Uni Logos/McGill logo.png" alt="McGill logo">
     
             <div class="uni-info">
     
-                <h1>Name of University</h1>
+                <h1>
+                    <br>
+                    <span class="uni-name">Name of University</span>
+                </h1>
     
-                <div class="location">
-                    City, Country
+                <div class="uni-location">
+                    City, Country<br><br>
                 </div>
     
                 <p class="description">
@@ -164,58 +80,79 @@
         <div class="tabs">
     
             <button class="tab active" onclick="openTab('courses', this)">
-                Courses
+                <b>Courses</b>
             </button>
     
             <button class="tab" onclick="openTab('people', this)">
-                People
+                <b>People</b>
             </button>
-    
-            <button class="tab" onclick="openTab('campus', this)">
-                Campus
-            </button>
-    
     
         </div>
     
         <!--Courses offered-->
-        <div id="courses" class="tab-content active">
+        <div id="courses" class="tab-content">
     
-            <h2>Courses</h2>
+            <h2></b>Available Courses</h2>
     
-            <ul>
-                <li>COMP 202</li>
-                <li>COMP 307</li>
-                <li>COMP 445</li>
-                <li>COMP 421</li>
-                <li>etc.</li>
-            </ul>
+            <table class="course-list">
+                <tr class="course-names">
+                    <th>Course</th>
+                    <th>Title</th>    
+                </tr>
+                <tr class="course">
+                    <td>COMP 202</td>
+                    <td>Foundations of Programming.</td>
+                </tr>
+                <tr class="course">
+                    <td>COMP 307</td>
+                    <td>Principles of Web Development.</td>
+                </tr>
+                <tr class="course">
+                    <td>COMP 445</td>
+                    <td>Computational Linguistics.</td>
+                </tr>
+            </table>
     
         </div>    
     
         <!--People (Friends and others)-->
-        <div id="people" class="tab-content">
+        <div id="people" class="people-tab tab-content active">
     
             <h2>People</h2>
+            <p>See other users also interested in this university</p><br>
+            
+            <div class="search-bar">
+                <span class="search-icon">&#9906;</span>
+                <input type="text" placeholder="Find a user" id="userSearch">
+            </div>
+
+            <hr class="divider">
     
-            <ul>
-                <li>Person 1</li>
-                <li>Person 2</li>
-                <li>Person 3</li>
-                <li>Person 4</li>
-            </ul>
+            <div id="friends-content">
+              <h3>Friends</h3>
+              <ul class="friends-list" id="friendsList">
+                <li class="user-list-item">
+                    <img src="media/post.jpg" class="profile-picture">
+                    <p class="user-name">Friend's Name</p>
+                    <button class="following-button">Following</button>
+                </li>
+              </ul>
+            </div>
+
+            <hr class="divider">
+
+            <div id="other-users">
+              <h3>Other Users</h3>
+              <ul class="users-list" id="usersList">
+                <li class="user-list-item">
+                    <img src="media/post.jpg" class="profile-picture">
+                    <p class="user-name">User's Name</p>
+                    <button class="follow-button">Add Friend</button>
+                </li>
+              </ul>
+            </div>
     
         </div>
-    
-        <!-- Campus -->
-        <div id="campus" class="tab-content">
-    
-            <h2>Campus</h2>
-    
-            <p>Images of the campus</p>
-    
-        </div>
-    
     
     </div>
     
@@ -227,7 +164,6 @@
         function openTab(tabName, button) {
     
             // Hide all tab contents
-    
             let contents = document.getElementsByClassName("tab-content");
     
             for (let i = 0; i < contents.length; i++) {
@@ -236,9 +172,7 @@
     
             }
     
-    
             // Remove active styling from all buttons
-    
             let buttons = document.getElementsByClassName("tab");
     
             for (let i = 0; i < buttons.length; i++) {
@@ -249,19 +183,16 @@
     
     
             // Display the selected tab
-    
             document.getElementById(tabName).classList.add("active");
     
     
             // Highlight the selected button
-    
             button.classList.add("active");
     
         }
     
     </script>
     
-	
 	<script>
 		const hamburger = document.getElementById('hamburger');
 		const navMenu = document.getElementById("nav-menu");

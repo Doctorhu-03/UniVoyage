@@ -1,0 +1,462 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;900&display=swap');
+
+:root {
+    --primary-color: #427AA1;
+    --secondary-color: #ABE188;
+    --background-color: #F7F4F3;
+    --border-color: #EFE8E6;
+    --text-color: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Raleway", sans-serif;
+    background-color: var(--background-color);
+}
+
+/* NAVIGATION (same as map page) */
+
+nav {
+    background: var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    box-shadow: 2px 3px 2px var(--secondary-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.uni {
+    color: var(--primary-color);
+}
+
+.voyage {
+    color: var(--secondary-color);
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+nav li {
+    padding: 1rem;
+    font-size: 20px;
+}
+
+.nav-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--secondary-color);
+}
+
+/* HAMBURGER (same as map page) */
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger .row {
+    width: 35px;
+    height: 4px;
+    background-color: var(--primary-color);
+    display: block;
+    margin: 6px auto;
+    transition: 0.3s;
+}
+
+/* PROFILE LAYOUT */
+
+.profile-wrap {
+    max-width: 1100px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1.25rem;
+    color: var(--text-color);
+}
+
+.profile-wrap ul {
+    list-style: none;
+}
+
+.panel,
+.profile-header {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.panel {
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.panel h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.sub {
+    font-size: 13px;
+    color: #666;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    align-items: start;
+}
+
+.profile-grid .col > .panel:last-child {
+    margin-bottom: 0;
+}
+
+/* HEADER */
+
+.profile-header {
+    overflow: hidden;
+}
+
+.cover {
+    height: 150px;
+    background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+}
+
+.header-row {
+    display: flex;
+    gap: 1.2rem;
+    padding: 0 1.5rem 1.25rem;
+    margin-top: -50px;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 2.6rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid white;
+}
+
+.header-text {
+    flex: 1;
+    padding-top: 60px;
+}
+
+.header-text h2 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 0.2rem;
+}
+
+.header-text p {
+    line-height: 1.5;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.6rem;
+    padding-top: 65px;
+    align-items: flex-start;
+}
+
+/* ABOUT */
+
+.bio {
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+    font-size: 14px;
+}
+
+.info dt {
+    font-weight: 600;
+}
+
+/* EXCHANGE */
+
+#exchange h4 {
+    margin: 1.2rem 0 0.6rem;
+    font-size: 15px;
+}
+
+#exchange h3 + h4 {
+    margin-top: 0;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: var(--secondary-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.chip-x {
+    background: none;
+    border: none;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.add-row {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+    flex-wrap: wrap;
+}
+
+.add-row input {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* TABS */
+
+.tabs {
+    display: flex;
+    gap: 0.3rem;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 0.8rem;
+}
+
+.tabs button {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.6rem 1rem;
+    margin-bottom: -2px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+    color: var(--primary-color);
+    border-bottom-color: var(--secondary-color);
+}
+
+.badge {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 20px;
+    padding: 1px 8px;
+    font-size: 12px;
+}
+
+/* LIST ROWS (same look as map sidebar items) */
+
+.person,
+.post {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--background-color);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.post {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+}
+
+.person-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.empty {
+    color: #666;
+    padding: 0.4rem 0;
+    font-size: 14px;
+}
+
+.mini-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BUTTONS + FORM (same as map's profile button) */
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: 1px solid var(--primary-color);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #315e7d;
+    border-color: #315e7d;
+}
+
+.btn-light {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+.btn-light:hover {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-small {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+#edit-form label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 0.9rem;
+}
+
+#edit-form input,
+#edit-form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+#edit-form input:focus,
+#edit-form textarea:focus,
+.add-row input:focus {
+    outline: 2px solid var(--primary-color);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 1rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--background-color);
+        flex-direction: column;
+        box-shadow: 2px 3px 5px gray;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav li {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav .hamburger {
+        display: block;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .header-text,
+    .header-actions {
+        padding-top: 0;
+    }
+}

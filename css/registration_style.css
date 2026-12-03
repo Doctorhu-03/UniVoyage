@@ -1,0 +1,171 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	transition: var(--transition);
+}
+
+
+ body {
+	font-family: "Raleway", Raleway;
+	background-color: var(--background-color);
+	justify-content: center; 
+	align-items: center;  
+ }
+ 
+
+.registration_box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 85vh;
+    padding: 3rem 1rem;
+}
+
+.registration_box form {
+    width: 100%;
+    max-width: 550px;
+
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.main {
+    padding: 2.5rem;
+}
+
+.main h1 {
+    color: var(--primary-color);
+    font-size: 2.3rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.main p {
+    color: #555;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.main hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 1.5rem 0;
+}
+
+.main label {
+    display: block;
+    color: var(--primary-color);
+    font-size: 1rem;
+    font-weight: var(--bold-font);
+    margin-bottom: 0.5rem;
+}
+
+
+.main input,
+.main select {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.3rem;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    background-color: #fff;
+    color: #333;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.main input::placeholder {
+    color: #999;
+}
+
+.main input:focus,
+.main select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(66, 122, 161, 0.15);
+}
+
+.registerbtn {
+    display: block;
+    width: 100%;
+
+    padding: 0.9rem;
+    margin-top: 1.5rem;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--primary-color);
+    color: white;
+
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: var(--bold-font);
+
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.registerbtn:hover {
+    background-color: #356681;
+    transform: translateY(-2px);
+}
+
+
+.signin {
+    background-color: var(--border-color);
+    padding: 1.2rem;
+    text-align: center;
+}
+
+.signin p {
+    color: #555;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.signin a {
+    color: var(--primary-color);
+    font-weight: var(--bold-font);
+    text-decoration: none;
+}
+
+.signin a:hover {
+    color: #7da85f;
+    text-decoration: underline;
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .registration_box {
+        padding: 1.5rem 1rem;
+        min-height: 80vh;
+    }
+
+    .registration_box form {
+        max-width: 100%;
+    }
+
+    .main {
+        padding: 1.5rem;
+    }
+
+    .main h1 {
+        font-size: 2rem;
+    }
+}

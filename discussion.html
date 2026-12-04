@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="css/discussion_style.css" />
 
     <title>Discussion Board</title>
-
   </head>
 
   <body>
@@ -51,31 +50,48 @@
 
     <!--Main Feed-->
     <div class="feed">
-      
-        <div class="header">
+      <div class="header">
         <h2>Discussion Board</h2>
       </div>
-      <hr class=divider>
+      <hr class="divider" />
+
       <div class="post-box">
-        <form>
-            <div class="post-input">
-                <img src="media/post.jpg" class="profile-picture">
-                <input type="text" placeholder="What's on your mind?">
-            </div>
-            <button class="post-button">Post</button>
+        <form id="post-form" novalidate>
+          <div class="post-input">
+            <img src="media/post.jpg" class="profile-picture" alt="Your profile picture" />
+            <input
+              type="text"
+              id="post-text"
+              placeholder="What's on your mind?"
+              maxlength="500"
+              autocomplete="off"
+              aria-label="Write a post"
+            />
+          </div>
+          <p class="form-error" id="post-error" role="alert" hidden></p>
+          <div class="post-footer">
+            <details class="tag-picker" id="tag-picker">
+              <summary id="tag-summary">Tag universities</summary>
+              <div class="tag-options" id="tag-options"></div>
+            </details>
+            <button type="submit" class="post-button">Post</button>
+          </div>
         </form>
       </div>
 
+      <div id="post-list" aria-live="polite"></div>
+    </div>
     </div>
 
-
     <script>
-		const hamburger = document.getElementById('hamburger');
-		const navMenu = document.getElementById("nav-menu");
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('nav-menu');
 
-		hamburger.addEventListener('click', () => {
-			hamburger.classList.toggle('is-active');
-			navMenu.classList.toggle('active');
-		});
-	</script>
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('is-active');
+        navMenu.classList.toggle('active');
+      });
+    </script>
+    <script src="js/discussion.js"></script>
   </body>
+</html>

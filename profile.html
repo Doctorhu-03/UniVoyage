@@ -96,7 +96,7 @@
                     <input type="search" id="friend-search" placeholder="Search by name, university, or major">
                     <h3>My friends</h3>
                     <ul id="friends-list"></ul>
-                    <h3>People you can add</h3>
+                    <h3>Find people</h3>
                     <ul id="available-users"></ul>
                 </div>
                 <ul id="tab-requests" hidden></ul>
@@ -320,9 +320,9 @@ function personRow(person, buttons) {
 
     const info = el("div", "person-info");
     info.appendChild(el("strong", "", person.name));
-    let details = person.school;
+    let details = person.school || "";
     if (details && person.major) details += " • ";
-    details += person.major;
+    if (person.major) details += person.major;
     info.appendChild(el("span", "sub", details));
     li.appendChild(info);
 
@@ -387,15 +387,30 @@ function renderAvailableUsers() {
         const details = person.name + " " + person.school + " " + (person.major || "");
         if (details.toLowerCase().indexOf(searchText) === -1) continue;
 
-        const addButton = button("Add friend", "", function () {
-            performFriendAction(person.id, "request");
-        });
-        list.appendChild(personRow(person, [addButton]));
+        let actionButton;
+        if (person.relationship_status === "available") {
+            actionButton = button("Add friend", "", function () {
+                performFriendAction(person.id, "request");
+            });
+        } else if (person.relationship_status === "received") {
+            actionButton = button("Accept request", "", function () {
+                performFriendAction(person.id, "accept");
+            });
+        } else if (person.relationship_status === "sent") {
+            actionButton = button("Cancel request", "btn-light", function () {
+                performFriendAction(person.id, "cancel");
+            });
+        } else {
+            actionButton = button("Friends", "btn-light", function () {});
+            actionButton.disabled = true;
+        }
+
+        list.appendChild(personRow(person, [actionButton]));
         matchingUsers++;
     }
 
     if (matchingUsers === 0) {
-        list.appendChild(emptyItem("No users found."));
+        list.appendChild(emptyItem("No other users found."));
     }
 }
 

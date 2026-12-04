@@ -55,6 +55,12 @@ if ($action === "request") {
                            WHERE user1_id = ? AND user2_id = ? AND status = 'pending'");
     $stmt->execute([$other, $me]);
 
+} elseif ($action === "cancel") {
+    // Only the sender can cancel their own pending request.
+    $stmt = $pdo->prepare("DELETE FROM friendships
+                           WHERE user1_id = ? AND user2_id = ? AND status = 'pending'");
+    $stmt->execute([$me, $other]);
+
 } elseif ($action === "decline" || $action === "remove") {
     // Delete the row whichever direction it was created in
     $stmt = $pdo->prepare("DELETE FROM friendships

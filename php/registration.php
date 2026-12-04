@@ -96,6 +96,6 @@ try {
 session_regenerate_id(true);
 $_SESSION["user_id"] = (int) $pdo->lastInsertId();
 
-header("Location: ../profile.html");
+header("Location: ../Landing_Page.html");
 exit;
 ?>

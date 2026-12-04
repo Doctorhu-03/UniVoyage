@@ -26,7 +26,7 @@ if (!$user || !password_verify($password, $user["password"])) {
 session_regenerate_id(true);
 $_SESSION["user_id"] = (int) $user["user_id"];
 
-header("Location: ../profile.html");
+header("Location: ../Landing_Page.html");
 exit;
 
 function showSignInError(): void

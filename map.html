@@ -30,9 +30,9 @@
     <ul id="nav-menu">
         <li><a href="about_us" class="nav-link">About Us</a></li>
         <li><a href="Course_Comparison.html" class="nav-link">Compare Courses</a></li>
-        <li><a href="discussion" class="nav-link">Discussion</a></li>
+        <li><a href="discussion.html" class="nav-link">Discussion</a></li>
         <li><a href="Map.html" class="nav-link active">Map</a></li>
-        <li><a href="my_profile" class="nav-link">My Profile</a></li>
+        <li><a href="profile.html" class="nav-link">My Profile</a></li>
     </ul>
 
     <div class="hamburger" id="hamburger">
@@ -127,9 +127,7 @@
 
 <script>
 
-// --------------------------------
 // UNIVERSITY DATA
-// --------------------------------
 
 const universities = [
     {
@@ -241,6 +239,18 @@ const universities = [
         ]
     },
     {
+        name: "University of Munich",
+        city: "Munich",
+        country: "Germany",
+        coordinates: [48.1508, 11.5802],
+        description: "Explore student life and exchange opportunities in Munich, Germany.",
+        attractions: [
+            { name: "Marienplatz", coordinates: [48.1374, 11.5755] },
+            { name: "English Garden", coordinates: [48.1642, 11.6055] },
+            { name: "Deutsches Museum", coordinates: [48.1299, 11.5833] }
+        ]
+    },
+    {
         name: "Technical University of Denmark",
         city: "Kongens Lyngby",
         country: "Denmark",
@@ -255,9 +265,7 @@ const universities = [
 ];
 
 
-// --------------------------------
 // INITIALIZE MAP
-// --------------------------------
 
 // maxBounds stops vertical scrolling past the poles, while the huge
 // longitude range keeps horizontal scrolling effectively endless.
@@ -298,16 +306,13 @@ const attractionIcon = L.divIcon({
 });
 
 
-// --------------------------------
 // WORLD PINS (repeat on every copy of the world)
-// --------------------------------
 
 function drawWorldPins(force = false) {
 
-    // Which copy of the world is in the centre of the screen?
     const currentWorld = Math.round(map.getCenter().lng / 360);
 
-    // Only redraw when you've moved into a different copy
+    // Only redraw if moved into a different copy
     if (!force && currentWorld === lastWorld) return;
     lastWorld = currentWorld;
 
@@ -342,9 +347,7 @@ map.on("moveend", () => {
 });
 
 
-// --------------------------------
 // WORLD MAP
-// --------------------------------
 
 function showWorldMap() {
 
@@ -372,9 +375,7 @@ function showWorldMap() {
     renderUniversityList(universities);
 }
 
-// --------------------------------
 // DISPLAY UNIVERSITY LIST
-// --------------------------------
 
 function renderUniversityList(list) {
 
@@ -399,11 +400,13 @@ function renderUniversityList(list) {
     });
 }
 
-// --------------------------------
 // CITY MAP
-// --------------------------------
+
+let selectedUniversity = null;
 
 function showCityMap(university) {
+
+    selectedUniversity = university;
 
     // Stop redrawing world pins while zoomed into a city
     inWorldView = false;
@@ -492,9 +495,7 @@ function showCityMap(university) {
     });
 }
 
-// --------------------------------
 // SEARCH FUNCTION
-// --------------------------------
 
 document.getElementById("university-search")
 .addEventListener("input", function() {
@@ -534,25 +535,29 @@ document.getElementById("university-search")
 });
 
 
-// --------------------------------
 // BACK BUTTON
-// --------------------------------
 
 document.getElementById("back-button")
 .addEventListener("click", showWorldMap);
 
-// --------------------------------
 // UNIVERSITY PROFILE BUTTON
-// --------------------------------
 
 document.querySelector(".profile-button")
 .addEventListener("click", () => {
-    alert("University profile page will be connected here.");
+
+    if (selectedUniversity) {
+
+        const uniName = selectedUniversity.name
+            .toLowerCase()
+            .replaceAll(" ", "-");
+
+        window.location.href =
+            "uni_profile.php?university=" + uniName;
+    }
+
 });
 
-// --------------------------------
 // MOBILE NAVIGATION
-// --------------------------------
 
 const hamburger = document.getElementById("hamburger");
 const navMenu = document.getElementById("nav-menu");

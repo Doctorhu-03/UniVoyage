@@ -1,0 +1,150 @@
+CREATE TABLE `universities` (
+  `university_id` int(11) NOT NULL,
+  `university_name` varchar(225) NOT NULL,
+  `city` varchar(100) NOT NULL
+);
+
+INSERT INTO `universities` (`university_id`, `university_name`, `city`) VALUES
+(1, 'McGill University', 'Montreal'),
+(2, 'University of Munich', 'Munich'),
+(3, 'University of Leeds', 'Leeds'),
+(4, 'University of Melbourne', 'Melbourne'),
+(5, 'University of Hong Kong', 'Hong Kong'),
+(6, 'TsingHua University', 'Beijing'),
+(7, 'Korea University', 'Seoul'),
+(8, 'Carlos III University of Madrid', 'Madrid'),
+(9, 'Univsersity of Copenhagen', 'Copenhagen'),
+(10, 'University of Toronto', 'Toronto'),
+(11, 'University of Edinburgh', 'Edinburgh'),
+(12, 'University of Bolonia', 'Bolonia'),
+(13, 'Nanyang Technological University', 'Singapore'),
+(14, 'University of Strasbourg', 'Strasbourg'),
+(15, 'Waseda University', 'Tokyo'),
+(16, 'University of Auckland', 'Auckland');
+
+CREATE TABLE courses (
+	course_id INT AUTO_INCREMENT PRIMARY KEY,
+    university_id INT NOT NULL,
+    level_ INT NOT NULL,
+    course_code VARCHAR(30) NOT NULL,
+    course_name VARCHAR(300) NOT NULL,
+    
+    FOREIGN KEY (university_id)
+    REFERENCES universities(university_id)
+);
+INSERT INTO courses 
+(university_id, level_, course_code, course_name)
+VALUES
+/* McGill */
+(1, 0, 'COMPXXX','Computer Science (Sci) XXX'),
+(1, 1, 'COMP1XX','Computer Science (Sci) 1XX'),
+(1, 2,'COMP2XX', 'Computer Science (Sci) 2XX'),
+(1, 3, 'COMP3XX','Computer Science (Sci) 3XX'),
+(1, 4,'COMP4XX', 'Computer Science (Sci) 4XX'), /* 5 */
+
+(1, 5, 'COMP5XX', 'Computer Science (Sci) 5XX'),
+(1, 2,'COMP202', 'Foundations of Programming'),
+(1, 2,'COMP204', 'Computer Programming for Life Sciences'),
+(1, 2, 'COMP206', 'Introduction to Software Systems'),
+(1, 2, 'COMP250', 'Introduction to Computer Science'), /* 10 */
+
+(1, 2,'COMP251', 'Algorithms and Data Structures'), 
+(1, 2,'COMP252', 'Honours Algorithms and Data Structures'),
+(1, 2,'COMP273', 'Introduction to Computer Systems'),
+(1, 3,'COMP302', 'Programming Languages and Paradigms'),
+(1, 3, 'COMP303', 'Software Design'), /* 15 */
+
+(1, 3,'COMP307', 'Principles of Web Development'),
+(1, 3,'COMP308', 'Computer Systems Lab'),
+(1, 3, 'COMP310', 'Operating Systems'),
+(1, 3,'COMP322', 'Introduction to C++'), 
+(1, 3, 'COMP330', 'Theory of Computation'), /* 20 */
+
+(1, 3,'COMP350', 'Numerical Computing'),
+(1, 3,'COMP360', 'Algorithm Design'),
+(1, 3,'COMP370', 'Introduction to Data Science'),
+(1, 4,'COMP401', 'Project in Biology and Computer Science'),
+(1, 4,'COMP409', 'Concurrent Programming'), /* 25 */
+
+(1, 4,'COMP417', 'Introduction to Robotics and Intelligent Systems'), 
+(1, 4,'COMP421', 'Database Systems'),
+(1, 4, 'COMP424', 'Artificial Intelligence'),
+(1, 4, 'COMP462', 'Computational Biology Methods'),
+(1, 4,'COMP499', 'Undergraduate Bioinformatics Seminar'), /* 30 */
+
+(1, 5,'COMP520', 'Compiler Design'),
+(1, 5,'COMP521', 'Modern Computer Games'),
+(1, 5,'COMP525', 'Formal Verification'),
+(1, 5,'COMP526', 'Probabilistic Reasoning and AI'),
+(1, 5,'COMP529', 'Software Architecture'), /* 35 */
+
+(1, 5,'COMP533', 'Model-Driven Software Development'),
+(1, 5,'COMP535', 'Computer Networks 1'), 
+(1, 5,'COMP540', 'Matrix Computations'),
+(1, 5,'COMP547', 'Cryptography and Data Security'),
+(1, 5,'COMP550', 'Natural Language Processing'), /* 40 */
+ 
+(1, 5,'COMP551', 'Applied Machine Learning'),
+(1, 5,'COMP552', 'Combinatorial Optimization'),
+(1, 5,'COMP557', 'Fundamentals of Computer Graphics'),
+(1, 5,'COMP558', 'Fundamentals of Computer Vision'),
+(1, 5,'COMP561', 'Computational Biology Methods and Research'), /* 45 */
+
+(1, 5,'COMP564', 'Computational Gene Regulation'),
+(1, 5,'COMP566', 'Discrete Optimization 1'),
+(1, 5,'COMP567', 'Discrete Optimization 2'),
+
+/* Munich */
+(2, NULL, 'IN2003', 'Efficient Algorithms and Data Structures'), 
+(2, NULL, 'IN0006', 'Introduction to Software Engineering'), /* 50 */
+
+(2, NULL, 'IN2004', 'Efficient Algorithms and Data Structures II'), 
+(2, NULL, 'IN0012', 'Bachelor Practical Course'),
+(2, NULL, 'IN2147', 'Parallel Programming'),
+(2, NULL, 'CIT3330000', 'Introduction to Mobile Robotics'),
+(2, NULL, 'CIT433028', 'Foundations of Modern Robotics'), /* 55 */
+
+(2, NULL, '19301510', 'Database Systems'),
+(2, NULL, 'IN0008', 'Fundamentals of Databases'),
+(2, NULL, 'IN2062', 'Techniques in Artificial Intelligence'),
+(2, NULL, 'IN2406', 'Fundamentals of Artificial Intelligence'),
+(2, NULL, 'EI78074', 'Intelligent Machine Programming Lab'), /* 60 */
+
+(2, NULL, 'IN2018', 'Augmented Reality'), 
+(2, NULL, 'IN2106', 'Intelligent Machine Programming Lab'),
+(2, NULL, 'IN2111', '3D User Interfaces'),
+(2, NULL, 'IN2305', 'Cyber-Physical Systems'),
+(2, NULL, 'IN2064', 'Machine Learning'),/* 65 */
+
+(2, NULL, '0000000744', 'Autonomous Drone Racing Project Course'), 
+(2, NULL, '0000004107', 'Foundations and Applications of Graph Neural Networks'),
+(2, NULL, 'CIT4310008', 'Brain-inspired Computing for AI'),
+(2, NULL, 'IN2183', 'Modern Trends in High Performance Computing'),
+(2, NULL, 'IN2356', 'Autonomous Driving'), /* 70 */
+
+(2, NULL, 'EI70270', 'Neuroprosthetics'), 
+(2, NULL, 'EI78053', 'Project Laboratory Brain-Computer'),
+(2, NULL, 'IN40025', 'Praktikum: Developing Reliable Decoders for a Brain-Computer-Interface'),
+
+/* Leeds */
+
+(3, NULL, 'COMP3943','Algorithms & Complexity'),
+(3, NULL, 'COMP3011','Web Services and Web Data'), /* 75 */
+
+(3, NULL, 'COMP3221','Parallel Computation'), 
+(3, NULL, 'COMP3270','High-performance Computing'),
+(3, NULL, 'COMP3631','Intelligent Systems and Robotics'),
+(3, NULL, 'COMP3611','Machine Learning'),
+(3, NULL, 'COMP3771','User Adaptive Intelligent Systems'), /* 80 */
+
+(3, NULL, 'COMP3911','Secure Computing'), 
+(3, NULL, 'COMP3940','Graph Algorithms and Complexity Theory'),
+(3, NULL, 'COMP3211','Distributed Systems'),
+(3, NULL, 'COMP3212','Resilient Distributed Systems'),
+(3, NULL, 'COMP3223','Cryptography & Secure systems'), /* 85 */
+
+(3, NULL, 'COMP3620','Neural Networks & Deep Learning'), 
+(3, NULL, 'COMP3260','Neural Networks & Deep Learning'),
+(3, NULL, 'COMP3910','Combinatorial Optimism'),
+(3, NULL, 'COMP3811','Computer Graphics'),
+(3, NULL, 'COMP3812','Computer Graphics'); /* 90 */

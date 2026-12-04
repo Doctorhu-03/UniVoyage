@@ -1,7 +1,6 @@
 (function () {
     'use strict';
   
-    /* ---------- EDIT THIS LIST to match the universities on UniVoyage ---------- */
     const UNIVERSITIES = [
       'University of Toronto',
       'McGill University',
@@ -12,7 +11,8 @@
       'Waseda University',
       'Technical University of Denmark',
       'National University of Singapore',
-      'Tsinghua University'
+      'Tsinghua University',
+      'University of Munich'
     ];
   
     const STORAGE_KEY = 'univoyage_posts';

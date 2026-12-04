@@ -44,7 +44,7 @@
     }
 
 .uni-header {
-    display: flex;
+    display: none;
     gap: 35px;
     align-items: flex-start;
     margin-bottom: 35px;
@@ -330,6 +330,10 @@ th {
 .follow-button:hover {
   background-color: var(--secondary-color);
   color: white;
+}
+
+.view {
+  display:flex;
 }
 
 @media (max-width: 600px) {

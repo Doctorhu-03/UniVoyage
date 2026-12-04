@@ -403,7 +403,11 @@ function renderUniversityList(list) {
 // CITY MAP
 // --------------------------------
 
+let selectedUniversity = null;
+
 function showCityMap(university) {
+
+    selectedUniversity = university;
 
     // Stop redrawing world pins while zoomed into a city
     inWorldView = false;
@@ -547,7 +551,17 @@ document.getElementById("back-button")
 
 document.querySelector(".profile-button")
 .addEventListener("click", () => {
-    alert("University profile page will be connected here.");
+
+    if (selectedUniversity) {
+
+        const uniName = selectedUniversity.name
+            .toLowerCase()
+            .replaceAll(" ", "-");
+
+        window.location.href =
+            "uni_profile.php?university=" + uniName;
+    }
+
 });
 
 // --------------------------------

@@ -116,7 +116,7 @@ let editing = false;
 
 // HELPERS
 
-// Send a request to PHP. Include data when we want to save something.
+// Send a request to a PHP file and return the server's response.
 async function api(url, method, data) {
     const settings = {
         method: method,
@@ -359,6 +359,7 @@ function renderFriends() {
     }
 }
 
+// Show users who match the search and let the signed-in user send a request.
 function renderAvailableUsers() {
     const list = document.getElementById("available-users");
     const searchText = document.getElementById("friend-search").value.toLowerCase().trim();
@@ -407,6 +408,7 @@ function renderRequests() {
     }
 }
 
+// Send friend requests and updates to PHP, then refresh both people lists.
 async function performFriendAction(id, action) {
     try {
         // The server saves the request or friendship change.
@@ -462,10 +464,9 @@ function setEditing(on) {
 editBtn.addEventListener("click", function () {
     setEditing(true);
 });
-document.getElementById("cancel-btn").addEventListener("click", function () {
-    cancelEdit();
-});
+document.getElementById("cancel-btn").addEventListener("click", cancelEdit);
 
+// Reload saved data to discard any unsaved form changes.
 async function cancelEdit() {
     try {
         await loadProfile();
@@ -481,6 +482,7 @@ editForm.addEventListener("submit", function (event) {
     saveProfile();
 });
 
+// Save edits and exchange lists, then reload the saved values from the server.
 async function saveProfile() {
     const updatedUser = {};
     updatedUser.name = document.getElementById("in-name").value.trim();
@@ -504,10 +506,9 @@ async function saveProfile() {
 
 // LOG OUT
 
-document.getElementById("logout-btn").addEventListener("click", function () {
-    logOut();
-});
+document.getElementById("logout-btn").addEventListener("click", logOut);
 
+// End the server session before returning to the landing page.
 async function logOut() {
     try {
         await api("php/log_out.php", "POST");
@@ -529,6 +530,7 @@ hamburger.addEventListener("click", function () {
 
 // START
 
+// Redraw the profile sections after profile data changes.
 function renderAll() {
     renderHeader();
     renderIntro();
@@ -538,8 +540,8 @@ function renderAll() {
     renderRequests();
 }
 
+// Load the signed-in user's profile from PHP and display it.
 async function loadProfile() {
-    // PHP reads the session to determine which user's profile to return.
     const data = await api("php/get_profile.php", "GET");
     user.name = data.name || "";
     user.age = data.age || null;

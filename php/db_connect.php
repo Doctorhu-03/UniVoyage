@@ -10,7 +10,7 @@ try {
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
         $username,
         $password
-    );
+    ); 
 
     $pdo->setAttribute(
         PDO::ATTR_ERRMODE,

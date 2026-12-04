@@ -98,42 +98,37 @@
 
 <script>
 
-// --------------------------------
-// SAMPLE USER DATA
-// Replace with: fetch("/api/me").then(r => r.json()) once the backend exists
-// --------------------------------
-
+// The server fills this object with the signed-in user's database information.
 let user = {
     name: "", age: null, homeSchool: "", major: "", year: "", bio: "",
-    wantList: [], pastList: [], friends: [], requests: [], activity: []
+    wantList: [], pastList: [], friends: [], requests: [], activity: null
 };
 
 let editing = false;
 
-
-// --------------------------------
-// API HELPER
-// --------------------------------
-
-async function api(url, body) {
-    const res = await fetch(url, body ? {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
-    } : undefined);
-
-    if (res.status === 401) {
-        window.location.href = "Landing_Page.html";
-        throw new Error("Not logged in");
-    }
-    if (!res.ok) throw new Error("Request failed");
-    return res.json();
-}
-
-
 // --------------------------------
 // HELPERS
 // --------------------------------
+
+// Send a request to PHP. Include data when we want to save something.
+async function api(url, method, data) {
+    const settings = {
+        method: method,
+        credentials: "same-origin"
+    };
+
+    if (data !== undefined && data !== null) {
+        settings.headers = { "Content-Type": "application/json" };
+        settings.body = JSON.stringify(data);
+    }
+
+    const response = await fetch(url, settings);
+    const responseData = await response.json();
+    if (!response.ok) {
+        throw new Error(responseData.error || "The request failed.");
+    }
+    return responseData;
+}
 
 function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -143,8 +138,21 @@ function el(tag, className, text) {
 }
 
 function initials(name) {
-    return (name || "?").split(" ").filter(Boolean).slice(0, 2)
-        .map(w => w[0].toUpperCase()).join("");
+    if (!name) return "?";
+
+    const words = name.split(" ");
+    let result = "";
+    let lettersAdded = 0;
+
+    for (let i = 0; i < words.length; i++) {
+        if (words[i] !== "") {
+            result += words[i][0].toUpperCase();
+            lettersAdded++;
+            if (lettersAdded === 2) break;
+        }
+    }
+
+    return result || "?";
 }
 
 function emptyItem(text) {
@@ -166,11 +174,17 @@ function renderHeader() {
     document.getElementById("avatar").textContent = initials(user.name);
     document.getElementById("name").textContent = user.name;
 
-    document.getElementById("headline").textContent =
-        [user.homeSchool, user.major].filter(Boolean).join(" • ");
+    let headline = user.homeSchool;
+    if (headline && user.major) headline += " • ";
+    headline += user.major;
+    document.getElementById("headline").textContent = headline;
 
+    let activitySummary = "activity not connected";
+    if (Array.isArray(user.activity)) {
+        activitySummary = user.activity.length + " posts and replies";
+    }
     document.getElementById("stats").textContent =
-        user.friends.length + " friends • " + user.activity.length + " posts and replies";
+        user.friends.length + " friends • " + activitySummary;
 }
 
 function renderIntro() {
@@ -180,17 +194,14 @@ function renderIntro() {
     box.appendChild(el("p", "bio", user.bio || "No bio yet."));
 
     const info = el("dl", "info");
-    const rows = [
-        ["Age", user.age],
-        ["Home university", user.homeSchool],
-        ["Major", user.major],
-        ["Year", user.year]
-    ];
-    rows.forEach(([label, value]) => {
-        if (!value) return;
-        info.appendChild(el("dt", "", label));
-        info.appendChild(el("dd", "", String(value)));
-    });
+    const labels = ["Age", "Home university", "Major", "Year", "Member since"];
+    const values = [user.age, user.homeSchool, user.major, user.year, user.joined];
+    for (let i = 0; i < labels.length; i++) {
+        if (values[i]) {
+            info.appendChild(el("dt", "", labels[i]));
+            info.appendChild(el("dd", "", String(values[i])));
+        }
+    }
     box.appendChild(info);
 }
 
@@ -213,22 +224,26 @@ function chip(text, onRemove) {
 
 function addRow(placeholders, onAdd) {
     const row = el("form", "add-row");
-    const inputs = placeholders.map(ph => {
+    const inputs = [];
+    for (let i = 0; i < placeholders.length; i++) {
         const input = el("input");
         input.type = "text";
-        input.placeholder = ph;
-        input.setAttribute("aria-label", ph);
+        input.placeholder = placeholders[i];
+        input.setAttribute("aria-label", placeholders[i]);
         row.appendChild(input);
-        return input;
-    });
+        inputs.push(input);
+    }
     const add = el("button", "btn btn-small", "Add");
     add.type = "submit";
     row.appendChild(add);
 
-    row.addEventListener("submit", event => {
+    row.addEventListener("submit", function (event) {
         event.preventDefault();
-        const values = inputs.map(i => i.value.trim());
-        if (values[0]) onAdd(values);
+        const values = [];
+        for (let i = 0; i < inputs.length; i++) {
+            values.push(inputs[i].value.trim());
+        }
+        if (values.length > 0 && values[0] !== "") onAdd(values);
     });
     return row;
 }
@@ -242,13 +257,17 @@ function renderExchange() {
     box.appendChild(el("h4", "", "Wants to go on exchange"));
     const want = el("ul", "chips");
     if (user.wantList.length === 0) want.appendChild(emptyItem("No schools added yet."));
-    user.wantList.forEach((item, i) => {
-        want.appendChild(chip(item.school, () => { user.wantList.splice(i, 1); renderExchange(); }));
-    });
+    for (let i = 0; i < user.wantList.length; i++) {
+        const item = user.wantList[i];
+        want.appendChild(chip(item.school, function () {
+            user.wantList.splice(i, 1);
+            renderExchange();
+        }));
+    }
     box.appendChild(want);
     if (editing) {
-        box.appendChild(addRow(["School name"], ([school]) => {
-            user.wantList.push({ school });
+        box.appendChild(addRow(["School name"], function (values) {
+            user.wantList.push({ school: values[0] });
             renderExchange();
         }));
     }
@@ -257,14 +276,19 @@ function renderExchange() {
     box.appendChild(el("h4", "", "Has been on exchange"));
     const past = el("ul", "chips");
     if (user.pastList.length === 0) past.appendChild(emptyItem("No past exchanges yet."));
-    user.pastList.forEach((item, i) => {
-        const label = item.school + (item.term ? " • " + item.term : "");
-        past.appendChild(chip(label, () => { user.pastList.splice(i, 1); renderExchange(); }));
-    });
+    for (let i = 0; i < user.pastList.length; i++) {
+        const item = user.pastList[i];
+        let label = item.school;
+        if (item.term) label += " • " + item.term;
+        past.appendChild(chip(label, function () {
+            user.pastList.splice(i, 1);
+            renderExchange();
+        }));
+    }
     box.appendChild(past);
     if (editing) {
-        box.appendChild(addRow(["School name", "Term (optional)"], ([school, term]) => {
-            user.pastList.push({ school, term });
+        box.appendChild(addRow(["School name", "Term (optional)"], function (values) {
+            user.pastList.push({ school: values[0], term: values[1] });
             renderExchange();
         }));
     }
@@ -280,41 +304,59 @@ function personRow(person, buttons) {
 
     const info = el("div", "person-info");
     info.appendChild(el("strong", "", person.name));
-    info.appendChild(el("span", "sub", [person.school, person.major].filter(Boolean).join(" • ")));
+    let details = person.school;
+    if (details && person.major) details += " • ";
+    details += person.major;
+    info.appendChild(el("span", "sub", details));
     li.appendChild(info);
 
-    buttons.forEach(b => li.appendChild(b));
+    for (let i = 0; i < buttons.length; i++) {
+        li.appendChild(buttons[i]);
+    }
     return li;
 }
 
 function renderActivity() {
     const list = document.getElementById("tab-activity");
     list.innerHTML = "";
-    if (user.activity.length === 0) return list.appendChild(emptyItem("No activity yet."));
+    if (!Array.isArray(user.activity)) {
+        list.appendChild(emptyItem("Activity isn't connected to the database yet."));
+        return;
+    }
+    if (user.activity.length === 0) {
+        list.appendChild(emptyItem("No activity yet."));
+        return;
+    }
 
-    user.activity.forEach(item => {
+    for (let i = 0; i < user.activity.length; i++) {
+        const item = user.activity[i];
         const li = el("li", "post");
-        const verb = item.type === "posted" ? "Posted: " : "Replied to: ";
+        let verb = "Replied to: ";
+        if (item.type === "posted") verb = "Posted: ";
         li.appendChild(el("strong", "", verb + item.title));
 
-        const detail = item.date + (item.replies !== undefined ? " • " + item.replies + " replies" : "");
+        let detail = item.date;
+        if (item.replies !== undefined) detail += " • " + item.replies + " replies";
         li.appendChild(el("span", "sub", detail));
         list.appendChild(li);
-    });
+    }
 }
 
 function renderFriends() {
     const list = document.getElementById("tab-friends");
     list.innerHTML = "";
-    if (user.friends.length === 0) return list.appendChild(emptyItem("No friends yet."));
+    if (user.friends.length === 0) {
+        list.appendChild(emptyItem("No friends yet."));
+        return;
+    }
 
-    user.friends.forEach(friend => {
-        const remove = button("Remove", "btn-light", () => {
-            user.friends = user.friends.filter(f => f.id !== friend.id);
-            renderAll();
+    for (let i = 0; i < user.friends.length; i++) {
+        const friend = user.friends[i];
+        const remove = button("Remove", "btn-light", function () {
+            performFriendAction(friend.id, "remove");
         });
         list.appendChild(personRow(friend, [remove]));
-    });
+    }
 }
 
 function renderRequests() {
@@ -325,32 +367,48 @@ function renderRequests() {
     badge.hidden = user.requests.length === 0;
     badge.textContent = user.requests.length;
 
-    if (user.requests.length === 0) return list.appendChild(emptyItem("No pending requests."));
+    if (user.requests.length === 0) {
+        list.appendChild(emptyItem("No pending requests."));
+        return;
+    }
 
-    user.requests.forEach(person => {
-        const accept = button("Accept", "", () => {
-            user.requests = user.requests.filter(r => r.id !== person.id);
-            user.friends.push(person);
-            renderAll();
+    for (let i = 0; i < user.requests.length; i++) {
+        const person = user.requests[i];
+        const accept = button("Accept", "", function () {
+            performFriendAction(person.id, "accept");
         });
-        const decline = button("Decline", "btn-light", () => {
-            user.requests = user.requests.filter(r => r.id !== person.id);
-            renderAll();
+        const decline = button("Decline", "btn-light", function () {
+            performFriendAction(person.id, "decline");
         });
         list.appendChild(personRow(person, [accept, decline]));
-    });
+    }
 }
 
-document.querySelectorAll(".tabs button").forEach(tab => {
-    tab.addEventListener("click", () => {
-        document.querySelectorAll(".tabs button").forEach(t =>
-            t.setAttribute("aria-selected", t === tab));
+async function performFriendAction(id, action) {
+    try {
+        // The server updates the friendship row; reload to show its saved state.
+        await api("php/friend_action.php", "POST", { id, action });
+        await loadProfile();
+    } catch (error) {
+        alert(error.message);
+    }
+}
 
-        ["activity", "friends", "requests"].forEach(name => {
-            document.getElementById("tab-" + name).hidden = name !== tab.dataset.tab;
-        });
+const tabs = document.querySelectorAll(".tabs button");
+for (let i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () {
+        const selectedTab = tabs[i].getAttribute("data-tab");
+        for (let j = 0; j < tabs.length; j++) {
+            tabs[j].setAttribute("aria-selected", tabs[j] === tabs[i]);
+        }
+
+        const tabNames = ["activity", "friends", "requests"];
+        for (let j = 0; j < tabNames.length; j++) {
+            document.getElementById("tab-" + tabNames[j]).hidden =
+                tabNames[j] !== selectedTab;
+        }
     });
-});
+}
 
 // --------------------------------
 // EDIT PROFILE
@@ -375,40 +433,65 @@ function setEditing(on) {
     renderExchange();
 }
 
-editBtn.addEventListener("click", () => setEditing(true));
-document.getElementById("cancel-btn").addEventListener("click", () => {
-    loadProfile();
-    setEditing(false);
+editBtn.addEventListener("click", function () {
+    setEditing(true);
+});
+document.getElementById("cancel-btn").addEventListener("click", function () {
+    cancelEdit();
 });
 
-editForm.addEventListener("submit", event => {
+async function cancelEdit() {
+    try {
+        await loadProfile();
+        setEditing(false);
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+editForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    user.name = document.getElementById("in-name").value.trim() || user.name;
-    user.age = Number(document.getElementById("in-age").value) || null;
-    user.homeSchool = document.getElementById("in-school").value.trim();
-    user.major = document.getElementById("in-major").value.trim();
-    user.year = document.getElementById("in-year").value.trim();
-    user.bio = document.getElementById("in-bio").value.trim();
-
-    // Later: fetch("/api/me", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(user) });
-
-      api("php/update_profile.php", user)
-        .then(() => {
-            setEditing(false);
-            renderAll();
-        })
-        .catch(() => alert("Could not save your profile. Please try again."));
+    saveProfile();
 });
+
+async function saveProfile() {
+    const updatedUser = {};
+    updatedUser.name = document.getElementById("in-name").value.trim();
+    updatedUser.age = Number(document.getElementById("in-age").value);
+    if (updatedUser.age === 0) updatedUser.age = null;
+    updatedUser.homeSchool = document.getElementById("in-school").value.trim();
+    updatedUser.major = document.getElementById("in-major").value.trim();
+    updatedUser.year = document.getElementById("in-year").value.trim();
+    updatedUser.bio = document.getElementById("in-bio").value.trim();
+    updatedUser.wantList = user.wantList;
+    updatedUser.pastList = user.pastList;
+
+    try {
+        await api("php/update_profile.php", "POST", updatedUser);
+        await loadProfile();
+        setEditing(false);
+    } catch (error) {
+        alert(error.message);
+    }
+}
 
 // --------------------------------
 // LOG OUT
 // --------------------------------
 
-document.getElementById("logout-btn").addEventListener("click", () => {
-    // Later: fetch("/api/logout", to end the session on the server
-    window.location.href = "Landing_Page.html";
+document.getElementById("logout-btn").addEventListener("click", function () {
+    logOut();
 });
+
+async function logOut() {
+    try {
+        await api("php/log_out.php", "POST");
+        window.location.href = "Landing_Page.html";
+    } catch (error) {
+        alert(error.message);
+    }
+}
 
 // --------------------------------
 // MOBILE NAVIGATION
@@ -417,7 +500,7 @@ document.getElementById("logout-btn").addEventListener("click", () => {
 const hamburger = document.getElementById("hamburger");
 const navMenu = document.getElementById("nav-menu");
 
-hamburger.addEventListener("click", () => {
+hamburger.addEventListener("click", function () {
     hamburger.classList.toggle("is-active");
     navMenu.classList.toggle("active");
 });
@@ -435,14 +518,35 @@ function renderAll() {
     renderRequests();
 }
 
-function loadProfile() {
-    return api("php/get_profile.php")
-        .then(data => { user = data; renderAll(); })
-        .catch(err => console.error(err));
+async function loadProfile() {
+    // PHP reads the session to determine which user's profile to return.
+    const data = await api("php/get_profile.php", "GET");
+    user.name = data.name || "";
+    user.age = data.age || null;
+    user.homeSchool = data.homeSchool || "";
+    user.major = data.major || "";
+    user.year = data.year || "";
+    user.bio = data.bio || "";
+    user.joined = data.joined || "";
+    user.wantList = data.wantList || [];
+    user.pastList = data.pastList || [];
+    user.friends = data.friends || [];
+    user.requests = data.requests || [];
+    user.activity = data.activity || null;
+    renderAll();
 }
 
-// CHANGED: was `renderAll();` with sample data. Now loads real data first.
-loadProfile();
+// Do not display sample data if the request fails (for example, if not logged in).
+async function startPage() {
+    try {
+        await loadProfile();
+    } catch (error) {
+        console.error("Could not load profile:", error);
+        alert(error.message);
+    }
+}
+
+startPage();
 
 </script>
 

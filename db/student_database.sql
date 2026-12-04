@@ -1,3 +1,7 @@
+CREATE DATABASE IF NOT EXISTS univoyage CHARACTER SET utf8mb4;
+USE univoyage;
+
+
 CREATE TABLE universities (
     university_id INT AUTO_INCREMENT PRIMARY KEY,
     university_name VARCHAR(225) NOT NULL,
@@ -33,6 +37,7 @@ CREATE TABLE friendships (
     pair_id INT AUTO_INCREMENT PRIMARY KEY,
     user1_id INT NOT NULL,
     user2_id INT NOT NULL,
+    status ENUM('pending','accepted') NOT NULL DEFAULT 'pending',
 
     CONSTRAINT unique_friendship
 	UNIQUE (user1_id, user2_id),
@@ -46,30 +51,40 @@ CREATE TABLE friendships (
 
 CREATE TABLE stud_uni (
     wishlist_id INT AUTO_INCREMENT PRIMARY KEY,
-    user_ INT NOT NULL,
+    user_id INT NOT NULL,
     wish_uni INT NOT NULL,
 
     CONSTRAINT unique_wishlist
-    UNIQUE (user_, wish_uni),
+    UNIQUE (user_id, wish_uni),
 
-    FOREIGN KEY (user_)
+    FOREIGN KEY (user_id)
     REFERENCES users(user_id),
 
     FOREIGN KEY (wish_uni)
     REFERENCES universities(university_id)
 );
 
+CREATE TABLE past_exchanges (
+    exchange_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    university_id INT NOT NULL,
+    term VARCHAR(50) NULL,
 
--- ========== SAMPLE DATA: Computer Science students (delete before final submission) ==========
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (university_id) REFERENCES universities(university_id)
+);
 
--- 1. Universities (all with CS programs; IDs 1-6)
+
+-- SAMPLE DATA: Computer Science students (delete before final submission)
+
+-- 1. Universities
 INSERT INTO universities (university_name, city) VALUES
-    ('McGill University',                 'Montreal'),   -- 1
-    ('Tsinghua University',               'Beijing'),    -- 2
-    ('National University of Singapore',  'Singapore'),  -- 3
-    ('University of Strasbourg',          'Strasbourg'), -- 4
-    ('University of Leeds',               'Leeds'),      -- 5
-    ('ETH Zurich',                        'Zurich');     -- 6
+    ('McGill University',                 'Montreal'),   
+    ('Tsinghua University',               'Beijing'),    
+    ('National University of Singapore',  'Singapore'),  
+    ('University of Strasbourg',          'Strasbourg'), 
+    ('University of Leeds',               'Leeds'),      
+    ('ETH Zurich',                        'Zurich');     
 
 -- 2. Users (password 'x' is a placeholder, not a real hash)
 INSERT INTO users (name, email, password, age, major, year_of_study, bio, current_uni) VALUES

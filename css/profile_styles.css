@@ -407,6 +407,7 @@ nav li {
 }
 
 #edit-form input,
+#edit-form select,
 #edit-form textarea {
     display: block;
     width: 100%;
@@ -420,6 +421,7 @@ nav li {
 }
 
 #edit-form input:focus,
+#edit-form select:focus,
 #edit-form textarea:focus,
 .add-row input:focus {
     outline: 2px solid var(--primary-color);

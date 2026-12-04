@@ -133,7 +133,19 @@ async function api(url, method, data) {
     }
 
     const response = await fetch(url, settings);
-    const responseData = await response.json();
+    const responseText = await response.text();
+    let responseData;
+
+    try {
+        responseData = JSON.parse(responseText);
+    } catch (error) {
+        console.error("Invalid JSON response from " + url + ":", responseText);
+        throw new Error(
+            "The server did not return JSON from " + url +
+            ". Check the PHP server terminal for the detailed error."
+        );
+    }
+
     if (!response.ok) {
         throw new Error(responseData.error || "The request failed.");
     }

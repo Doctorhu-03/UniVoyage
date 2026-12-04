@@ -17,10 +17,9 @@
     </a>
 
     <ul id="nav-menu">
-        <li><a href="about_us" class="nav-link">About Us</a></li>
-        <li><a href="Course_Comparison.html" class="nav-link">Compare Courses</a></li>
+        <li><a href="course_comparison.php" class="nav-link">Compare Courses</a></li>
         <li><a href="discussion.html" class="nav-link">Discussion</a></li>
-        <li><a href="Map.html" class="nav-link">Map</a></li>
+        <li><a href="map.html" class="nav-link">Map</a></li>
         <li><a href="profile.html" class="nav-link active">My Profile</a></li>
     </ul>
 
@@ -56,7 +55,11 @@
         <div class="form-grid">
             <label>Name <input type="text" id="in-name" required></label>
             <label>Age <input type="number" id="in-age" min="16" max="99"></label>
-            <label>Home university <input type="text" id="in-school"></label>
+            <label>Home university
+                <select id="in-school" required>
+                    <option value="">Select a university</option>
+                </select>
+            </label>
             <label>Major <input type="text" id="in-major"></label>
             <label>Year of study <input type="text" id="in-year" placeholder="e.g. U2"></label>
         </div>
@@ -111,6 +114,7 @@ let user = {
     wantList: [], pastList: [], friends: [], requests: [], activity: null
 };
 let availableUsers = [];
+let universities = [];
 
 let editing = false;
 
@@ -563,9 +567,23 @@ async function loadAvailableUsers() {
     renderAvailableUsers();
 }
 
+// Fill the home-university dropdown with options from the database.
+async function loadUniversities() {
+    universities = await api("php/list_universities.php", "GET");
+    const schoolSelect = document.getElementById("in-school");
+
+    for (let i = 0; i < universities.length; i++) {
+        const option = document.createElement("option");
+        option.value = universities[i].university_name;
+        option.textContent = universities[i].university_name;
+        schoolSelect.appendChild(option);
+    }
+}
+
 // Do not display data if the request fails (for example, if not logged in).
 async function startPage() {
     try {
+        await loadUniversities();
         await loadProfile();
         await loadAvailableUsers();
     } catch (error) {

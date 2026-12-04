@@ -1,0 +1,239 @@
+:root {
+	--primary-color: #427AA1;
+	--secondary-color: #ABE188;
+	--border-color: #EFE8E6;
+	--background-color: #ffffff;
+	--text-color: #ffffff;
+	--bold-font: 600;
+	--transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: var(--transition);
+}
+
+
+ body {
+  font-family: "Raleway", Raleway;
+  background-color: var(--background-color);
+ }
+ 
+.nav-link.active {
+    color: var(--secondary-color);
+}
+
+.section {
+	display: flex;
+	place-items: center;
+}
+
+.banner {
+	background-size: cover;
+	background-position:center;
+	width: 100%;
+    height: auto; 
+	z-index:1;
+	display: flex;
+	flex-direction: column;
+}
+
+.title {
+	margin:2rem;
+	position:relative; 
+	z-index:2; 
+	color:var(--primary-color);
+	place-items: center;
+    justify-content: center; 
+	border-radius: 12px;
+	padding:5px;
+	background-color:var(--background-color);
+	opacity:0.85;
+}
+
+.search_box {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin: auto auto;
+    padding: 1.5rem 1rem;
+    width: min(90%, 800px);
+    box-sizing: border-box;
+    border-radius: 12px;
+	color: var(--primary-color);
+	background-color:var(--background-color);
+	opacity:0.85;
+	font-size: 1rem;
+	color:var(--primary-color);
+    font-weight: 600;
+	border-radius: 12px;
+	margin-bottom:3rem;
+
+}
+
+.university {
+	width: 600px;
+	height: 100px;
+}
+
+.level {
+	width: 200px;
+	height: 100px;
+}
+
+.search_box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.9rem 1rem;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search_box input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.button {
+	background-color: var(--primary-color);
+	font: inherit;
+	color: var(--text-color);
+	width: 60px;
+	height: 40px;
+	text-align:center;
+	text-decoration: none;
+	display:inline-block;
+	font-size: 1rem;
+	margin: 4px 2px;
+	cursor:pointer;
+}
+
+
+
+/* -------------------------------------------------
+                COMPARISON SECTION
+--------------------------------------------------- */
+
+.comparisons {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 90%;
+    max-width: 1300px;
+    margin: 4rem auto;
+    text-align: center;
+}
+
+.comparisons h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.comparisons p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* -------------------------------------------------
+                COMPARISON TABLE
+--------------------------------------------------- */
+
+.comparison-table {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 2rem;
+}
+
+.comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 1.2rem;
+    border: 1px solid #EFE8E6;
+}
+
+.comparison-table thead {
+    background-color: #427AA1;
+    color: white;
+}
+
+.comparison-table thead tr:first-child th {
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+    background-color: #f5f8fa;
+}
+
+.comparison-table tbody tr:hover {
+    background-color: #eaf2f7;
+}
+
+/* -------------------------------------------------
+                    STATUS LABELS
+--------------------------------------------------- */
+
+.available {
+    color: #26834a;
+    background-color: #e2f4e8;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.unavailable {
+    color: #b23b3b;
+    background-color: #fce8e8;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.not-reviewed {
+    color: #777;
+    background-color: #eeeeee;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* -------------------------------------------------
+                    RESPONSIVE
+--------------------------------------------------- */
+
+@media screen and (max-width: 768px) {
+
+    .comparisons {
+        width: 95%;
+    }
+
+    .comparison-table {
+        overflow-x: auto;
+    }
+
+    .comparison-table table {
+        min-width: 850px;
+    }
+
+}

@@ -80,6 +80,7 @@ $universities = [
         'name' => 'University of Munich',
         'id' => 2,
         'location' => 'Munich, Germany',
+		'logo' => 'media/Uni Logos/LMU logo.png',
         'description' => 'Explore courses and exchange opportunities in Munich, Germany.'
     ],
 
@@ -87,7 +88,7 @@ $universities = [
         'name' => 'University of Leeds',
         'id' => 3,
         'location' => 'Leeds, United Kingdom',
-        'logo' => 'media/Uni Logos/Leeds logo.png',
+        'logo' => 'media/Uni Logos/Leeds logo.jpg',
         'description' => 'Established in 1904, the University of Leeds is one of the largest universities in the UK. It was one of the first colleges in the UK for students of all faiths and backgrounds, set up to challenge the exclusivity of Oxford and Cambridge.'
     ]
 

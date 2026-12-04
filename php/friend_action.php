@@ -18,7 +18,38 @@ if ($other <= 0 || $other === $me) {
     exit(json_encode(["error" => "Invalid user"]));
 }
 
-if ($action === "accept") {
+if ($action === "request") {
+    $userExists = $pdo->prepare("SELECT user_id FROM users WHERE user_id = ?");
+    $userExists->execute([$other]);
+    if (!$userExists->fetchColumn()) {
+        http_response_code(404);
+        exit(json_encode(["error" => "User not found"]));
+    }
+
+    $existingFriendship = $pdo->prepare(
+        "SELECT status, user1_id FROM friendships
+         WHERE (user1_id = ? AND user2_id = ?) OR (user1_id = ? AND user2_id = ?)"
+    );
+    $existingFriendship->execute([$me, $other, $other, $me]);
+    $existing = $existingFriendship->fetch(PDO::FETCH_ASSOC);
+
+    if ($existing) {
+        http_response_code(409);
+        if ($existing["status"] === "accepted") {
+            exit(json_encode(["error" => "You are already friends"]));
+        }
+        if ((int) $existing["user1_id"] === $other) {
+            exit(json_encode(["error" => "This user has already sent you a request"]));
+        }
+        exit(json_encode(["error" => "You have already sent this user a request"]));
+    }
+
+    $stmt = $pdo->prepare(
+        "INSERT INTO friendships (user1_id, user2_id, status) VALUES (?, ?, 'pending')"
+    );
+    $stmt->execute([$me, $other]);
+
+} elseif ($action === "accept") {
     // Only the receiver (user2) can accept a request sent by $other (user1)
     $stmt = $pdo->prepare("UPDATE friendships SET status = 'accepted'
                            WHERE user1_id = ? AND user2_id = ? AND status = 'pending'");

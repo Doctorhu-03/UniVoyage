@@ -88,7 +88,14 @@
                 </div>
 
                 <ul id="tab-activity"></ul>
-                <ul id="tab-friends" hidden></ul>
+                <div id="tab-friends" hidden>
+                    <label for="friend-search">Search for people</label>
+                    <input type="search" id="friend-search" placeholder="Search by name, university, or major">
+                    <h3>My friends</h3>
+                    <ul id="friends-list"></ul>
+                    <h3>People you can add</h3>
+                    <ul id="available-users"></ul>
+                </div>
                 <ul id="tab-requests" hidden></ul>
             </section>
         </div>
@@ -103,6 +110,7 @@ let user = {
     name: "", age: null, homeSchool: "", major: "", year: "", bio: "",
     wantList: [], pastList: [], friends: [], requests: [], activity: null
 };
+let availableUsers = [];
 
 let editing = false;
 
@@ -343,7 +351,7 @@ function renderActivity() {
 }
 
 function renderFriends() {
-    const list = document.getElementById("tab-friends");
+    const list = document.getElementById("friends-list");
     list.innerHTML = "";
     if (user.friends.length === 0) {
         list.appendChild(emptyItem("No friends yet."));
@@ -356,6 +364,29 @@ function renderFriends() {
             performFriendAction(friend.id, "remove");
         });
         list.appendChild(personRow(friend, [remove]));
+    }
+}
+
+function renderAvailableUsers() {
+    const list = document.getElementById("available-users");
+    const searchText = document.getElementById("friend-search").value.toLowerCase().trim();
+    list.innerHTML = "";
+
+    let matchingUsers = 0;
+    for (let i = 0; i < availableUsers.length; i++) {
+        const person = availableUsers[i];
+        const details = person.name + " " + person.school + " " + (person.major || "");
+        if (details.toLowerCase().indexOf(searchText) === -1) continue;
+
+        const addButton = button("Add friend", "", function () {
+            performFriendAction(person.id, "request");
+        });
+        list.appendChild(personRow(person, [addButton]));
+        matchingUsers++;
+    }
+
+    if (matchingUsers === 0) {
+        list.appendChild(emptyItem("No users found."));
     }
 }
 
@@ -386,13 +417,18 @@ function renderRequests() {
 
 async function performFriendAction(id, action) {
     try {
-        // The server updates the friendship row; reload to show its saved state.
+        // The server saves the request or friendship change.
         await api("php/friend_action.php", "POST", { id, action });
         await loadProfile();
+        await loadAvailableUsers();
     } catch (error) {
         alert(error.message);
     }
 }
+
+document.getElementById("friend-search").addEventListener("input", function () {
+    renderAvailableUsers();
+});
 
 const tabs = document.querySelectorAll(".tabs button");
 for (let i = 0; i < tabs.length; i++) {
@@ -536,10 +572,16 @@ async function loadProfile() {
     renderAll();
 }
 
+async function loadAvailableUsers() {
+    availableUsers = await api("php/list_users.php", "GET");
+    renderAvailableUsers();
+}
+
 // Do not display sample data if the request fails (for example, if not logged in).
 async function startPage() {
     try {
         await loadProfile();
+        await loadAvailableUsers();
     } catch (error) {
         console.error("Could not load profile:", error);
         alert(error.message);

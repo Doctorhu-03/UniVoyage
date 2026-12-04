@@ -1,3 +1,27 @@
+CREATE TABLE `universities` (
+  `university_id` int(11) NOT NULL,
+  `university_name` varchar(225) NOT NULL,
+  `city` varchar(100) NOT NULL
+);
+
+INSERT INTO `universities` (`university_id`, `university_name`, `city`) VALUES
+(1, 'McGill University', 'Montreal'),
+(2, 'University of Munich', 'Munich'),
+(3, 'University of Leeds', 'Leeds'),
+(4, 'University of Melbourne', 'Melbourne'),
+(5, 'University of Hong Kong', 'Hong Kong'),
+(6, 'TsingHua University', 'Beijing'),
+(7, 'Korea University', 'Seoul'),
+(8, 'Carlos III University of Madrid', 'Madrid'),
+(9, 'Univsersity of Copenhagen', 'Copenhagen'),
+(10, 'University of Toronto', 'Toronto'),
+(11, 'University of Edinburgh', 'Edinburgh'),
+(12, 'University of Bolonia', 'Bolonia'),
+(13, 'Nanyang Technological University', 'Singapore'),
+(14, 'University of Strasbourg', 'Strasbourg'),
+(15, 'Waseda University', 'Tokyo'),
+(16, 'University of Auckland', 'Auckland');
+
 CREATE TABLE courses (
 	course_id INT AUTO_INCREMENT PRIMARY KEY,
     university_id INT NOT NULL,
@@ -124,29 +148,3 @@ VALUES
 (3, NULL, 'COMP3910','Combinatorial Optimism'),
 (3, NULL, 'COMP3811','Computer Graphics'),
 (3, NULL, 'COMP3812','Computer Graphics'); /* 90 */
-
-
-CREATE TABLE `universities` (
-  `university_id` int(11) NOT NULL,
-  `university_name` varchar(225) NOT NULL,
-  `city` varchar(100) NOT NULL
-);
-
-INSERT INTO `universities` (`university_id`, `university_name`, `city`) VALUES
-(1, 'McGill University', 'Montreal'),
-(2, 'University of Munich', 'Munich'),
-(3, 'University of Leeds', 'Leeds'),
-(4, 'University of Melbourne', 'Melbourne'),
-(5, 'University of Hong Kong', 'Hong Kong'),
-(6, 'TsingHua University', 'Beijing'),
-(7, 'Korea University', 'Seoul'),
-(8, 'Carlos III University of Madrid', 'Madrid'),
-(9, 'Univsersity of Copenhagen', 'Copenhagen'),
-(10, 'University of Toronto', 'Toronto'),
-(11, 'University of Edinburgh', 'Edinburgh'),
-(12, 'University of Bolonia', 'Bolonia'),
-(13, 'Nanyang Technological University', 'Singapore'),
-(14, 'University of Strasbourg', 'Strasbourg'),
-(15, 'Waseda University', 'Tokyo'),
-(16, 'University of Auckland', 'Auckland');
-

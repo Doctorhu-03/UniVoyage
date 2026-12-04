@@ -76,6 +76,13 @@ $universities = [
         'description' => 'The University of Strasbourg is made of three universities located in Strasbourg - Louis Pasteur, March Bloch and Robert Schuman - that merged in 2009 to form what is now the biggest university in France.'
     ],
 
+    'university-of-munich' => [
+        'name' => 'University of Munich',
+        'id' => 2,
+        'location' => 'Munich, Germany',
+        'description' => 'Explore courses and exchange opportunities in Munich, Germany.'
+    ],
+
     'university-of-leeds' => [
         'name' => 'University of Leeds',
         'id' => 3,
@@ -148,7 +155,9 @@ $currentUniversity = $universities[$university];
     <div class="container">
     
         <div class="uni-header view">
-            <img class="uni-logo" src="<?php echo htmlspecialchars($currentUniversity['logo']); ?>" alt="University Logo">
+            <?php if (!empty($currentUniversity['logo'])): ?>
+                <img class="uni-logo" src="<?php echo htmlspecialchars($currentUniversity['logo']); ?>" alt="University Logo">
+            <?php endif; ?>
 
             <div class="uni-info">
 

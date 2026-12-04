@@ -19,7 +19,7 @@
     <ul id="nav-menu">
         <li><a href="about_us" class="nav-link">About Us</a></li>
         <li><a href="Course_Comparison.html" class="nav-link">Compare Courses</a></li>
-        <li><a href="discussion" class="nav-link">Discussion</a></li>
+        <li><a href="discussion.html" class="nav-link">Discussion</a></li>
         <li><a href="Map.html" class="nav-link">Map</a></li>
         <li><a href="profile.html" class="nav-link active">My Profile</a></li>
     </ul>
@@ -114,9 +114,7 @@ let availableUsers = [];
 
 let editing = false;
 
-// --------------------------------
 // HELPERS
-// --------------------------------
 
 // Send a request to PHP. Include data when we want to save something.
 async function api(url, method, data) {
@@ -174,9 +172,7 @@ function button(label, className, onClick) {
     return b;
 }
 
-// --------------------------------
 // HEADER + INTRO
-// --------------------------------
 
 function renderHeader() {
     document.getElementById("avatar").textContent = initials(user.name);
@@ -213,9 +209,7 @@ function renderIntro() {
     box.appendChild(info);
 }
 
-// --------------------------------
 // EXCHANGE (wants to go / has been)
-// --------------------------------
 
 function chip(text, onRemove) {
     const li = el("li", "chip");
@@ -302,9 +296,7 @@ function renderExchange() {
     }
 }
 
-// --------------------------------
 // TABS: ACTIVITY / FRIENDS / REQUESTS
-// --------------------------------
 
 function personRow(person, buttons) {
     const li = el("li", "person");
@@ -446,9 +438,7 @@ for (let i = 0; i < tabs.length; i++) {
     });
 }
 
-// --------------------------------
 // EDIT PROFILE
-// --------------------------------
 
 const editForm = document.getElementById("edit-form");
 const editBtn = document.getElementById("edit-btn");
@@ -512,9 +502,7 @@ async function saveProfile() {
     }
 }
 
-// --------------------------------
 // LOG OUT
-// --------------------------------
 
 document.getElementById("logout-btn").addEventListener("click", function () {
     logOut();
@@ -529,9 +517,7 @@ async function logOut() {
     }
 }
 
-// --------------------------------
 // MOBILE NAVIGATION
-// --------------------------------
 
 const hamburger = document.getElementById("hamburger");
 const navMenu = document.getElementById("nav-menu");
@@ -541,9 +527,7 @@ hamburger.addEventListener("click", function () {
     navMenu.classList.toggle("active");
 });
 
-// --------------------------------
 // START
-// --------------------------------
 
 function renderAll() {
     renderHeader();
@@ -577,7 +561,7 @@ async function loadAvailableUsers() {
     renderAvailableUsers();
 }
 
-// Do not display sample data if the request fails (for example, if not logged in).
+// Do not display data if the request fails (for example, if not logged in).
 async function startPage() {
     try {
         await loadProfile();

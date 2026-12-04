@@ -539,11 +539,11 @@ async function saveProfile() {
 
 document.getElementById("logout-btn").addEventListener("click", logOut);
 
-// End the server session before returning to the landing page.
+// End the server session before returning to sign in.
 async function logOut() {
     try {
         await api("php/log_out.php", "POST");
-        window.location.href = "Landing_Page.html";
+        window.location.href = "Signin.html";
     } catch (error) {
         alert(error.message);
     }

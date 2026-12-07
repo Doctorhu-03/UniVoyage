@@ -34,8 +34,8 @@
 					<label for="university"><b>Current University</b></label>
 					<select name="unis" id="university" required>
 						<option value="">Select a University</option>
-						<option value="McGill University">McGill University</option>
 					</select>
+					<p id="university-load-error" role="alert" hidden></p>
 					<button type="submit" class="registerbtn">Register</button>
 				</div>
 
@@ -44,5 +44,35 @@
 				</div>
 			</form>
 		</div>
+		<script>
+			async function loadUniversities() {
+				const universitySelect = document.getElementById("university");
+				const errorMessage = document.getElementById("university-load-error");
+
+				try {
+					const response = await fetch("php/list_universities.php");
+					const responseText = await response.text();
+					const universities = JSON.parse(responseText);
+
+					if (!response.ok) {
+						throw new Error("The university list could not be loaded.");
+					}
+
+					for (let i = 0; i < universities.length; i++) {
+						const option = document.createElement("option");
+						option.value = universities[i].university_name;
+						option.textContent = universities[i].university_name;
+						universitySelect.appendChild(option);
+					}
+				} catch (error) {
+					console.error("Could not load universities:", error);
+					errorMessage.textContent =
+						"Could not load universities. Refresh the page or check the server.";
+					errorMessage.hidden = false;
+				}
+			}
+
+			loadUniversities();
+		</script>
 	</body>
 </html>

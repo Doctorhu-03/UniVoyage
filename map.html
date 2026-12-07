@@ -128,200 +128,7 @@
 
 // UNIVERSITY DATA
 
-const universities = [
-    {
-        name: "McGill University",
-        city: "Montreal",
-        country: "Canada",
-        coordinates: [45.5048, -73.5772],
-        description: "Explore student life and exchange opportunities in Montreal.",
-        attractions: [
-            { name: "Mount Royal", coordinates: [45.5048, -73.5878] },
-            { name: "Old Montreal", coordinates: [45.5075, -73.5540] },
-            { name: "Notre-Dame Basilica", coordinates: [45.5048, -73.5560] }
-        ]
-    },
-    {
-        name: "Tsinghua University",
-        city: "Beijing",
-        country: "China",
-        coordinates: [40.0000, 116.3260],
-        description: "Discover studying and living in Beijing, China.",
-        attractions: [
-            { name: "Summer Palace", coordinates: [39.9990, 116.2755] },
-            { name: "Old Summer Palace", coordinates: [40.0085, 116.3030] },
-            { name: "Wudaokou", coordinates: [39.9920, 116.3370] }
-        ]
-    },
-    {
-        name: "Waseda University",
-        city: "Tokyo",
-        country: "Japan",
-        coordinates: [35.7090, 139.7190],
-        description: "Explore exchange opportunities and student life in Tokyo.",
-        attractions: [
-            { name: "Shinjuku Gyoen", coordinates: [35.6852, 139.7100] },
-            { name: "Meiji Shrine", coordinates: [35.6764, 139.6993] },
-            { name: "Tokyo Tower", coordinates: [35.6586, 139.7454] }
-        ]
-    },
-    {
-        name: "University of Melbourne",
-        city: "Melbourne",
-        country: "Australia",
-        coordinates: [-37.7963, 144.9614],
-        description: "Discover exchange opportunities in Melbourne, Australia.",
-        attractions: [
-            { name: "Queen Victoria Market", coordinates: [-37.8076, 144.9568] },
-            { name: "Royal Botanic Gardens", coordinates: [-37.8304, 144.9796] },
-            { name: "Federation Square", coordinates: [-37.8179, 144.9690] }
-        ]
-    },
-    {
-        name: "Nanyang Technological University",
-        city: "Singapore",
-        country: "Singapore",
-        coordinates: [1.3483, 103.6831],
-        description: "Explore campus life and exchange opportunities at NTU.",
-        attractions: [
-            { name: "Jurong Lake Gardens", coordinates: [1.3410, 103.7290] },
-            { name: "Chinese Garden", coordinates: [1.3427, 103.7300] },
-            { name: "Jewel Changi Airport", coordinates: [1.3602, 103.9890] }
-        ]
-    },
-    {
-        name: "University of Toronto",
-        city: "Toronto",
-        country: "Canada",
-        coordinates: [43.6629, -79.3957],
-        description: "Explore exchange opportunities in Toronto, Canada.",
-        attractions: [
-            { name: "CN Tower", coordinates: [43.6426, -79.3871] },
-            { name: "Royal Ontario Museum", coordinates: [43.6677, -79.3948] },
-            { name: "Kensington Market", coordinates: [43.6547, -79.4000] }
-        ]
-    },
-    {
-        name: "University of Strasbourg",
-        city: "Strasbourg",
-        country: "France",
-        coordinates: [48.5794, 7.7680],
-        description: "Discover exchange opportunities in Strasbourg, France.",
-        attractions: [
-            { name: "Strasbourg Cathedral", coordinates: [48.5818, 7.7508] },
-            { name: "Petite France", coordinates: [48.5800, 7.7410] },
-            { name: "Parc de l'Orangerie", coordinates: [48.5960, 7.7770] }
-        ]
-    },
-	{
-        name: "University of Hong Kong",
-        city: "Hong Kong",
-        country: "China",
-        coordinates: [22.283, 114.138],
-        description: "Discover exchange opportunities in HKU in Hong Kong.",
-        attractions: [
-            { name: "Victoria Peak", coordinates: [22.2759,114.1455] },
-            { name: "Hong Kong Park", coordinates: [22.2774, 114.1615] },
-            { name: "Hong Kong Observation Wheel", coordinates: [22.2853, 114.1617] }
-        ]
-    },
-	{
-        name: "Korea University",
-        city: "Seoul",
-        country: "South Korea",
-        coordinates: [37.5892, 127.0325],
-        description: "Discover exchange opportunities in Seoul's main campus in Seongbuk-gu.",
-        attractions: [
-            { name: "Dongdaemun Design Plaza", coordinates: [37.5665, 127.0091] },
-            { name: "Changdeokgung", coordinates: [37.5824, 126.9917] },
-            { name: "Bukchon Hanok Village", coordinates: [37.5824, 126.9859] }
-        ]
-    },
-	{
-        name: "University Carlos III of Madrid",
-        city: "Madrid",
-        country: "Spain",
-        coordinates: [40.318066, -3.728040],
-        description: "Discover exchange opportunities in the Getafe neighbourhood in Spain.",
-        attractions: [
-            { name: "Cathedral of St. María Magdalena", coordinates: [40.304058, -3.728976] },
-            { name: "Alhóndiga Park", coordinates: [40.308165, -3.744065] },
-            { name: "Cerro de los Ángeles", coordinates: [40.3086, -3.6867] }
-        ]
-    },
-	{
-        name: "University of Edinburgh ",
-        city: "Edinburgh ",
-        country: "United Kingdom",
-        coordinates: [55.947388, -3.187194],
-        description: "Discover exchange opportunities in Edinburgh, the culture capital of Scotland.",
-        attractions: [
-            { name: "National Museum of Scotland", coordinates: [55.946945, -3.190000] },
-            { name: "Greyfriars Kirkyard", coordinates: [55.946831, -3.192792] },
-            { name: "Edinburgh Castle", coordinates: [55.948612, -3.200833] }
-        ]
-    },
-    {
-        name: "University of Leeds",
-        city: "Leeds",
-        country: "United Kingdom",
-        coordinates: [53.8067, -1.5550],
-        description: "Explore student life and exchange opportunities in Leeds.",
-        attractions: [
-            { name: "Leeds Art Gallery", coordinates: [53.7997, -1.5480] },
-            { name: "Royal Armouries Museum", coordinates: [53.7890, -1.5320] },
-            { name: "Roundhay Park", coordinates: [53.8390, -1.4970] }
-        ]
-    },
-    {
-        name: "University of Munich",
-        city: "Munich",
-        country: "Germany",
-        coordinates: [48.1508, 11.5802],
-        description: "Explore student life and exchange opportunities in Munich, Germany.",
-        attractions: [
-            { name: "Marienplatz", coordinates: [48.1374, 11.5755] },
-            { name: "English Garden", coordinates: [48.1642, 11.6055] },
-            { name: "Deutsches Museum", coordinates: [48.1299, 11.5833] }
-        ]
-    },
-	{
-        name: "University of Auckland ",
-        city: "Auckland",
-        country: "New Zealand",
-        coordinates: [-36.850331, 174.767331],
-        description: "Explore student life and exchange opportunities in Auckland CBD, New Zealand.",
-        attractions: [
-            { name: "Albert Park", coordinates: [-36.850109, 174.767700] },
-            { name: "Auckland Art Gallery Toi o Tāmaki", coordinates: [-36.851400, 174.766300] },
-            { name: "Sky Tower", coordinates: [-36.848450, 174.762192] }
-        ]
-    },
-	{
-        name: "University of Bologna ",
-        city: "Bologna",
-        country: "Italy",
-        coordinates: [44.494, 11.339],
-        description: "Explore student life and exchange opportunities in Bologna, Italy",
-        attractions: [
-            { name: "Piazza Maggiore", coordinates: [44.4942, 11.3465] },
-            { name: "Neptune's Fountain", coordinates: [44.4938, 11.3427] },
-            { name: "Palazzo dell'Archiginnasio", coordinates: [44.4920, 11.3434] }
-        ]
-    },
-    {
-        name: "University of Copenhagen",
-        city: "Copenhagen",
-        country: "Denmark",
-        coordinates: [55.68018, 12.57232],
-        description: "Discover exchange opportunities at UoC in Denmark.",
-        attractions: [
-            { name: "Canal Tour at Nyhavn", coordinates: [55.6799, 12.5908] },
-            { name: "Tivoli Gardens", coordinates: [55.6737, 12.5674] },
-            { name: "Rundetårn", coordinates: [55.6814, 12.5756] }
-        ]
-    }
-];
+let universities = [];
 
 
 // INITIALIZE MAP
@@ -605,13 +412,8 @@ document.querySelector(".profile-button")
 .addEventListener("click", () => {
 
     if (selectedUniversity) {
-
-        const uniName = selectedUniversity.name
-            .toLowerCase()
-            .replaceAll(" ", "-");
-
         window.location.href =
-            "uni_profile.php?university=" + uniName;
+            "uni_profile.php?university=" + selectedUniversity.id;
     }
 
 });
@@ -627,7 +429,33 @@ hamburger.addEventListener("click", () => {
 });
 
 // Load initial world map
-showWorldMap();
+async function loadUniversities() {
+    try {
+        const response = await fetch("php/list_map_universities.php");
+        const responseText = await response.text();
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch (error) {
+            console.error("Invalid university data from map API:", responseText);
+            throw new Error("The server did not return valid university data.");
+        }
+
+        if (!response.ok) {
+            throw new Error("The university list could not be loaded.");
+        }
+
+        universities = data;
+        showWorldMap();
+    } catch (error) {
+        console.error("Could not load map universities:", error);
+        document.getElementById("university-list").textContent =
+            "Could not load universities. Check the server and database settings.";
+    }
+}
+
+loadUniversities();
 
 </script>
 

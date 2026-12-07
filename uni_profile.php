@@ -1,105 +1,58 @@
 <?php
+require_once __DIR__ . "/php/db_connect.php";
 
-$university = $_GET['university'] ?? 'mcgill-university';
+$requestedUniversity = trim((string) ($_GET['university'] ?? 'mcgill-university'));
+$universities = $pdo->query(
+    "SELECT university_id, university_name, city, country, description
+     FROM universities
+     ORDER BY university_name"
+)->fetchAll(PDO::FETCH_ASSOC);
 
-$universities = [
-
-    'mcgill-university' => [
-        'name' => 'McGill University',
-        'id' => 1,
-        'location' => 'Montreal, Canada',
-        'logo' => 'media/Uni Logos/McGill logo.png',
-        'description' => 'McGill University, founded in 1821, is one of Canada\'s best-known institutions of higher learning and one of the leading universities in the world. With over 300 different programs offered, McGill attracts bright minds from across Canada, and around the world.'
-    ],
-
-    'university-of-toronto' => [
-        'name' => 'University of Toronto',
-        'id' => 10,
-        'location' => 'Toronto, Canada',
-        'logo' => 'media/Uni Logos/UofT logo.png',
-        'description' => 'The University of Toronto, founded in 1827, is consistently ranked as Canada\'s top university.'
-    ],
-
-    'technical-university-of-denmark' => [
-        'name' => 'Technical University of Denmark',
-        'id' => 0,
-        'location' => 'Kongens Lyngby, Denmark',
-        'logo' => 'media/Uni Logos/DTU logo.png',
-        'description' => 'The Technological University of Denmark (DTU), founded in 1829, is recognized internationally as a leading university in the areas of the technical and the natural sciences. For now four consecutive years, it has ranked first on EngiRank, a survey of the top technical universities in Europe.'
-    ],
-    
-    'national-university-of-singapore' => [
-        'name' => 'National University of Singapore',
-        'id' => 0,
-        'location' => 'Singapore, Singapore',
-        'logo' => 'media/Uni Logos/NUS logo.png',
-        'description' => 'A leading global university centred in Asia, the National University of Singapore (NUS) is Singapore\’s flagship university, which offers a global approach to education and research, with a focus on Asian perspectives and expertise.'
-    ],
-
-    'nanyang-technological-university' => [
-        'name' => 'Nanyang Technological University',
-        'id' => 13,
-        'location' => 'Singapore, Singapore',
-        'logo' => 'media/Uni Logos/NTU logo.png',
-        'description' => 'Nanyang Technological University, Singapore (NTU Singapore) is a premier technological university that develops leaders and creates societal impact through education, research, and service.'
-    ],
-
-    'tsinghua-university' => [
-        'name' => 'Tsinghua University',
-        'id' => 6,
-        'location' => 'Beijing, China',
-        'logo' => 'media/Uni Logos/Tsinghua logo.png',
-        'description' => 'With the motto of “Self-discipline and Social Commitment” and the spirit of “Actions Speak Louder Than Words”, Tsinghua University is dedicated to the well-being of Chinese society and to world development. As one of China\’s most prestigious and influential universities, Tsinghua is committed to cultivating global citizens who will thrive in today’s world and become tomorrow’s leaders.'
-    ],
-
-    'waseda-university' => [
-        'name' => 'Waseda University',
-        'id' => 15,
-        'location' => 'Tokyo, Japan',
-        'logo' => 'media/Uni Logos/Waseda logo.png',
-        'description' => 'Waseda University is one of the top Private not for Profit universities in Tokyo. It was founded on three principles: academic independence, practical innovation and enlightened citizenship. Waseda’s mission is to build leaders, and it does, producing seven prime ministers and countless other leaders in government, business, journalism, science, literature and the arts. Waseda is Japan’s most global campus, with over 5000 international students from 100 countries, and partnerships with over 600 prominent institutions in 84 countries.'
-    ],
-
-    'university-of-melbourne' => [
-        'name' => 'University of Melbourne',
-        'id' => 4,
-        'location' => 'Melbourne, Australia',
-        'logo' => 'media/Uni Logos/Melbourne logo.png',
-        'description' => ' Established in 1853, the University of Melbourne is one of Australia\’s oldest universities and the first in Victoria. Today, the University’s vibrant community comprises over 50,000 students, including 40 per cent international students from more than 150 countries.'
-    ],
-
-    'university-of-strasbourg' => [
-        'name' => 'University of Strasbourg',
-        'id' => 14,
-        'location' => 'Strasbourg, France',
-        'logo' => 'media/Uni Logos/Strasbourg logo.png',
-        'description' => 'The University of Strasbourg is made of three universities located in Strasbourg - Louis Pasteur, March Bloch and Robert Schuman - that merged in 2009 to form what is now the biggest university in France.'
-    ],
-
-    'university-of-munich' => [
-        'name' => 'University of Munich',
-        'id' => 2,
-        'location' => 'Munich, Germany',
-		'logo' => 'media/Uni Logos/LMU logo.png',
-        'description' => 'Explore courses and exchange opportunities in Munich, Germany.'
-    ],
-
-    'university-of-leeds' => [
-        'name' => 'University of Leeds',
-        'id' => 3,
-        'location' => 'Leeds, United Kingdom',
-        'logo' => 'media/Uni Logos/Leeds logo.jpg',
-        'description' => 'Established in 1904, the University of Leeds is one of the largest universities in the UK. It was one of the first colleges in the UK for students of all faiths and backgrounds, set up to challenge the exclusivity of Oxford and Cambridge.'
-    ]
-
+$logos = [
+    'mcgill-university' => 'media/Uni Logos/McGill logo.png',
+    'university-of-toronto' => 'media/Uni Logos/UofT logo.png',
+    'national-university-of-singapore' => 'media/Uni Logos/NUS logo.png',
+    'nanyang-technological-university' => 'media/Uni Logos/NTU logo.png',
+    'tsinghua-university' => 'media/Uni Logos/Tsinghua logo.png',
+    'waseda-university' => 'media/Uni Logos/Waseda logo.png',
+    'university-of-melbourne' => 'media/Uni Logos/Melbourne logo.png',
+    'university-of-strasbourg' => 'media/Uni Logos/Strasbourg logo.png',
+    'university-of-munich' => 'media/Uni Logos/LMU logo.png',
+    'university-of-leeds' => 'media/Uni Logos/Leeds logo.jpg'
 ];
 
-if (!isset($universities[$university])) {
-    $university = 'mcgill-university';
+$currentUniversity = null;
+foreach ($universities as $universityRow) {
+    $slug = strtolower(str_replace(' ', '-', trim($universityRow['university_name'])));
+    $matchesId = ctype_digit($requestedUniversity)
+        && (int) $requestedUniversity === (int) $universityRow['university_id'];
+
+    if ($matchesId || $requestedUniversity === $slug) {
+        $currentUniversity = [
+            'id' => (int) $universityRow['university_id'],
+            'name' => $universityRow['university_name'],
+            'location' => $universityRow['city'] . ', ' . $universityRow['country'],
+            'logo' => $logos[$slug] ?? '',
+            'description' => $universityRow['description'] ?? ''
+        ];
+        break;
+    }
 }
 
-$currentUniversity = $universities[$university];
-
+if ($currentUniversity === null) {
+    foreach ($universities as $universityRow) {
+        if ((int) $universityRow['university_id'] === 1) {
+            $currentUniversity = [
+                'id' => 1,
+                'name' => $universityRow['university_name'],
+                'location' => $universityRow['city'] . ', ' . $universityRow['country'],
+                'logo' => $logos['mcgill-university'],
+                'description' => $universityRow['description'] ?? ''
+            ];
+            break;
+        }
+    }
+}
 ?>
 
 <!DOCTYPE html>

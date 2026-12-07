@@ -2,7 +2,7 @@
 
 $host = getenv("UNIVOYAGE_DB_HOST") ?: "localhost";
 $port = getenv("UNIVOYAGE_DB_PORT") ?: "3306";
-$dbname = getenv("UNIVOYAGE_DB_NAME") ?: "univoyage";
+$dbname = getenv("UNIVOYAGE_DB_NAME") ?: "univoyage_merged";
 $username = getenv("UNIVOYAGE_DB_USER") ?: "root";
 $password = getenv("UNIVOYAGE_DB_PASSWORD");
 if ($password === false) {

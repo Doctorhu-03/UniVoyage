@@ -1,13 +1,13 @@
 <?php
 
-$conn = new mysqli("localhost","root","","course_comparison");
+require_once __DIR__ . "/php/db_connect.php";
 
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-$uni_query = "SELECT * FROM universities WHERE university_id != 1";
-$universities = $conn -> query($uni_query);
+$universities = $pdo->query(
+    "SELECT university_id, university_name
+     FROM universities
+     WHERE university_id != 1
+     ORDER BY university_name"
+)->fetchAll(PDO::FETCH_ASSOC);
 
 $selected_uni = isset($_GET['university'])
     ? (int) $_GET['university']
@@ -75,16 +75,16 @@ $selected_level = isset($_GET['level'])
 			<p style="font-size:40px"> Use our search tool to explore how to fufill all your credits while you are abroad. </p>
 		</div>
 	
-		<form method="GET" action="Course_Comparison.php" class="search_box">
+		<form method="GET" action="course_comparison.php" class="search_box">
 		
 			<div class="uni_selector">
 				<label for="uni-choice">Choose a University to Compare to McGill:</label>
 				
 				<select name="university" id="university" required>
 						<option value="">Select a University</option>
-					<?php while ($uni = $universities->fetch_assoc()) { ?>
+					<?php foreach ($universities as $uni) { ?>
 						<option 
-							value="<?php echo $uni['university_id']; ?>"
+							value="<?php echo (int) $uni['university_id']; ?>"
 								
 							<?php 
 								echo ($selected_uni == $uni['university_id']) 
@@ -118,20 +118,19 @@ $selected_level = isset($_GET['level'])
 	</section>
 	
 	<section class="comparisons">
-		<?php 
+		<?php
+		$universityName = false;
 		if ($selected_uni > 0) {
-
-			$uni_name_query = $conn->prepare(
+			$uniNameQuery = $pdo->prepare(
 				"SELECT university_name FROM universities WHERE university_id = ?"
 			);
-			
-			$uni_name_query->bind_param("i", $selected_uni);
-			$uni_name_query->execute();
-			$uni_name = $uni_name_query->get_result()->fetch_assoc();
-			
-			echo "<h1>Course Comparisons</h1>";
-			echo "<p>McGill University vs. ". htmlspecialchars($uni_name['university_name']). "</p>";
-			
+			$uniNameQuery->execute([$selected_uni]);
+			$universityName = $uniNameQuery->fetchColumn();
+		}
+
+		if ($selected_uni <= 0 || $selected_uni === 1 || $universityName === false) {
+			echo "<h2>Select a university to view course comparisons.</h2>";
+		} else {
 			$sql = "
 				SELECT
 					mc.course_code AS mcgill_code,
@@ -139,165 +138,72 @@ $selected_level = isset($_GET['level'])
 					tc.course_code AS target_code,
 					tc.course_name AS target_name,
 					cc.is_available
-
 				FROM courses mc
-
 				INNER JOIN course_comparisons cc
 					ON mc.course_id = cc.source_course_id
 					AND cc.target_university_id = ?
-
 				INNER JOIN course_equivalents ce
 					ON cc.comparison_id = ce.comparison_id
-
 				INNER JOIN courses tc
 					ON ce.target_course_id = tc.course_id
+				WHERE mc.university_id = 1";
 
-				WHERE mc.university_id = 1
-			";
-				
-				if ($selected_level > 0) {
-					$sql .="AND mc.level_ =?";
-				}
-				
-				$sql .= " ORDER BY mc.level_, mc.course_code";
-				 
-				$stmt = $conn->prepare($sql);
+			$params = [$selected_uni];
+			if ($selected_level > 0) {
+				$sql .= " AND mc.level_ = ?";
+				$params[] = $selected_level;
+			}
+			$sql .= " ORDER BY mc.level_, mc.course_code";
 
-				if ($selected_level > 0) {
-					$stmt->bind_param("ii", $selected_uni, $selected_level);
-				} else {
-					$stmt->bind_param("i", $selected_uni);
-				}
+			$stmt = $pdo->prepare($sql);
+			$stmt->execute($params);
+			$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+		?>
+			<h1>Course Comparisons</h1>
+			<p>McGill University vs. <?php echo htmlspecialchars($universityName); ?></p>
+			<div class="comparison-table">
+				<table>
+					<thead>
+						<tr>
+							<th colspan="2">McGill University</th>
+							<th colspan="2"><?php echo htmlspecialchars($universityName); ?></th>
+							<th>Status</th>
+						</tr>
+						<tr>
+							<th>Course</th>
+							<th>Title</th>
+							<th>Course</th>
+							<th>Title</th>
+							<th>Availability</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php if (count($results) === 0) { ?>
+							<tr><td colspan="5">No courses found.</td></tr>
+						<?php } ?>
+						<?php foreach ($results as $row) { ?>
+							<tr>
+								<td><?php echo htmlspecialchars($row['mcgill_code']); ?></td>
+								<td><?php echo htmlspecialchars($row['mcgill_name']); ?></td>
+								<td><?php echo htmlspecialchars($row['target_code'] ?: "—"); ?></td>
+								<td><?php echo htmlspecialchars($row['target_name'] ?: "—"); ?></td>
+								<td>
+									<?php if ($row['is_available'] === null) { ?>
+										<span class="not-reviewed">Not Reviewed</span>
+									<?php } elseif ($row['is_available']) { ?>
+										<span class="available">Available</span>
+									<?php } else { ?>
+										<span class="unavailable">Not Available</span>
+									<?php } ?>
+								</td>
+							</tr>
+						<?php } ?>
+					</tbody>
+				</table>
+			</div>
+		<?php } ?>
+	</section>
 
-				$stmt->execute();
-
-				$result = $stmt->get_result();
-
-			?>
-
-        <div class="comparison-table">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th colspan="2">McGill University</th>
-                        <th colspan="2">
-                            <?php echo htmlspecialchars($uni_name['university_name']); ?>
-                        </th>
-                        <th>Status</th>
-                    </tr>
-
-                    <tr>
-                        <th>Course</th>
-                        <th>Title</th>
-                        <th>Course</th>
-                        <th>Title</th>
-                        <th>Availability</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                <?php
-
-                if ($result->num_rows > 0) {
-
-                    while ($row = $result->fetch_assoc()) {
-
-                        ?>
-
-                        <tr>
-
-                            <!-- MCGILL COURSE -->
-
-                            <td>
-                                <?php echo htmlspecialchars($row['mcgill_code']); ?>
-                            </td>
-
-                            <td>
-                                <?php echo htmlspecialchars($row['mcgill_name']); ?>
-                            </td>
-
-
-                            <!-- INTERNATIONAL COURSE -->
-
-                            <td>
-                                <?php
-                                echo $row['target_code']
-                                    ? htmlspecialchars($row['target_code'])
-                                    : "—";
-                                ?>
-                            </td>
-
-                            <td>
-                                <?php
-                                echo $row['target_name']
-                                    ? htmlspecialchars($row['target_name'])
-                                    : "—";
-                                ?>
-                            </td>
-
-
-                            <!-- AVAILABILITY -->
-
-                            <td>
-
-                                <?php if ($row['is_available'] === null) { ?>
-
-                                    <span class="not-reviewed">
-                                        Not Reviewed
-                                    </span>
-
-                                <?php } elseif ($row['is_available']) { ?>
-
-                                    <span class="available">
-                                        Available
-                                    </span>
-
-                                <?php } else { ?>
-
-                                    <span class="unavailable">
-                                        Not Available
-                                    </span>
-
-                                <?php } ?>
-
-                            </td>
-
-                        </tr>
-
-                        <?php
-
-                    }
-
-                } else {
-
-                    echo "<tr><td colspan='5'>No courses found.</td></tr>";
-
-                }
-
-                ?>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <?php
-
-} else {
-
-    echo "<h2>Select a university to view course comparisons.</h2>";
-
-}
-
-?>
-
-</section>
-
-	
 	<footer></footer>
 	
 	<script>

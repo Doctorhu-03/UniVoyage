@@ -61,10 +61,10 @@ function post_exists(PDO $pdo, int $post_id): bool
 
 function list_posts(PDO $pdo, int $uid): void
 {
-    $universities = $pdo->query("SELECT name FROM universities ORDER BY name")->fetchAll(PDO::FETCH_COLUMN);
+    $universities = $pdo->query("SELECT university_name FROM universities ORDER BY university_name")->fetchAll(PDO::FETCH_COLUMN);
 
     $stmt = $pdo->prepare(
-        "SELECT p.post_id, p.user_id, p.post_message, p.upload_time, u.username AS author,
+        "SELECT p.post_id, p.user_id, p.post_message, p.upload_time, u.name AS author,
                 (SELECT COUNT(*) FROM board_post_likes l WHERE l.post_id = p.post_id) AS likes,
                 EXISTS (SELECT 1 FROM board_post_likes l
                         WHERE l.post_id = p.post_id AND l.user_id = :uid) AS liked
@@ -108,7 +108,7 @@ function list_posts(PDO $pdo, int $uid): void
         }
 
         $stmt = $pdo->prepare(
-            "SELECT r.reply_id, r.post_id, r.user_id, r.reply_message, r.upload_time, u.username AS author
+            "SELECT r.reply_id, r.post_id, r.user_id, r.reply_message, r.upload_time, u.name AS author
              FROM board_replies r
              JOIN users u ON u.user_id = r.user_id
              WHERE r.post_id IN ($in)
@@ -154,7 +154,7 @@ function create_post(PDO $pdo, int $uid, array $input): void
             // Unknown university names simply match nothing and are ignored
             $stmt = $pdo->prepare(
                 "INSERT IGNORE INTO board_post_tags (post_id, university_id)
-                 SELECT DISTINCT ?, university_id FROM universities WHERE name IN (" . placeholders(count($tags)) . ")"
+                 SELECT DISTINCT ?, university_id FROM universities WHERE university_name IN (" . placeholders(count($tags)) . ")"
             );
             $stmt->execute(array_merge([$post_id], $tags));
         }

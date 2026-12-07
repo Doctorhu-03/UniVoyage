@@ -35,7 +35,15 @@ $universities = [
         'logo' => 'media/Uni Logos/Tsinghua logo.png',
         'description' => 'With the motto of “Self-discipline and Social Commitment” and the spirit of “Actions Speak Louder Than Words”, Tsinghua University is dedicated to the well-being of Chinese society and to world development. As one of China\’s most prestigious and influential universities, Tsinghua is committed to cultivating global citizens who will thrive in today’s world and become tomorrow’s leaders.'
     ],
-
+	
+    'univsersity-of-copenhagen' => [
+        'name' => 'Univsersity of Copenhagen',
+        'id' => 9,
+        'location' => 'Copenhagen, Denmark',
+        'logo' => 'media/Uni Logos/Copenhagen logo.png',
+        'description' => 'Established in 1479, the University of Copenhagen is Denmark’s oldest university and one of Northern Europe’s leading research institutions. Driven by a commitment to academic freedom, scientific discovery, and societal progress, the university seeks to address complex global issues through education and research.'
+    ],
+	
     'waseda-university' => [
         'name' => 'Waseda University',
         'id' => 15,
@@ -116,7 +124,7 @@ $universities = [
         'description' => 'Founded in 1883, the University of Auckland is New Zealand’s largest and highest-ranked university, recognized for its commitment to academic excellence, research, and innovation. With a strong focus on sustainability, global engagement, and community impact, the university strives to create positive change through education and discovery.'
     ],
 
-    'university-of-Bologna' => [
+    'university-of-bologna' => [
         'name' => 'University of Bologna',
         'id' => 12,
         'location' => 'Bologna, Italy',

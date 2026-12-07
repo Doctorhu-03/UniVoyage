@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/php/db_connect.php";
 
+<<<<<<< HEAD
 $requestedUniversity = trim((string) ($_GET['university'] ?? 'mcgill-university'));
 $universities = $pdo->query(
     "SELECT university_id, university_name, city, country, description
@@ -19,6 +20,139 @@ $logos = [
     'university-of-strasbourg' => 'media/Uni Logos/Strasbourg logo.png',
     'university-of-munich' => 'media/Uni Logos/LMU logo.png',
     'university-of-leeds' => 'media/Uni Logos/Leeds logo.jpg'
+=======
+$university = $_GET['university'] ?? 'mcgill-university';
+
+$universities = [
+
+    'mcgill-university' => [
+        'name' => 'McGill University',
+        'id' => 1,
+        'location' => 'Montreal, Canada',
+        'logo' => 'media/Uni Logos/McGill logo.png',
+        'description' => 'McGill University, founded in 1821, is one of Canada\'s best-known institutions of higher learning and one of the leading universities in the world. With over 300 different programs offered, McGill attracts bright minds from across Canada, and around the world.'
+    ],
+
+    'university-of-toronto' => [
+        'name' => 'University of Toronto',
+        'id' => 10,
+        'location' => 'Toronto, Canada',
+        'logo' => 'media/Uni Logos/UofT logo.png',
+        'description' => 'The University of Toronto, founded in 1827, is consistently ranked as Canada\'s top university.'
+    ],
+
+    'nanyang-technological-university' => [
+        'name' => 'Nanyang Technological University',
+        'id' => 13,
+        'location' => 'Singapore, Singapore',
+        'logo' => 'media/Uni Logos/NTU logo.png',
+        'description' => 'Nanyang Technological University, Singapore (NTU Singapore) is a premier technological university that develops leaders and creates societal impact through education, research, and service.'
+    ],
+
+    'tsinghua-university' => [
+        'name' => 'Tsinghua University',
+        'id' => 6,
+        'location' => 'Beijing, China',
+        'logo' => 'media/Uni Logos/Tsinghua logo.png',
+        'description' => 'With the motto of “Self-discipline and Social Commitment” and the spirit of “Actions Speak Louder Than Words”, Tsinghua University is dedicated to the well-being of Chinese society and to world development. As one of China\’s most prestigious and influential universities, Tsinghua is committed to cultivating global citizens who will thrive in today’s world and become tomorrow’s leaders.'
+    ],
+	
+    'univsersity-of-copenhagen' => [
+        'name' => 'Univsersity of Copenhagen',
+        'id' => 9,
+        'location' => 'Copenhagen, Denmark',
+        'logo' => 'media/Uni Logos/Copenhagen logo.png',
+        'description' => 'Established in 1479, the University of Copenhagen is Denmark’s oldest university and one of Northern Europe’s leading research institutions. Driven by a commitment to academic freedom, scientific discovery, and societal progress, the university seeks to address complex global issues through education and research.'
+    ],
+	
+    'waseda-university' => [
+        'name' => 'Waseda University',
+        'id' => 15,
+        'location' => 'Tokyo, Japan',
+        'logo' => 'media/Uni Logos/Waseda logo.png',
+        'description' => 'Waseda University is one of the top Private not for Profit universities in Tokyo. It was founded on three principles: academic independence, practical innovation and enlightened citizenship. Waseda’s mission is to build leaders, and it does, producing seven prime ministers and countless other leaders in government, business, journalism, science, literature and the arts. Waseda is Japan’s most global campus, with over 5000 international students from 100 countries, and partnerships with over 600 prominent institutions in 84 countries.'
+    ],
+
+    'university-of-melbourne' => [
+        'name' => 'University of Melbourne',
+        'id' => 4,
+        'location' => 'Melbourne, Australia',
+        'logo' => 'media/Uni Logos/Melbourne logo.png',
+        'description' => ' Established in 1853, the University of Melbourne is one of Australia\’s oldest universities and the first in Victoria. Today, the University’s vibrant community comprises over 50,000 students, including 40 per cent international students from more than 150 countries.'
+    ],
+
+    'university-of-strasbourg' => [
+        'name' => 'University of Strasbourg',
+        'id' => 14,
+        'location' => 'Strasbourg, France',
+        'logo' => 'media/Uni Logos/Strasbourg logo.png',
+        'description' => 'The University of Strasbourg is made of three universities located in Strasbourg - Louis Pasteur, March Bloch and Robert Schuman - that merged in 2009 to form what is now the biggest university in France.'
+    ],
+
+    'university-of-munich' => [
+        'name' => 'University of Munich',
+        'id' => 2,
+        'location' => 'Munich, Germany',
+		'logo' => 'media/Uni Logos/LMU logo.png',
+        'description' => 'Explore courses and exchange opportunities in Munich, Germany.'
+    ],
+
+    'university-of-leeds' => [
+        'name' => 'University of Leeds',
+        'id' => 3,
+        'location' => 'Leeds, United Kingdom',
+        'logo' => 'media/Uni Logos/Leeds logo.png',
+        'description' => 'Established in 1904, the University of Leeds is one of the largest universities in the UK. It was one of the first colleges in the UK for students of all faiths and backgrounds, set up to challenge the exclusivity of Oxford and Cambridge.'
+    ],
+
+    'university-of-hong-kong' => [
+        'name' => 'University of Hong Kong',
+        'id' => 5,
+        'location' => 'Hong Kong, China',
+        'logo' => 'media/Uni Logos/Hong Kong logo.png',
+        'description' => 'Founded in 1911, the University of Hong Kong is Hong Kong’s oldest and one of Asia’s most prestigious universities. With a strong commitment to academic excellence, innovation, and global engagement, HKU is dedicated to cultivating future leaders. Its diverse international community brings together students and scholars from around the world.'
+    ],
+
+    'university-of-korea' => [
+        'name' => 'Korea University',
+        'id' => 7,
+        'location' => 'Seoul, South Korea',
+        'logo' => 'media/Uni Logos/Korea logo.png',
+        'description' => 'Founded in 1905, Korea University is one of South Korea’s oldest and most prestigious private universities. Guided by its founding principles of education for the nation and service to society, the university is committed to academic excellence, innovation, and global leadership. With a diverse international community and a strong emphasis on research and interdisciplinary learning, Korea University strives to cultivate talented individuals who will contribute to society and shape the future.'
+    ],
+	
+    'carlos-III-university-of-madrid' => [
+        'name' => 'Carlos III University of Madrid',
+        'id' => 8,
+        'location' => 'Madrid, Spain',
+        'logo' => 'media/Uni Logos/Madrid logo.png',
+        'description' => 'Founded in 1989, Carlos III University of Madrid is one of Spain’s leading public universities, recognized for its commitment to academic excellence, innovation, and international collaboration. Guided by the principles of merit, capacity, and equal opportunity, the university strives to develop well-rounded graduates with strong critical thinking and professional skills.'
+    ],
+
+    'university-of-edinburgh' => [
+        'name' => 'University of Edinburgh',
+        'id' => 11,
+        'location' => 'Edinburgh, United Kingdom',
+        'logo' => 'media/Uni Logos/Edinburgh logo.png',
+        'description' => 'Established in 1583, the University of Edinburgh is one of the United Kingdom’s oldest and most distinguished universities. Renowned for its contributions to research, innovation, and intellectual development, the university is committed to fostering academic excellence and addressing global challenges. With a rich history and a diverse international student community, Edinburgh provides an inspiring environment for learning, discovery, and the development of future leaders.'
+    ],
+
+    'university-of-auckland' => [
+        'name' => 'University of Auckland',
+        'id' => 16,
+        'location' => 'Auckland, New Zealand',
+        'logo' => 'media/Uni Logos/Auckland logo.png',
+        'description' => 'Founded in 1883, the University of Auckland is New Zealand’s largest and highest-ranked university, recognized for its commitment to academic excellence, research, and innovation. With a strong focus on sustainability, global engagement, and community impact, the university strives to create positive change through education and discovery.'
+    ],
+
+    'university-of-bologna' => [
+        'name' => 'University of Bologna',
+        'id' => 12,
+        'location' => 'Bologna, Italy',
+        'logo' => 'media/Uni Logos/Bologna logo.png',
+        'description' => 'Founded in 1088, the University of Bologna is widely recognized as the oldest university in the Western world and one of Europe’s most historic academic institutions. Built on a tradition of independent thought, intellectual curiosity, and scholarly excellence, the university is dedicated to advancing knowledge through innovative teaching and research.'
+    ],
+>>>>>>> main
 ];
 
 $currentUniversity = null;

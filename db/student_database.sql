@@ -74,6 +74,47 @@ CREATE TABLE past_exchanges (
     FOREIGN KEY (university_id) REFERENCES universities(university_id)
 );
 
+CREATE TABLE board_posts (
+    post_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    post_message VARCHAR(500) NOT NULL,
+    upload_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX post_upload_time (upload_time),
+
+    FOREIGN KEY (user_id) REFERENCES users(user_id) 
+);
+
+CREATE TABLE board_replies (
+    reply_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    post_id INT NOT NULL,
+    reply_message VARCHAR(500) NOT NULL,
+    upload_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    INDEX reply_upload_time (upload_time),
+
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (post_id) REFERENCES board_posts(post_id) ON DELETE CASCADE
+);
+
+CREATE TABLE board_post_tags (
+    post_id INT NOT NULL,
+    university_id INT NOT NULL,
+
+    PRIMARY KEY (post_id, university_id),
+    FOREIGN KEY (post_id) REFERENCES board_posts(post_id) ON DELETE CASCADE,
+    FOREIGN KEY (university_id) REFERENCES universities(university_id)
+);
+
+CREATE TABLE board_post_likes (
+    post_id INT NOT NULL,
+    user_id INT NOT NULL,
+
+    PRIMARY KEY (post_id, user_id),
+    FOREIGN KEY (post_id) REFERENCES board_posts(post_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+);
 
 -- SAMPLE DATA: Computer Science students (delete before final submission)
 

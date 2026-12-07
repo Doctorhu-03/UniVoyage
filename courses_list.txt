@@ -1,3 +1,24 @@
+university_id	university_name	city:
+
+1	McGill University	Montreal
+2	University of Munich	Munich
+3	University of Leeds	Leeds
+4	University of Melbourne	Melbourne
+5	University of Hong Kong	Hong Kong
+6	TsingHua University	Beijing
+7	Korea University	Seoul
+8	Carlos III University of Madrid	Madrid
+9	Univsersity of Copenhagen	Copenhagen
+10	University of Toronto	Toronto
+11	University of Edinburgh	Edinburgh
+12	University of Bolonia	Bolonia
+13	Nanyang Technological University	Singapore
+14	University of Strasbourg	Strasbourg
+15	Waseda University	Tokyo
+16	University of Auckland	Auckland
+
+
+
 (1, 'COMP202', 'Foundations of Programming'),
 (1, 'COMP204', 'Computer Programming for Life Sciences'),
 (1, 'COMP206', 'Introduction to Software Systems'),

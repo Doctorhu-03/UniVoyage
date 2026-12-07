@@ -1103,3 +1103,92 @@ INSERT INTO stud_uni (user_id, wish_uni) VALUES
 INSERT INTO past_exchanges (user_id, university_id, term) VALUES
     (1, 14, 'Winter 2026'),  -- John: University of Strasbourg
     (4, 1, 'Fall 2025');    -- Kevin: McGill
+
+  -- Map details and nearby attractions
+
+  CREATE TABLE university_map_data (
+      university_id INT NOT NULL PRIMARY KEY,
+      country VARCHAR(100) NOT NULL,
+      latitude DECIMAL(10, 6) NOT NULL,
+      longitude DECIMAL(10, 6) NOT NULL,
+      description TEXT NOT NULL,
+      FOREIGN KEY (university_id) REFERENCES universities(university_id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+  INSERT INTO university_map_data (university_id, country, latitude, longitude, description) VALUES
+  (1, 'Canada', 45.504800, -73.577200, 'Explore student life and exchange opportunities in Montreal.'),
+  (2, 'Germany', 48.150800, 11.580200, 'Explore student life and exchange opportunities in Munich, Germany.'),
+  (3, 'United Kingdom', 53.806700, -1.555000, 'Explore student life and exchange opportunities in Leeds.'),
+  (4, 'Australia', -37.796300, 144.961400, 'Discover exchange opportunities in Melbourne, Australia.'),
+  (5, 'China', 22.283000, 114.138000, 'Discover exchange opportunities in HKU in Hong Kong.'),
+  (6, 'China', 40.000000, 116.326000, 'Discover studying and living in Beijing, China.'),
+  (7, 'South Korea', 37.589200, 127.032500, 'Discover exchange opportunities in Seoul''s main campus in Seongbuk-gu.'),
+  (8, 'Spain', 40.318066, -3.728040, 'Discover exchange opportunities in the Getafe neighbourhood in Spain.'),
+  (9, 'Denmark', 55.680180, 12.572320, 'Discover exchange opportunities at UoC in Denmark.'),
+  (10, 'Canada', 43.662900, -79.395700, 'Explore exchange opportunities in Toronto, Canada.'),
+  (11, 'United Kingdom', 55.947388, -3.187194, 'Discover exchange opportunities in Edinburgh, the culture capital of Scotland.'),
+  (12, 'Italy', 44.494000, 11.339000, 'Explore student life and exchange opportunities in Bologna, Italy.'),
+  (13, 'Singapore', 1.348300, 103.683100, 'Explore campus life and exchange opportunities at NTU.'),
+  (14, 'France', 48.579400, 7.768000, 'Discover exchange opportunities in Strasbourg, France.'),
+  (15, 'Japan', 35.709000, 139.719000, 'Explore exchange opportunities and student life in Tokyo.'),
+  (16, 'New Zealand', -36.850331, 174.767331, 'Explore student life and exchange opportunities in Auckland CBD, New Zealand.');
+
+  CREATE TABLE university_attractions (
+      attraction_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      university_id INT NOT NULL,
+      attraction_name VARCHAR(225) NOT NULL,
+      latitude DECIMAL(10, 6) NOT NULL,
+      longitude DECIMAL(10, 6) NOT NULL,
+      KEY university_id (university_id),
+      FOREIGN KEY (university_id) REFERENCES universities(university_id) ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+  INSERT INTO university_attractions (university_id, attraction_name, latitude, longitude) VALUES
+  (1, 'Mount Royal', 45.504800, -73.587800),
+  (1, 'Old Montreal', 45.507500, -73.554000),
+  (1, 'Notre-Dame Basilica', 45.504800, -73.556000),
+  (2, 'Marienplatz', 48.137400, 11.575500),
+  (2, 'English Garden', 48.164200, 11.605500),
+  (2, 'Deutsches Museum', 48.129900, 11.583300),
+  (3, 'Leeds Art Gallery', 53.799700, -1.548000),
+  (3, 'Royal Armouries Museum', 53.789000, -1.532000),
+  (3, 'Roundhay Park', 53.839000, -1.497000),
+  (4, 'Queen Victoria Market', -37.807600, 144.956800),
+  (4, 'Royal Botanic Gardens', -37.830400, 144.979600),
+  (4, 'Federation Square', -37.817900, 144.969000),
+  (5, 'Victoria Peak', 22.275900, 114.145500),
+  (5, 'Hong Kong Park', 22.277400, 114.161500),
+  (5, 'Hong Kong Observation Wheel', 22.285300, 114.161700),
+  (6, 'Summer Palace', 39.999000, 116.275500),
+  (6, 'Old Summer Palace', 40.008500, 116.303000),
+  (6, 'Wudaokou', 39.992000, 116.337000),
+  (7, 'Dongdaemun Design Plaza', 37.566500, 127.009100),
+  (7, 'Changdeokgung', 37.582400, 126.991700),
+  (7, 'Bukchon Hanok Village', 37.582400, 126.985900),
+  (8, 'Cathedral of St. María Magdalena', 40.304058, -3.728976),
+  (8, 'Alhóndiga Park', 40.308165, -3.744065),
+  (8, 'Cerro de los Ángeles', 40.308600, -3.686700),
+  (9, 'Canal Tour at Nyhavn', 55.679900, 12.590800),
+  (9, 'Tivoli Gardens', 55.673700, 12.567400),
+  (9, 'Rundetårn', 55.681400, 12.575600),
+  (10, 'CN Tower', 43.642600, -79.387100),
+  (10, 'Royal Ontario Museum', 43.667700, -79.394800),
+  (10, 'Kensington Market', 43.654700, -79.400000),
+  (11, 'National Museum of Scotland', 55.946945, -3.190000),
+  (11, 'Greyfriars Kirkyard', 55.946831, -3.192792),
+  (11, 'Edinburgh Castle', 55.948612, -3.200833),
+  (12, 'Piazza Maggiore', 44.494200, 11.346500),
+  (12, 'Neptune''s Fountain', 44.493800, 11.342700),
+  (12, 'Palazzo dell''Archiginnasio', 44.492000, 11.343400),
+  (13, 'Jurong Lake Gardens', 1.341000, 103.729000),
+  (13, 'Chinese Garden', 1.342700, 103.730000),
+  (13, 'Jewel Changi Airport', 1.360200, 103.989000),
+  (14, 'Strasbourg Cathedral', 48.581800, 7.750800),
+  (14, 'Petite France', 48.580000, 7.741000),
+  (14, 'Parc de l''Orangerie', 48.596000, 7.777000),
+  (15, 'Shinjuku Gyoen', 35.685200, 139.710000),
+  (15, 'Meiji Shrine', 35.676400, 139.699300),
+  (15, 'Tokyo Tower', 35.658600, 139.745400),
+  (16, 'Albert Park', -36.850109, 174.767700),
+  (16, 'Auckland Art Gallery Toi o Tāmaki', -36.851400, 174.766300),
+  (16, 'Sky Tower', -36.848450, 174.762192);

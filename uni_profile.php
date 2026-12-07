@@ -27,14 +27,6 @@ $universities = [
         'logo' => 'media/Uni Logos/DTU logo.png',
         'description' => 'The Technological University of Denmark (DTU), founded in 1829, is recognized internationally as a leading university in the areas of the technical and the natural sciences. For now four consecutive years, it has ranked first on EngiRank, a survey of the top technical universities in Europe.'
     ],
-    
-    'national-university-of-singapore' => [
-        'name' => 'National University of Singapore',
-        'id' => 0,
-        'location' => 'Singapore, Singapore',
-        'logo' => 'media/Uni Logos/NUS logo.png',
-        'description' => 'A leading global university centred in Asia, the National University of Singapore (NUS) is Singapore\’s flagship university, which offers a global approach to education and research, with a focus on Asian perspectives and expertise.'
-    ],
 
     'nanyang-technological-university' => [
         'name' => 'Nanyang Technological University',

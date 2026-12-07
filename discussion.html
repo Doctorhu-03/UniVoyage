@@ -58,11 +58,12 @@
       <hr class="divider" />
 
       <div class="post-box">
-        <form id="post-form" novalidate>
+        <form action="php/discussion_post.php" method="post" id="post-form" novalidate>
           <div class="post-input">
             <img src="media/post.jpg" class="profile-picture" alt="Your profile picture" />
             <input
               type="text"
+              name="post-message"
               id="post-text"
               placeholder="What's on your mind?"
               maxlength="500"

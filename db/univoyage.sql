@@ -1,3 +1,12 @@
+-- Page built by Antony Hu (261053771), [insert name], [insert name]
+-- 
+-- Table Antony Worked on:
+-- users, friendship, stud_uni, past_exchange, 
+-- university_map_data and university_attractions
+--
+--
+--
+
 CREATE DATABASE IF NOT EXISTS univoyage CHARACTER SET utf8mb4;
 USE univoyage;
 
@@ -14,11 +23,6 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
 
 --
 -- Database: `univoyage`
@@ -960,9 +964,6 @@ ALTER TABLE `course_equivalents`
   ADD CONSTRAINT `course_equivalents_ibfk_2` FOREIGN KEY (`target_course_id`) REFERENCES `courses` (`course_id`);
 COMMIT;
 
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 
 -- Student and community tables
 
@@ -1073,37 +1074,6 @@ CREATE TABLE board_post_likes (
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
--- 2. Users (password 'x' is a placeholder, not a real hash)
-INSERT INTO users (name, email, password, age, major, year_of_study, bio, current_uni) VALUES
-    ('John Smith',   'john@mail.mcgill.ca',  'x', 21, 'Computer Science', 'U3',
-     'Hoping to spend a semester abroad in Asia. Ask me about COMP 307 and course transfers!', 1),  -- 1
-    ('Mina Park',    'mina@mail.mcgill.ca',  'x', 20, 'Computer Science', 'U2',
-     'Into web dev and databases. Looking at Europe for a winter term.', 1),                         -- 2
-    ('Chin Chong',   'chin@mail.mcgill.ca',  'x', 22, 'Computer Science', 'U3',
-     'Interested in machine learning and computational linguistics.', 1),                            -- 3
-    ('Kevin Nguyen', 'kevin@leeds.ac.uk',    'x', 23, 'Computer Science', 'U4',
-     'Did an exchange at McGill. Happy to answer questions about COMP 202.', 3),                     -- 4
-    ('Sam Okafor',   'sam@tum.de',          'x', 21, 'Computer Science', 'U3',
-     'Systems and security. Curious about Montreal.', 2);                                            -- 5
-
--- 3. Friendships (user1 = sender, user2 = receiver)
-INSERT INTO friendships (user1_id, user2_id, status) VALUES
-    (1, 2, 'accepted'),
-    (3, 1, 'accepted'),
-    (1, 4, 'accepted'),
-    (5, 1, 'pending');      -- shows in John's Requests tab
-
--- 4. "Wants to go on exchange"
-INSERT INTO stud_uni (user_id, wish_uni) VALUES
-    (1, 6), (1, 13),       -- John: Tsinghua, Nanyang Technological University
-    (2, 14), (2, 2),        -- Mina: Strasbourg, University of Munich
-    (3, 13);                -- Chin: Nanyang Technological University
-
--- 5. "Has been on exchange"
-INSERT INTO past_exchanges (user_id, university_id, term) VALUES
-    (1, 14, 'Winter 2026'),  -- John: University of Strasbourg
-    (4, 1, 'Fall 2025');    -- Kevin: McGill
-
   -- Map details and nearby attractions
 
   CREATE TABLE university_map_data (
@@ -1192,3 +1162,38 @@ INSERT INTO past_exchanges (user_id, university_id, term) VALUES
   (16, 'Albert Park', -36.850109, 174.767700),
   (16, 'Auckland Art Gallery Toi o Tāmaki', -36.851400, 174.766300),
   (16, 'Sky Tower', -36.848450, 174.762192);
+
+--
+-- SAMPLE DATA FOR USERS
+--
+
+-- SAMPLE DATA: Users (password 'x' is a placeholder, not a real hash)
+INSERT INTO users (name, email, password, age, major, year_of_study, bio, current_uni) VALUES
+    ('John Smith',   'john@mail.mcgill.ca',  'x', 21, 'Computer Science', 'U3',
+     'Hoping to spend a semester abroad in Asia. Ask me about COMP 307 and course transfers!', 1),  -- 1
+    ('Mina Park',    'mina@mail.mcgill.ca',  'x', 20, 'Computer Science', 'U2',
+     'Into web dev and databases. Looking at Europe for a winter term.', 1),                         -- 2
+    ('Steve Chin',   'chin@mail.mcgill.ca',  'x', 22, 'Computer Science', 'U3',
+     'Interested in machine learning and computational linguistics.', 1),                            -- 3
+    ('Kevin Nguyen', 'kevin@nguyen.com',    'x', 23, 'Computer Science', 'U4',
+     'Did an exchange at McGill. Happy to answer questions about COMP 202.', 3),                     -- 4
+    ('Sam Okafor',   'sam@yahoo.ca',          'x', 21, 'Computer Science', 'U3',
+     'Systems and security. Curious about Montreal.', 2);                                            -- 5
+
+-- SAMPLE DATA: Friendships (user1 = sender, user2 = receiver)
+INSERT INTO friendships (user1_id, user2_id, status) VALUES
+    (1, 2, 'accepted'),
+    (3, 1, 'accepted'),
+    (1, 4, 'accepted'),
+    (5, 1, 'pending');      -- shows in John's Requests tab
+
+--  SAMPLE DATA: "Wants to go on exchange"
+INSERT INTO stud_uni (user_id, wish_uni) VALUES
+    (1, 6), (1, 13),       -- John: Tsinghua, Nanyang Technological University
+    (2, 14), (2, 2),        -- Mina: Strasbourg, University of Munich
+    (3, 13);                -- Chin: Nanyang Technological University
+
+-- SAMPLE DATA: "Has been on exchange"
+INSERT INTO past_exchanges (user_id, university_id, term) VALUES
+    (1, 14, 'Winter 2026'),  -- John: University of Strasbourg
+    (4, 1, 'Fall 2025');    -- Kevin: McGill

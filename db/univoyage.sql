@@ -1039,7 +1039,7 @@ CREATE TABLE board_posts (
 
     INDEX post_upload_time (upload_time),
 
-    FOREIGN KEY (user_id) REFERENCES users(user_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE board_replies (
@@ -1061,7 +1061,7 @@ CREATE TABLE board_post_tags (
 
     PRIMARY KEY (post_id, university_id),
     FOREIGN KEY (post_id) REFERENCES board_posts(post_id) ON DELETE CASCADE,
-    FOREIGN KEY (university_id) REFERENCES universities(university_id)
+    FOREIGN KEY (university_id) REFERENCES universities(university_id) ON DELETE CASCADE
 );
 
 CREATE TABLE board_post_likes (

@@ -3,8 +3,6 @@
 
 AI USAGE: No generative AI was used for this page */
 
-require_once __DIR__ . "php/db_connect.php";
-
 $university = $_GET['university'] ?? 'mcgill-university'; //By default display McGill University's page if the university requested is not in the list below
 
 $universities = [
@@ -145,23 +143,6 @@ if (!isset($universities[$university])) {
 
 $currentUniversity = $universities[$university];
 
-$courseList = [];
-$coursesError = false;
-
-try {
-    $stmt = $pdo->prepare(
-        "SELECT course_code, course_name
-         FROM courses
-         WHERE university_id = ?
-         ORDER BY course_id"
-    );
-    $stmt->execute([(int) $currentUniversity['id']]);
-    $courseList = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (Throwable $e) {
-    error_log("Course list failed: " . $e->getMessage());
-    $coursesError = true;
-}
-
 ?>
 
 <!DOCTYPE html>
@@ -179,7 +160,7 @@ try {
   </head>
   <body>
     <nav> 
-		<a href="landing_page.html" class="logo">
+		<a href="Landing_Page.html" class="logo">
 			<h1>
 				<span class="uni">Uni</span><span class="voyage">Voyage</span>
 			</h1>
@@ -333,5 +314,43 @@ try {
 		});
 	</script>
 
+<script src="js/courses.js"></script>
+<script>
+    // ID comes from PHP, so the URL only needs ?university=slug
+    const universityID = <?php echo (int) $currentUniversity['id']; ?>;
+
+    function loadCourses() {
+        const courseRows = document.getElementById("courseRows");
+
+        const universityCourses = courses.filter(course =>
+            course.uni_id === universityID
+        );
+
+        courseRows.innerHTML = "";
+
+        if (universityCourses.length === 0) {
+            courseRows.innerHTML =
+                "<tr><td colspan='2'>No courses available.</td></tr>";
+            return;
+        }
+
+        universityCourses.forEach(course => {
+            const row = document.createElement("tr");
+            row.className = "course";
+
+            const code = document.createElement("td");
+            code.textContent = course.course_code;
+
+            const name = document.createElement("td");
+            name.textContent = course.course_name;
+
+            row.appendChild(code);
+            row.appendChild(name);
+            courseRows.appendChild(row);
+        });
+    }
+
+    loadCourses();
+</script>
   </body>
 </html>

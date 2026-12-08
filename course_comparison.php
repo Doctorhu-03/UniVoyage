@@ -46,7 +46,7 @@ $selected_level = isset($_GET['level'])
 	</head>
 	<body>
 		<nav> 
-			<a href="Landing_Page.html" class="logo">
+			<a href="landing_page.html" class="logo">
 				<h1>
 					<span class="uni">Uni</span><span class="voyage">Voyage</span>
 				</h1>

@@ -1,4 +1,19 @@
+<!--
+Page built by Antony Hu (261053771)
 
+AI Usage:
+Line 149-168 and Line 460-468 Generated using DeepSeek on Nov 30th, 2026.
+Prompt/Purpose: "my friend action endpoint is giving a json error, 
+how can i check if the request body is valid json and make sure php 
+always sends back a json error instead of breaking?
+
+Line 394-430 Generated using DeepSeek on Nov 30th, 2026.
+Prompt/Purpose: "“how can i make a people search that filters users 
+by name, school, or major, and shows the right button for each person 
+depending on our friendship status?”
+
+
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -331,7 +346,7 @@ function personRow(person, buttons) {
     }
     return li;
 }
-
+// Render the signed-in user's activity (posts and replies).
 function renderActivity() {
     const list = document.getElementById("tab-activity");
     list.innerHTML = "";
@@ -358,6 +373,7 @@ function renderActivity() {
     }
 }
 
+// Render the signed-in user's friends and allow removing them.
 function renderFriends() {
     const list = document.getElementById("friends-list");
     list.innerHTML = "";

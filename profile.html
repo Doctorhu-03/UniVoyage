@@ -215,7 +215,7 @@ function renderHeader() {
 
     let activitySummary = "activity not connected";
     if (Array.isArray(user.activity)) {
-        activitySummary = user.activity.length + " posts and replies";
+        activitySummary = user.activity.length + " posts";
     }
     document.getElementById("stats").textContent =
         user.friends.length + " friends • " + activitySummary;

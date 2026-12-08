@@ -81,8 +81,26 @@ $stmt = $pdo->prepare(
 $stmt->execute([$user_id]);
 $user["pastList"] = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Posts and replies are not represented in the current database schema.
-$user["activity"] = null;
+$stmt = $pdo->prepare(
+    "SELECT p.post_message AS title,
+            DATE_FORMAT(p.upload_time, '%b %e, %Y') AS date,
+            (SELECT COUNT(*) FROM board_replies r WHERE r.post_id = p.post_id) AS replies
+     FROM board_posts p
+     WHERE p.user_id = ?
+     ORDER BY p.upload_time DESC, p.post_id DESC"
+);
+$stmt->execute([$user_id]);
+$user["activity"] = array_map(
+    static function (array $post): array {
+        return [
+            "type" => "posted",
+            "title" => $post["title"],
+            "date" => $post["date"],
+            "replies" => (int) $post["replies"]
+        ];
+    },
+    $stmt->fetchAll(PDO::FETCH_ASSOC)
+);
 
 echo json_encode($user);
 ?>

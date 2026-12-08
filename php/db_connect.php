@@ -1,6 +1,3 @@
-<!--
-Page build by Antony Hu (261053771)
--->
 <?php
 
 $host = getenv("UNIVOYAGE_DB_HOST") ?: "localhost";

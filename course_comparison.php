@@ -1,304 +1,266 @@
+<!--
+Page built by Mazdak Darvishi (261070452)
+
+Lines 18-35: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 25th, 2026.
+Prompt/Purpose: "Set up a php enviorment with appropriate checks and create the variables which pull from the SQL file."
+
+Lines 100-113: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 25th, 2026.
+Prompt/Purpose: "Build an itterater through the universities of my SQL file to diplay as options in a form."
+
+Lines 159-167: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 25th, 2026.
+Prompt/Purpose: "How can my SQL query connect mcGill course to its comparison record, find its equivalent course at the selected university, and retrieve the equivalent course's information from the courses table."
+
+Lines 179-183: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 25th, 2026.
+Prompt/Purpose: "Why am not able to bind these parameters?"
+
+In total, 46 out of the 313 lines of code are written by AI (around 14% of the code).
+-->
 <?php
 
 require_once __DIR__ . "/php/db_connect.php";
 
 $uni_query = "SELECT * FROM universities WHERE university_id != 1";
-$universities = $pdo->query($uni_query)->fetchAll(PDO::FETCH_ASSOC);
+$universities = $pdo->query($uni_query);
 
 $selected_uni = isset($_GET['university'])
-    ? (int) $_GET['university']
-    : 0;
+	? (int) $_GET['university']
+	: 0;
 
 $selected_level = isset($_GET['level'])
-    ? (int) $_GET['level']
-    : 0;
+	? (int) $_GET['level']
+	: 0;
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-	<meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="css/comparison_style.css" />
-	<link rel="stylesheet" href="css/header_style.css" />
+		<link rel="stylesheet" href="css/comparison_style.css" />
+		<link rel="stylesheet" href="css/header_style.css" />
 
-    <title>UniVoyage Course Comparison Page</title>
-  </head>
-  <body>
-    <nav> 
-		<a href="Landing_Page.html" class="logo">
-			<h1>
-				<span class="uni">Uni</span><span class="voyage">Voyage</span>
-			</h1>
-		</a>
+		<title>UniVoyage Course Comparison Page</title>
+	</head>
+	<body>
+		<nav> 
+			<a href="Landing_Page.html" class="logo">
+				<h1>
+					<span class="uni">Uni</span><span class="voyage">Voyage</span>
+				</h1>
+			</a>
 
-		<ul id="nav-menu">
-			<li class="nav item">
-				<a href="course_comparison.php" class="nav-link" id="nav-link" style="color: var(--secondary-color)">
-					Compare Courses
-				</a>
-			</li>
-			<li class="nav item">
-				<a href="discussion.html" class="nav-link" id="nav-link">
-					Discussion
-				</a>
-			</li>
-			<li class="nav item">
-				<a href="map.html" class="nav-link" id="nav-link">
-					Map
-				</a>
-			</li>
-			<li class="nav item">
-				<a href="profile.html" class="nav-link" id="nav-link">
-					My Profile
-				</a>
-			</li>
-		</ul>
-		
-		<div class="hamburger" id="hamburger">
-			<span class="row"></span>
-			<span class="row"></span>
-			<span class="row"></span>
-		</div>
-	</nav>
-	
-	<section class="banner" style="background-image: url('media/banner.jpg');">
-		<div class="title">
-			<h1 style="font-size:60px" > Compare McGill Classes to Schools of Interest </h1>
-			<p style="font-size:40px"> Use our search tool to explore how to fufill all your credits while you are abroad. </p>
-		</div>
-	
-		<form method="GET" action="Course_Comparison.php" class="search_box">
-		
-			<div class="uni_selector">
-				<label for="uni-choice">Choose a University to Compare to McGill:</label>
-				
-				<select name="university" id="university" required>
+			<ul id="nav-menu">
+				<li class="nav item">
+					<a href="course_comparison.php" class="nav-link" id="nav-link" style="color: var(--secondary-color)">
+						Compare Courses
+					</a>
+				</li>
+				<li class="nav item">
+					<a href="discussion.html" class="nav-link" id="nav-link">
+						Discussion
+					</a>
+				</li>
+				<li class="nav item">
+					<a href="map.html" class="nav-link" id="nav-link">
+						Map
+					</a>
+				</li>
+				<li class="nav item">
+					<a href="profile.html" class="nav-link" id="nav-link">
+						My Profile
+					</a>
+				</li>
+			</ul>
+
+			<div class="hamburger" id="hamburger">
+				<span class="row"></span>
+				<span class="row"></span>
+				<span class="row"></span>
+			</div>
+		</nav>
+
+		<section class="banner" style="background-image: url('media/banner.jpg');">
+			<div class="title">
+				<h1 style="font-size:60px"> Compare McGill Classes to Schools of Interest </h1>
+				<p style="font-size:40px"> Use our search tool to explore how to fufill all your credits while you are abroad. </p>
+			</div>
+
+			<form method="GET" action="course_comparison.php" class="search_box">
+				<div class="uni_selector">
+					<label for="university">Choose a University to Compare to McGill:</label>
+
+					<select name="university" id="university" required>
 						<option value="">Select a University</option>
-					<?php foreach ($universities as $uni) { ?>
-						<option 
-							value="<?php echo $uni['university_id']; ?>"
-								
-							<?php 
-								echo ($selected_uni == $uni['university_id']) 
-								? 'selected' 
-								: ''; 
-							?>
-						> <?php echo htmlspecialchars($uni['university_name']); ?>
-						
-						</option>
+						<?php while ($uni = $universities->fetch(PDO::FETCH_ASSOC)) { ?>
+							<option 
+								value="<?php echo $uni['university_id']; ?>"
+								<?php echo ($selected_uni == $uni['university_id']) ? 'selected' : ''; ?>
+							>
+								<?php echo htmlspecialchars($uni['university_name']); ?>
+							</option>
+						<?php } ?>
+					</select>
+				</div>
 
-					<?php } ?>
-				</select>
-			</div>
-			
-		
-			<div class="level_selector">
-				<label for="level_selector">Course Level:</label>
-				<select name="level" id="level">
-					<option value="0"> All Levels </option>
-					<option value="1"<?php if ($selected_level == 1) echo 'selected' ?>> 100  </option>
-					<option value="2" <?php if ($selected_level == 2)echo 'selected' ?>> 200 </option>
-					<option value="3" <?php if ($selected_level == 3) echo 'selected' ?>> 300 </option>
-					<option value="4" <?php if ($selected_level == 4) echo 'selected' ?>> 400 </option>
-					<option value="5" <?php if ($selected_level == 5)echo 'selected' ?>> 500  </option>
-				</select>
-			</div>
-			
-			<button  type="submit">Submit</button>
-	
-		</form>
-	</section>
-	
-	<section class="comparisons">
-		<?php 
-		if ($selected_uni > 0) {
+				<div class="level_selector">
+					<label for="level_selector">Course Level:</label>
+					<select name="level" id="level_selector">
+						<option value="0"> All Levels </option>
+						<option value="1" <?php if ($selected_level == 1) echo 'selected'; ?>> 100 </option>
+						<option value="2" <?php if ($selected_level == 2) echo 'selected'; ?>> 200 </option>
+						<option value="3" <?php if ($selected_level == 3) echo 'selected'; ?>> 300 </option>
+						<option value="4" <?php if ($selected_level == 4) echo 'selected'; ?>> 400 </option>
+						<option value="5" <?php if ($selected_level == 5) echo 'selected'; ?>> 500 </option>
+					</select>
+				</div>
 
-			$uni_name_query = $pdo->prepare(
-				"SELECT university_name FROM universities WHERE university_id = ?"
-			);
+				<button type="submit">Submit</button>
+			</form>
+		</section>
 
-			$uni_name_query->execute([$selected_uni]);
-			$uni_name = $uni_name_query->fetchColumn();
-			
-			echo "<h1>Course Comparisons</h1>";
-			echo "<p>McGill University vs. ". htmlspecialchars($uni_name ?? ""). "</p>";
-			
-			$sql = "
-				SELECT
-					mc.course_code AS mcgill_code,
-					mc.course_name AS mcgill_name,
-					tc.course_code AS target_code,
-					tc.course_name AS target_name,
-					cc.is_available
+		<section class="comparisons">
+			<?php 
+			if ($selected_uni > 0) {
 
-				FROM courses mc
+				$uni_name_query = $pdo->prepare(
+					"SELECT university_name FROM universities WHERE university_id = ?"
+				);
 
-				INNER JOIN course_comparisons cc
-					ON mc.course_id = cc.source_course_id
-					AND cc.target_university_id = ?
+				$uni_name_query->execute([$selected_uni]);
+				$uni_name = $uni_name_query->fetch(PDO::FETCH_ASSOC);
 
-				INNER JOIN course_equivalents ce
-					ON cc.comparison_id = ce.comparison_id
+				echo "<h1>Course Comparisons</h1>";
+				echo "<p>McGill University vs. " . htmlspecialchars($uni_name['university_name']) . "</p>";
 
-				INNER JOIN courses tc
-					ON ce.target_course_id = tc.course_id
+				$sql = "
+					SELECT
+						mc.course_code AS mcgill_code,
+						mc.course_name AS mcgill_name,
+						tc.course_code AS target_code,
+						tc.course_name AS target_name,
+						cc.is_available
+					FROM courses mc
 
-				WHERE mc.university_id = 1
-			";
-				
+					INNER JOIN course_comparisons cc
+						ON mc.course_id = cc.source_course_id
+						AND cc.target_university_id = ?
+
+					INNER JOIN course_equivalents ce
+						ON cc.comparison_id = ce.comparison_id
+
+					INNER JOIN courses tc
+						ON ce.target_course_id = tc.course_id
+
+					WHERE mc.university_id = 1
+				";
+
 				if ($selected_level > 0) {
-					$sql .="AND mc.level_ =?";
+					$sql .= " AND mc.level_ = ?";
 				}
-				
+
 				$sql .= " ORDER BY mc.level_, mc.course_code";
-				 
-				$stmt = $pdo->prepare($sql);
-				$params = [$selected_uni];
-				if ($selected_level > 0) {
-					$params[] = $selected_level;
-				}
-				$stmt->execute($params);
-				$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+				$stmt = $pdo->prepare($sql);
+
+				if ($selected_level > 0) {
+					$stmt->execute([$selected_uni, $selected_level]);
+				} else {
+					$stmt->execute([$selected_uni]);
+				}
+
+				$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 			?>
 
-        <div class="comparison-table">
+			<div class="comparison-table">
+				<table>
+					<thead>
+						<tr>
+							<th colspan="2">McGill University</th>
+							<th colspan="2">
+								<?php echo htmlspecialchars($uni_name['university_name']); ?>
+							</th>
+							<th>Status</th>
+						</tr>
 
-            <table>
+						<tr>
+							<th>Course</th>
+							<th>Title</th>
+							<th>Course</th>
+							<th>Title</th>
+							<th>Availability</th>
+						</tr>
+					</thead>
 
-                <thead>
-                    <tr>
-                        <th colspan="2">McGill University</th>
-                        <th colspan="2">
-                            <?php echo htmlspecialchars($uni_name ?? ""); ?>
-                        </th>
-                        <th>Status</th>
-                    </tr>
+					<tbody>
+					<?php
+					if (count($result) > 0) {
+						foreach ($result as $row) {
+					?>
+							<tr>
+								<td>
+									<?php echo htmlspecialchars($row['mcgill_code']); ?>
+								</td>
+								<td>
+									<?php echo htmlspecialchars($row['mcgill_name']); ?>
+								</td>
+								<td>
+									<?php
+									echo $row['target_code']
+										? htmlspecialchars($row['target_code'])
+										: "—";
+									?>
+								</td>
+								<td>
+									<?php
+									echo $row['target_name']
+										? htmlspecialchars($row['target_name'])
+										: "—";
+									?>
+								</td>
+								<td>
+									<?php if ($row['is_available'] === null) { ?>
+										<span class="not-reviewed">
+											Not Reviewed
+										</span>
+									<?php } elseif ($row['is_available']) { ?>
+										<span class="available">
+											Available
+										</span>
+									<?php } else { ?>
+										<span class="unavailable">
+											Not Available
+										</span>
+									<?php } ?>
+								</td>
+							</tr>
+					<?php
+						}
+					} else {
+						echo "<tr><td colspan='5'>No courses found.</td></tr>";
+					}
+					?>
+					</tbody>
+				</table>
+			</div>
 
-                    <tr>
-                        <th>Course</th>
-                        <th>Title</th>
-                        <th>Course</th>
-                        <th>Title</th>
-                        <th>Availability</th>
-                    </tr>
-                </thead>
+			<?php
+			} else {
+				echo "<h2>Select a university to view course comparisons.</h2>";
+			}
+			?>
+		</section>
 
-                <tbody>
+		<script>
+			const hamburger = document.getElementById('hamburger');
+			const navMenu = document.getElementById("nav-menu");
 
-                <?php
-
-                if ($results) {
-
-                    foreach ($results as $row) {
-
-                        ?>
-
-                        <tr>
-
-                            <!-- MCGILL COURSE -->
-
-                            <td>
-                                <?php echo htmlspecialchars($row['mcgill_code']); ?>
-                            </td>
-
-                            <td>
-                                <?php echo htmlspecialchars($row['mcgill_name']); ?>
-                            </td>
-
-
-                            <!-- INTERNATIONAL COURSE -->
-
-                            <td>
-                                <?php
-                                echo $row['target_code']
-                                    ? htmlspecialchars($row['target_code'])
-                                    : "—";
-                                ?>
-                            </td>
-
-                            <td>
-                                <?php
-                                echo $row['target_name']
-                                    ? htmlspecialchars($row['target_name'])
-                                    : "—";
-                                ?>
-                            </td>
-
-
-                            <!-- AVAILABILITY -->
-
-                            <td>
-
-                                <?php if ($row['is_available'] === null) { ?>
-
-                                    <span class="not-reviewed">
-                                        Not Reviewed
-                                    </span>
-
-                                <?php } elseif ($row['is_available']) { ?>
-
-                                    <span class="available">
-                                        Available
-                                    </span>
-
-                                <?php } else { ?>
-
-                                    <span class="unavailable">
-                                        Not Available
-                                    </span>
-
-                                <?php } ?>
-
-                            </td>
-
-                        </tr>
-
-                        <?php
-
-                    }
-
-                } else {
-
-                    echo "<tr><td colspan='5'>No courses found.</td></tr>";
-
-                }
-
-                ?>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <?php
-
-} else {
-
-    echo "<h2>Select a university to view course comparisons.</h2>";
-
-}
-
-?>
-
-</section>
-
-	
-	<footer></footer>
-	
-	<script>
-		const hamburger = document.getElementById('hamburger');
-		const navMenu = document.getElementById("nav-menu");
-
-		hamburger.addEventListener('click', () => {
-			hamburger.classList.toggle('is-active');
-			navMenu.classList.toggle('active');
-		});
-	</script>
-  </body>
+			hamburger.addEventListener('click', () => {
+				hamburger.classList.toggle('is-active');
+				navMenu.classList.toggle('active');
+			});
+		</script>
+	</body>
 </html>

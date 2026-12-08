@@ -5,7 +5,7 @@
 Page build by Antony Hu (261053771)
 */
 
-$host = getenv("UNIVOYAGE_DB_HOST") ?: "localhost";
+$host = getenv("UNIVOYAGE_DB_HOST") ?: "127.0.0.1";
 $port = getenv("UNIVOYAGE_DB_PORT") ?: "3306";
 $dbname = getenv("UNIVOYAGE_DB_NAME") ?: "comp-307-db";
 $username = getenv("UNIVOYAGE_DB_USER") ?: "cs307-user";

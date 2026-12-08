@@ -3,6 +3,8 @@
 
 AI USAGE: No generative AI was used for this page */
 
+require_once __DIR__ . "php/db_connect.php";
+
 $university = $_GET['university'] ?? 'mcgill-university'; //By default display McGill University's page if the university requested is not in the list below
 
 $universities = [
@@ -143,6 +145,23 @@ if (!isset($universities[$university])) {
 
 $currentUniversity = $universities[$university];
 
+$courseList = [];
+$coursesError = false;
+
+try {
+    $stmt = $pdo->prepare(
+        "SELECT course_code, course_name
+         FROM courses
+         WHERE university_id = ?
+         ORDER BY course_id"
+    );
+    $stmt->execute([(int) $currentUniversity['id']]);
+    $courseList = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Throwable $e) {
+    error_log("Course list failed: " . $e->getMessage());
+    $coursesError = true;
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -226,14 +245,10 @@ $currentUniversity = $universities[$university];
 
         <!-- Navigation Menu -->
     
-        <div class="tabs">
+        <div class="tab">
     
             <button class="tab active" onclick="openTab('courses', this)">
                 <b>Courses</b>
-            </button>
-    
-            <button class="tab" onclick="openTab('people', this)">
-                <b>People</b>
             </button>
     
         </div>
@@ -251,50 +266,23 @@ $currentUniversity = $universities[$university];
                     </tr>
                 </thead> 
                 <tbody id="courseRows">
-
+                    <?php if ($coursesError): ?>
+                    <tr><td colspan="2">Courses could not be loaded right now.</td></tr>
+                    <?php elseif (empty($courseList)): ?>
+                    <tr><td colspan="2">No courses available.</td></tr>
+                    <?php else: ?>
+                    <?php foreach ($courseList as $course): ?>
+                    <tr class="course">
+                    <td><?php echo htmlspecialchars($course['course_code']); ?></td>
+                    <td><?php echo htmlspecialchars($course['course_name']); ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                    <?php endif; ?>
                 </tbody>
             </table>
     
         </div>    
-    
-        <!--People (Friends and others)-->
-        <div id="people" class="people-tab tab-content">
-    
-            <h2>People</h2>
-            <p>See other users also interested in this university</p><br>
-            
-            <div class="search-bar">
-                <span class="search-icon">&#9906;</span>
-                <input type="text" placeholder="Find a user" id="userSearch">
-            </div>
-
-            <hr class="divider">
-    
-            <div id="friends-content">
-              <h3>Friends</h3>
-              <ul class="friends-list" id="friendsList">
-                <li class="user-list-item">
-                    <img src="media/post.jpg" class="profile-picture">
-                    <p class="user-name">Friend's Name</p>
-                    <button class="following-button">Following</button>
-                </li>
-              </ul>
-            </div>
-
-            <hr class="divider">
-
-            <div id="other-users">
-              <h3>Other Users</h3>
-              <ul class="users-list" id="usersList">
-                <li class="user-list-item">
-                    <img src="media/post.jpg" class="profile-picture">
-                    <p class="user-name">User's Name</p>
-                    <button class="follow-button">Add Friend</button>
-                </li>
-              </ul>
-            </div>
-    
-        </div>
+        
     
     </div>
     
@@ -345,43 +333,5 @@ $currentUniversity = $universities[$university];
 		});
 	</script>
 
-<script src="js/courses.js"></script>
-<script>
-    // ID comes from PHP, so the URL only needs ?university=slug
-    const universityID = <?php echo (int) $currentUniversity['id']; ?>;
-
-    function loadCourses() {
-        const courseRows = document.getElementById("courseRows");
-
-        const universityCourses = courses.filter(course =>
-            course.uni_id === universityID
-        );
-
-        courseRows.innerHTML = "";
-
-        if (universityCourses.length === 0) {
-            courseRows.innerHTML =
-                "<tr><td colspan='2'>No courses available.</td></tr>";
-            return;
-        }
-
-        universityCourses.forEach(course => {
-            const row = document.createElement("tr");
-            row.className = "course";
-
-            const code = document.createElement("td");
-            code.textContent = course.course_code;
-
-            const name = document.createElement("td");
-            name.textContent = course.course_name;
-
-            row.appendChild(code);
-            row.appendChild(name);
-            courseRows.appendChild(row);
-        });
-    }
-
-    loadCourses();
-</script>
   </body>
 </html>

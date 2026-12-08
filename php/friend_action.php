@@ -1,3 +1,13 @@
+<!--
+Page build by Antony Hu (261053771)
+
+AI Usage:
+Line 16-29 and 80-85 Generated using DeepSeek on Nov 30th, 2026.
+Prompt/Purpose: "my friend action endpoint is giving a json error, 
+how can i check if the request body is valid json and make sure php 
+always sends back a json error instead of breaking?"
+-->
+
 <?php
 session_start();
 require_once __DIR__ . "/db_connect.php";

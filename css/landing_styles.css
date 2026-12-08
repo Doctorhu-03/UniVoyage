@@ -1,97 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
-:root {
-	--normal-font:400;
-	--bold-font: 600;
-	--enhansed-font:900;
-	--primary-color: #427AA1;
-	--secondary-color: #ABE188;
-	--background-color: #F7F4F3;
-	--border-color: #EFE8E6;
-	--text-color: white;
-	--line-height: 1.5rem;
-}
+/*
+Page built by Mazdak Darvishi (261070452)
+
+Lines 62-68: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 16th, 2026.
+Prompt/Purpose: "How can I let a video play as a background for this part of the landing page."
+
+Lines 133-143: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 16th, 2026.
+Prompt/Purpose: "Re-write this code as if it was hidden. "
+
+-->
+*/
+
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  transition: var(--transition);
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	transition: var(--transition);
 }
 
 
  body {
-  font-family: "Raleway", Raleway;
-  background-color: --var(--background-color);
+	font-family: "Raleway", Raleway;
+	background-color: --var(--background-color);
  }
 
 
 section, header, footer {
-  width: 100%;        /* Ensures the section spans its own full row */
-  overflow: hidden;   /* Clips anything inside (like videos or large text) from spilling out */
-  /* Creates breathing room inside the section */
-}
+	width: 100%;
+	overflow: hidden;
 
-ul li {
-  list-style-type: none;
-}
-
-a {
-  text-decoration: none;
-  color: var(--primary-color);
-}
-
-a:hover {
-	color: var(--secondary-color);
-	cursor: pointer;
-
-}
-
-.uni {
-  color: var(--primary-color);
-}
-
-.voyage {
-  color: var(--secondary-color);
-}
-
-.plane {
-  color: var(--primary-color);
-}
-
-nav {
-  background: var(--border-color);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.5rem;
-  box-shadow: 2px 3px 2px var(--secondary-color);
-  position: sticky;
-  top: 0;
-  left: 0;
-  z-index: 3;
-}
-
-.logo {
-  font-size: 2rem;
-  font-weight: 500;
-}
-
-ul {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-li {
-	padding:1rem;
-	font-size:20px;
-}
-.nav-item {
-	margin-left: 2rem;
-}
-
-.nav-link {
-	font-weight: var(--bold-font);
 }
 
 .hero {
@@ -99,7 +36,6 @@ li {
 	align-items: center;
 	justify-content: space-between;
 	flex-direction: column;
-
 	width: 100%;
 	min-height: 700px;
 	margin: 0 auto;
@@ -133,29 +69,9 @@ li {
 
 .intro {
 	margin:2rem;
-	position:relative; /* Or position: absolute if you want exact top/left coordinates */
-	z-index:2; /* Higher number puts this layer on top of the video */
+	position:relative; 
+	z-index:2; 
 
-}
-
-.registration {
-    z-index: 2;
-    position: relative;
-    background-color: var(--background-color);
-    font-size:clamp(0.85rem, 1rem + 1vw, 1rem);
-    padding: 10px;
-    border-radius: 12px;
-	
-}
-
-.sign-in {
-	z-index: 2;
-    position: relative;
-    background-color: var(--background-color);
-    font-size:clamp(0.85rem, 1rem + 1vw, 1rem);
-    padding: 10px;
-    border-radius: 12px;
-	
 }
 
 .hero ul {
@@ -213,106 +129,38 @@ li {
 }
 @media (max-width: 768px) {
 
-    /* Hide menu initially */
-    nav ul {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: var(--background-color);
-        flex-direction: column;
-        align-items: center;
-        box-shadow: 2px 3px 5px gray;
-    }
+	/* Hide menu initially */
+	nav ul {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+		background-color: var(--background-color);
+		flex-direction: column;
+		align-items: center;
+		box-shadow: 2px 3px 5px gray;
+	}
 
-    nav ul.active {
-        display: flex;
-    }
+	nav ul.active {
+		display: flex;
+	}
 
-    nav ul li {
-        width: 100%;
-        padding: 1rem;
-    }
+	nav ul li {
+		width: 100%;
+		padding: 1rem;
+	}
 
-    nav .hamburger {
-        display: block;
-    }
+	nav .hamburger {
+		display: block;
+	}
 	
 	.hero {
-        flex-direction: column;
-    }
+		flex-direction: column;
+	}
 	
 	.parent {
 		display: flex;
 		flex-direction: column;
 	}
-}
-
-/* Hamburger Code - https://codepen.io/RRoberts/ */
-.hamburger {
-  display: none;
-}
-
-.hamburger .row{
-  width: 50px;
-  height: 5px;
-  background-color: var(--primary-color);
-  display: block;
-  margin: 8px auto;
-  -webkit-transition: all 0.3s ease-in-out;
-  -o-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-}
-
-.hamburger:hover{
-  cursor: pointer;
-}
-
-#hamburger.is-active{
-  -webkit-transform: rotate(90deg);
-  -ms-transform: rotate(90deg);
-  -o-transform: rotate(90deg);
-  transform: rotate(90deg);
-}
-
-#hamburger.is-active .row:nth-child(2){
-  -webkit-transition: none;
-  -o-transition: none;
-  transition: none;
-}
-
-#hamburger.row:nth-child(2){
-  -webkit-transition-delay: 0.3s;
-  -o-transition-delay: 0.3s;
-  transition-delay: 0.3s;
-}
-
-
-#hamburger.is-active .row:nth-child(2){
-  opacity: 0;
-}
-
-#hamburger.is-active .row:nth-child(1),
-#hamburger.is-active .row:nth-child(3){
-  width: 35px;
-  -webkit-transform-origin: right;
-  -moz-transform-origin: right;
-  -ms-transform-origin: right;
-  -o-transform-origin: right;
-  transform-origin: right;
-}
-
-#hamburger.is-active .row:nth-child(1){
-  -webkit-transform: translateY(15px) rotate(45deg);
-  -ms-transform: translateY(15px) rotate(45deg);
-  -o-transform: translateY(15px) rotate(45deg);
-  transform: translateY(15px) rotate(45deg);
-}
-
-#hamburger.is-active .row:nth-child(3){
-  -webkit-transform: translateY(-15px) rotate(-45deg);
-  -ms-transform: translateY(-15px) rotate(-45deg);
-  -o-transform: translateY(-15px) rotate(-45deg);
-  transform: translateY(-15px) rotate(-45deg);
 }

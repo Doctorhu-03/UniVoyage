@@ -32,7 +32,7 @@ SET time_zone = "+00:00";
 
 --
 -- Table structure for table `courses`
---
+-- Built by Mazdak Darvishi
 
 CREATE TABLE `courses` (
   `course_id` int(11) NOT NULL,
@@ -44,7 +44,7 @@ CREATE TABLE `courses` (
 
 --
 -- Dumping data for table `courses`
---
+-- Built by Mazdak Darvishi
 
 INSERT INTO `courses` (`course_id`, `university_id`, `level_`, `course_code`, `course_name`) VALUES
 (1, 1, 0, 'COMPXXX', 'Computer Science (Sci) XXX'),
@@ -383,7 +383,7 @@ INSERT INTO `courses` (`course_id`, `university_id`, `level_`, `course_code`, `c
 
 --
 -- Table structure for table `course_comparisons`
---
+-- Built by Mazdak Darvishi
 
 CREATE TABLE `course_comparisons` (
   `comparison_id` int(11) NOT NULL,
@@ -566,7 +566,7 @@ INSERT INTO `course_comparisons` (`comparison_id`, `source_course_id`, `target_u
 
 --
 -- Table structure for table `course_equivalents`
---
+-- Built by Mazdak Darvishi
 
 CREATE TABLE `course_equivalents` (
   `equivalent_id` int(11) NOT NULL,
@@ -848,7 +848,7 @@ INSERT INTO `course_equivalents` (`equivalent_id`, `comparison_id`, `target_cour
 
 --
 -- Table structure for table `universities`
---
+-- Built by Mazdak Darvishi
 
 CREATE TABLE `universities` (
   `university_id` int(11) NOT NULL,

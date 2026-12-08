@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const API_URL = 'discussion_api.php';
+  const API_URL = 'php/discussion_post.php';
   const LOGIN_URL = 'login.html'; // where to send people who aren't logged in
   const AVATAR = 'media/post.jpg';
 

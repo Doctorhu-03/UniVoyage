@@ -1,22 +1,3 @@
-<!-- 
- Page build by Antony Hu (261053771)
-
- AI Usage:
- Lines 274-301: Generated Using DeepSeek on Nov 19th, 2026
- Prompt/Purpose: "How can I make a Leaflet map zoom in when someone clicks 
- a university marker, then show that university’s details and nearby attractions?"
-
- Lines 432–449 Generated using DeepSeek on Nov 30th, 2026
- Prompt/Purpose: "Why no work? Is it bad http request or is my json bad?
- where do i add/show an error message if the map data cannot be loaded."
-
-
- External Libraries:
-    Leaflet.js (https://leafletjs.com/) for interactive maps
-External Map tiles:
-    OpenStreetMap (https://www.openstreetmap.org/) for map tiles
- -->
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -148,8 +129,11 @@ External Map tiles:
 let universities = [];
 
 
-// INITIALIZING MAP
+// INITIALIZE MAP
 
+// maxBounds stops vertical scrolling past the poles, while the huge
+// longitude range keeps horizontal scrolling effectively endless.
+// If it jumps on tall screens, change minZoom to 3.
 const map = L.map("map", {
     minZoom: 2,
     maxBounds: [[-85, -100000], [85, 100000]],
@@ -170,6 +154,7 @@ let inWorldView = true;
 let lastWorld = null;
 
 // Custom markers
+
 const universityIcon = L.divIcon({
     className: "university-marker",
     html: '<span class="marker-symbol">🎓</span>',
@@ -185,7 +170,8 @@ const attractionIcon = L.divIcon({
 });
 
 
-// MAP PINS (repeat on every copy of the world)
+// WORLD PINS (repeat on every copy of the world)
+
 function drawWorldPins(force = false) {
 
     const currentWorld = Math.round(map.getCenter().lng / 360);
@@ -225,7 +211,7 @@ map.on("moveend", () => {
 });
 
 
-// SHOW WORLD MAP
+// WORLD MAP
 
 function showWorldMap() {
 
@@ -244,7 +230,9 @@ function showWorldMap() {
 
     document.getElementById("world-panel").hidden = false;
     document.getElementById("city-panel").hidden = true;
+
     document.getElementById("sidebar-title").textContent = "Explore the World";
+
     document.getElementById("sidebar-description").textContent =
         "Discover universities offering exchange opportunities.";
 
@@ -252,6 +240,7 @@ function showWorldMap() {
 }
 
 // DISPLAY UNIVERSITY LIST
+
 function renderUniversityList(list) {
 
     const container = document.getElementById("university-list");
@@ -275,7 +264,8 @@ function renderUniversityList(list) {
     });
 }
 
-// SHOW CITY MAP
+// CITY MAP
+
 let selectedUniversity = null;
 
 function showCityMap(university) {
@@ -285,7 +275,6 @@ function showCityMap(university) {
     // Stop redrawing world pins while zoomed into a city
     inWorldView = false;
 
-    // Zoom into the university's location
     map.flyTo(university.coordinates, 13, {
         duration: 2
     });
@@ -326,14 +315,20 @@ function showCityMap(university) {
     document.getElementById("world-panel").hidden = true;
     document.getElementById("city-panel").hidden = false;
 
-    document.getElementById("sidebar-title").textContent = university.city;
-    document.getElementById("sidebar-description").textContent = university.country;
+    document.getElementById("sidebar-title").textContent =
+        university.city;
 
-    document.getElementById("university-name").textContent = university.name;
+    document.getElementById("sidebar-description").textContent =
+        university.country;
 
-    document.getElementById("university-location").textContent = university.city + ", " + university.country;
+    document.getElementById("university-name").textContent =
+        university.name;
 
-    document.getElementById("university-description").textContent = university.description;
+    document.getElementById("university-location").textContent =
+        university.city + ", " + university.country;
+
+    document.getElementById("university-description").textContent =
+        university.description;
 
     // Display attraction list
     const list = document.getElementById("attraction-list");
@@ -364,17 +359,23 @@ function showCityMap(university) {
     });
 }
 
-// SEARCH UNI FUNCTION
+// SEARCH FUNCTION
+
 document.getElementById("university-search")
 .addEventListener("input", function() {
 
-    // Filter universities based on search input
+    // Remove unnecessary spaces and convert to lowercase
     const search = this.value.trim().toLowerCase();
+
+    // Split search into individual words
     const searchTerms = search
         .split(/[,\s]+/)
         .filter(term => term.length > 0);
-        
+
+    // Find matching universities
     const results = universities.filter(university => {
+
+        // Combine searchable information
         const searchableText = (
             university.name + " " +
             university.city + " " +
@@ -414,12 +415,14 @@ document.querySelector(".profile-button")
             .toLowerCase()
             .replaceAll(" ", "-");
 
-        window.location.href = "uni_profile.php?university=" + uniName;
+        window.location.href =
+            "uni_profile.php?university=" + uniName;
     }
 
 });
 
 // MOBILE NAVIGATION
+
 const hamburger = document.getElementById("hamburger");
 const navMenu = document.getElementById("nav-menu");
 
@@ -428,7 +431,7 @@ hamburger.addEventListener("click", () => {
     navMenu.classList.toggle("active");
 });
 
-// Load map data from database
+// Load map data from the shared UniVoyage database.
 fetch("php/list_map_universities.php")
     .then(response => {
         if (!response.ok) {
@@ -445,7 +448,8 @@ fetch("php/list_map_universities.php")
     })
     .catch(error => {
         console.error("Unable to load map data:", error);
-        document.getElementById("sidebar-description").textContent = "Map data could not be loaded. Check the database connection and try again.";
+        document.getElementById("sidebar-description").textContent =
+            "Map data could not be loaded. Check the database connection and try again.";
     });
 
 </script>

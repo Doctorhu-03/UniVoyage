@@ -1,4 +1,12 @@
 <?php
+
+/* Page built by Lince Ketchate (261183147)
+AI USAGE:
+Lines 21-31 were generated using Claude AI. Prompt: "I want to make this page only accessible when a user is connected. 
+What would the PHP and JS look like for such a constraint?" 
+
+Lines 242-283 were generated using Claude AI. Prompt: "I have read that routing is necessary to distinguish the actions
+I want to be possible through this page. How do I implement it here?"*/
 session_start();
 require_once __DIR__ . "/db_connect.php";
 
@@ -9,7 +17,6 @@ if (!isset($_SESSION["user_id"])) {
 $user_id = (int) $_SESSION["user_id"];
 session_write_close(); 
 
-/* ---------- helpers ---------- */
 
 function respond(array $data, int $status = 200): void
 {
@@ -57,8 +64,8 @@ function post_exists(PDO $pdo, int $postId): bool
     return (bool) $stmt->fetchColumn();
 }
 
-/* ---------- actions ---------- */
 
+// Actions
 function list_posts(PDO $pdo, int $uid): void
 {
     $universities = $pdo->query("SELECT university_name FROM universities ORDER BY university_name")->fetchAll(PDO::FETCH_COLUMN);
@@ -249,7 +256,7 @@ if (($isRead && $method !== "GET") || (!$isRead && $method !== "POST")) {
 
 $input = [];
 if (!$isRead) {
-    // A cross-site HTML form can't set a custom header, so this blocks basic CSRF attempts
+
     if (($_SERVER["HTTP_X_REQUESTED_WITH"] ?? "") !== "fetch") {
         fail("Bad request.", 400);
     }
@@ -271,6 +278,6 @@ try {
         case "delete_reply": delete_reply($pdo, $user_id, $input); break;
     }
 } catch (Throwable $e) {
-    error_log("discussion_api: " . $e->getMessage()); // details go to the server log, not the browser
+    error_log("discussion_api: " . $e->getMessage());
     respond(["error" => "Server error. Please try again."], 500);
 }

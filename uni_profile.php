@@ -1,6 +1,9 @@
 <?php
+/* Page built by Lince Ketchate (261183147)
 
-$university = $_GET['university'] ?? 'mcgill-university';
+AI USAGE: No generative AI was used for this page */
+
+$university = $_GET['university'] ?? 'mcgill-university'; //By default display McGill University's page if the university requested is not in the list below
 
 $universities = [
 	

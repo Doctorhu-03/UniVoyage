@@ -1,0 +1,196 @@
+/*
+Page built by Mazdak Darvishi (261070452)
+
+Lines 62-68: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 16th, 2026.
+Prompt/Purpose: "How can I let a video play as a background for this part of the landing page."
+
+Lines 157-168: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 16th, 2026.
+Prompt/Purpose: "Re-write this code as if it was hidden. "
+
+Lines 84-85: Generated using ChatGPT (GPT-4o, OpenAI) on Novemnber 16th, 2026.
+Prompt/Purpose: "How do i allign these buttons into the middle of their parent div. "
+-->
+*/
+
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	transition: var(--transition);
+}
+
+
+ body {
+	font-family: "Raleway", Raleway;
+	background-color: --var(--background-color);
+ }
+
+
+section, header, footer {
+	width: 100%;
+	overflow: hidden;
+
+}
+
+.hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-direction: column;
+	width: 100%;
+	min-height: 700px;
+	margin: 0 auto;
+	position: relative;
+}
+
+.intro h1 {
+	font-size: clamp(2rem, 1.2rem + 3.5vw, 3.5rem);
+}
+
+.intro p {
+	font-size: clamp(1.5rem, 0.95rem + 0.25vw, 1.75rem);
+	color:white;
+}
+
+.filler {
+	color: white;
+}
+
+.pop {
+	color: var(--secondary-color);
+}
+
+.background-video {
+	position: absolute; 
+	width: 100%;
+	height: 850px;
+	object-fit: cover; /* Crops the video cleanly so it fills the box without stretching */
+	z-index: 1;
+}
+
+.intro {
+	margin:2rem;
+	position:relative; 
+	z-index:2; 
+
+}
+
+.intro-buttons {
+	position: absolute;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content:center;
+	gap: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+	width: fit-content;
+	margin-top: 25px;
+}
+
+.registration,
+.sign-in {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	padding: 10px 25px;
+	border-radius: 12px;
+	background-color: var(--background-color);
+	font-size: 3rem;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.hero ul {
+	display: flex;
+	gap: 45px; 
+	padding: 50px;
+}
+
+.parent {
+    min-height: 500px;
+	display: grid;
+	grid-gap: 1rem;
+	grid-template-columns: repeat(3, 1fr);
+	background-color: var(--background-color);
+	
+}
+
+.visual {
+    height: 200px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	padding: 2rem;
+	justify-content: space-between;
+	background-color: var(--primary-color);
+	margin: 2rem;
+	color:white;
+	align-items: center;
+	border-radius: 12px;
+}
+
+.card:hover {
+	cursor: pointer;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card h3 {
+	font-size: 40px;	
+}
+
+.card p {
+	font-size: 20px;
+}
+@media (max-width: 768px) {
+
+	/* Hide menu initially */
+	nav ul {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+		background-color: var(--background-color);
+		flex-direction: column;
+		align-items: center;
+		box-shadow: 2px 3px 5px gray;
+	}
+
+	nav ul.active {
+		display: flex;
+	}
+
+	nav ul li {
+		width: 100%;
+		padding: 1rem;
+	}
+
+	nav .hamburger {
+		display: block;
+	}
+	
+	.hero {
+		flex-direction: column;
+	}
+	
+	.parent {
+		display: flex;
+		flex-direction: column;
+	}
+}

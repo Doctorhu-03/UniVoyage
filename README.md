@@ -4,7 +4,7 @@ COMP 307 website project
 
 ## Local database setup
 
-Import `db/student_database.sql` into MySQL, then start the PHP server from the project folder:
+Import `db/univoyage.sql` into MySQL, then start the PHP server from the project folder:
 
 ```sh
 php -S localhost:8000

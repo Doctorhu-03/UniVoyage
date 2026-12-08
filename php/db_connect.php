@@ -4,23 +4,15 @@ $host = getenv("UNIVOYAGE_DB_HOST") ?: "localhost";
 $port = getenv("UNIVOYAGE_DB_PORT") ?: "3306";
 $dbname = getenv("UNIVOYAGE_DB_NAME") ?: "univoyage";
 $username = getenv("UNIVOYAGE_DB_USER") ?: "root";
-$password = getenv("UNIVOYAGE_DB_PASSWORD");
-if ($password === false) {
-    $password = "";
-}
+$password = getenv("UNIVOYAGE_DB_PASSWORD") ?: "";
 
 try {
     $pdo = new PDO(
         "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
         $username,
-        $password
+        $password,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
-
-    $pdo->setAttribute(
-        PDO::ATTR_ERRMODE,
-        PDO::ERRMODE_EXCEPTION
-    );
-
 } catch (PDOException $e) {
     error_log("UniVoyage database connection failed: " . $e->getMessage());
     http_response_code(500);

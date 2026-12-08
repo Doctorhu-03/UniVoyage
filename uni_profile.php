@@ -3,7 +3,7 @@
 $university = $_GET['university'] ?? 'mcgill-university';
 
 $universities = [
-
+	
     'mcgill-university' => [
         'name' => 'McGill University',
         'id' => 1,
@@ -84,7 +84,7 @@ $universities = [
         'description' => 'Founded in 1911, the University of Hong Kong is Hong Kong’s oldest and one of Asia’s most prestigious universities. With a strong commitment to academic excellence, innovation, and global engagement, HKU is dedicated to cultivating future leaders. Its diverse international community brings together students and scholars from around the world.'
     ],
 
-    'university-of-korea' => [
+    'korea-university' => [
         'name' => 'Korea University',
         'id' => 7,
         'location' => 'Seoul, South Korea',
@@ -92,7 +92,7 @@ $universities = [
         'description' => 'Founded in 1905, Korea University is one of South Korea’s oldest and most prestigious private universities. Guided by its founding principles of education for the nation and service to society, the university is committed to academic excellence, innovation, and global leadership. With a diverse international community and a strong emphasis on research and interdisciplinary learning, Korea University strives to cultivate talented individuals who will contribute to society and shape the future.'
     ],
 	
-    'carlos-III-university-of-madrid' => [
+    'university-carlos-iii-of-madrid' => [
         'name' => 'Carlos III University of Madrid',
         'id' => 8,
         'location' => 'Madrid, Spain',
@@ -116,14 +116,23 @@ $universities = [
         'description' => 'Founded in 1883, the University of Auckland is New Zealand’s largest and highest-ranked university, recognized for its commitment to academic excellence, research, and innovation. With a strong focus on sustainability, global engagement, and community impact, the university strives to create positive change through education and discovery.'
     ],
 
-    'university-of-Bologna' => [
+    'university-of-bologna' => [
         'name' => 'University of Bologna',
         'id' => 12,
         'location' => 'Bologna, Italy',
         'logo' => 'media/Uni Logos/Bologna logo.png',
         'description' => 'Founded in 1088, the University of Bologna is widely recognized as the oldest university in the Western world and one of Europe’s most historic academic institutions. Built on a tradition of independent thought, intellectual curiosity, and scholarly excellence, the university is dedicated to advancing knowledge through innovative teaching and research.'
     ],
+	
+    'university-of-copenhagen' => [
+        'name' => 'University of Copenhagen',
+        'id' => 9,
+        'location' => 'Copenhagen, Denmark',
+        'logo' => 'media/Uni Logos/Copenhagen logo.png',
+        'description' => 'Established in 1479, the University of Copenhagen is Denmark’s oldest university and one of Northern Europe’s leading research institutions. Driven by a commitment to academic freedom, scientific discovery, and societal progress, the university seeks to address complex global issues through education and research. Its internationally diverse academic community and interdisciplinary approach create an environment that encourages collaboration, critical thinking, and the pursuit of new ideas.'
+    ],
 ];
+
 
 if (!isset($universities[$university])) {
     $university = 'mcgill-university';

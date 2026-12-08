@@ -1,13 +1,9 @@
 <?php
 
-$conn = new mysqli("localhost","root","","course_comparison");
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+require_once __DIR__ . "/php/db_connect.php";
 
 $uni_query = "SELECT * FROM universities WHERE university_id != 1";
-$universities = $conn -> query($uni_query);
+$universities = $pdo->query($uni_query)->fetchAll(PDO::FETCH_ASSOC);
 
 $selected_uni = isset($_GET['university'])
     ? (int) $_GET['university']
@@ -82,7 +78,7 @@ $selected_level = isset($_GET['level'])
 				
 				<select name="university" id="university" required>
 						<option value="">Select a University</option>
-					<?php while ($uni = $universities->fetch_assoc()) { ?>
+					<?php foreach ($universities as $uni) { ?>
 						<option 
 							value="<?php echo $uni['university_id']; ?>"
 								
@@ -121,16 +117,15 @@ $selected_level = isset($_GET['level'])
 		<?php 
 		if ($selected_uni > 0) {
 
-			$uni_name_query = $conn->prepare(
+			$uni_name_query = $pdo->prepare(
 				"SELECT university_name FROM universities WHERE university_id = ?"
 			);
-			
-			$uni_name_query->bind_param("i", $selected_uni);
-			$uni_name_query->execute();
-			$uni_name = $uni_name_query->get_result()->fetch_assoc();
+
+			$uni_name_query->execute([$selected_uni]);
+			$uni_name = $uni_name_query->fetchColumn();
 			
 			echo "<h1>Course Comparisons</h1>";
-			echo "<p>McGill University vs. ". htmlspecialchars($uni_name['university_name']). "</p>";
+			echo "<p>McGill University vs. ". htmlspecialchars($uni_name ?? ""). "</p>";
 			
 			$sql = "
 				SELECT
@@ -161,17 +156,13 @@ $selected_level = isset($_GET['level'])
 				
 				$sql .= " ORDER BY mc.level_, mc.course_code";
 				 
-				$stmt = $conn->prepare($sql);
-
+				$stmt = $pdo->prepare($sql);
+				$params = [$selected_uni];
 				if ($selected_level > 0) {
-					$stmt->bind_param("ii", $selected_uni, $selected_level);
-				} else {
-					$stmt->bind_param("i", $selected_uni);
+					$params[] = $selected_level;
 				}
-
-				$stmt->execute();
-
-				$result = $stmt->get_result();
+				$stmt->execute($params);
+				$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 			?>
 
@@ -183,7 +174,7 @@ $selected_level = isset($_GET['level'])
                     <tr>
                         <th colspan="2">McGill University</th>
                         <th colspan="2">
-                            <?php echo htmlspecialchars($uni_name['university_name']); ?>
+                            <?php echo htmlspecialchars($uni_name ?? ""); ?>
                         </th>
                         <th>Status</th>
                     </tr>
@@ -201,9 +192,9 @@ $selected_level = isset($_GET['level'])
 
                 <?php
 
-                if ($result->num_rows > 0) {
+                if ($results) {
 
-                    while ($row = $result->fetch_assoc()) {
+                    foreach ($results as $row) {
 
                         ?>
 

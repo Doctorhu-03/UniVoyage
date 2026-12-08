@@ -3,7 +3,7 @@
 
   const API_URL = 'php/discussion_post.php';
   const LOGIN_URL = 'login.html'; // where to send people who aren't logged in
-  const AVATAR = 'media/post.jpg';
+  const avatarEl = document.getElementById('avatar');
 
   const form = document.getElementById('post-form');
   const input = document.getElementById('post-text');
@@ -77,6 +77,7 @@
     const data = await api('list');
     posts = data.posts;
     universities = data.universities;
+    avatarEl.textContent = initials(data.me);
     if (!pickerBuilt) {
       buildTagPicker();
       pickerBuilt = true;
@@ -85,6 +86,25 @@
   }
 
   /* ---------- helpers ---------- */
+
+  function initials(name) {
+    if (!name) return "?";
+
+    const words = name.split(" ");
+    let result = "";
+    let lettersAdded = 0;
+
+    for (let i = 0; i < words.length; i++) {
+        if (words[i] !== "") {
+            result += words[i][0].toUpperCase();
+            lettersAdded++;
+            if (lettersAdded === 2) break;
+        }
+    }
+
+    return result || "?";
+}
+
   function timeAgo(ts) {
     const s = Math.floor((Date.now() - ts) / 1000);
     if (s < 60) return 'just now';
@@ -180,13 +200,12 @@
   /* ---------- rendering posts ---------- */
   function renderMeta(author, ts) {
     const wrap = el('div', 'post-header');
-    const img = el('img', 'profile-picture');
-    img.src = AVATAR;
-    img.alt = '';
+    const avatar = el('div', 'profile-picture', initials(author));
+    avatar.setAttribute('aria-hidden', 'true');
     const meta = el('div', 'post-meta');
     meta.appendChild(el('span', 'post-author', author));
     meta.appendChild(el('span', 'post-time', timeAgo(ts)));
-    wrap.append(img, meta);
+    wrap.append(avatar, meta);
     return wrap;
   }
 

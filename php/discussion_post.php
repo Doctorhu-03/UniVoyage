@@ -126,7 +126,10 @@ function list_posts(PDO $pdo, int $uid): void
         }
     }
 
-    respond(["universities" => $universities, "posts" => array_values($posts)]);
+    $stmt = $pdo->prepare("SELECT name FROM users WHERE user_id = ?");
+    $stmt->execute([$uid]);
+    $me = (string) $stmt->fetchColumn();
+    respond(["universities" => $universities, "posts" => array_values($posts), "me" => $me]);
 }
 
 function create_post(PDO $pdo, int $uid, array $input): void

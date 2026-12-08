@@ -1,3 +1,5 @@
+/*Page built by Lince Ketchate (261183147)*/
+
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
 :root {
 	--normal-font:400;
@@ -25,9 +27,8 @@
  }
 
  section, header, footer {
-  width: 100%;        /* Ensures the section spans its own full row */
-  overflow: hidden;   /* Clips anything inside (like videos or large text) from spilling out */
-    /* Creates breathing room inside the section */
+  width: 100%;        
+  overflow: hidden; 
   }
 
 .container {
@@ -703,45 +704,9 @@ th {
         display: block;
     }
 	
-	.parent {
-		display: flex;
-		flex-direction: column;
-	}
-
     body {
         padding: 20px;
-    }
-
-    .uni-header {
-        flex-direction: column;
-    }
-
-    .uni-logo {
-        width: 180px;
-        height: 270px;
-        margin: auto;
-    }
-
-    .uni-info h1 {
-        font-size: 28px;
-    }
-
-    .tab {
-        font-size: 12px;
-        padding: 12px 2px;
-    }
-
-    .uni-name {
-        display: flex;
-        justify-content: center;
-        align-items:center;
-    }
-
-    .uni-location {
-        display: flex;
-        justify-content: center;
-        align-items:center;
-    }
+    }  
 }
 
 /* Hamburger Code - https://codepen.io/RRoberts/ */

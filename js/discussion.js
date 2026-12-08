@@ -1,8 +1,18 @@
+/* 
+Page built by Lince Ketchate (261183147)
+
+AI USAGE:
+Lines 11, 30-60 were generated using Claude AI. Prompt: "I want to make this page only accessible when a user is connected. 
+What would the PHP and JS look like for such a constraint?"
+
+Lines 147-177 were generated using Claude AI. Prompt: "How do I update the "Tag universities" tag when selecting? I want it to
+change as a click and unclick different values"*/
+
 (function () {
   'use strict';
 
   const API_URL = 'php/discussion_post.php';
-  const LOGIN_URL = 'login.html'; // where to send people who aren't logged in
+  const LOGIN_URL = 'Registration.html'; // If a user accesses this page without being logged in, they get redirected 
   const avatarEl = document.getElementById('avatar');
 
   const form = document.getElementById('post-form');
@@ -16,12 +26,12 @@
   const filterList = document.getElementById('filter-list');
   const clearBtn = document.getElementById('clear-filters');
 
-  let universities = []; // names, loaded from the server
+  let universities = [];
   let posts = [];
   let pickerBuilt = false;
   const openReplyForms = new Set();
   const activeFilters = new Set();
-  let pendingDelete = null; // id of the post awaiting delete confirmation
+  let pendingDelete = null; // ID of a post awaiting delete confirmation
 
   /* ---------- server communication ---------- */
   async function api(action, body) {
@@ -85,8 +95,8 @@
     renderAll();
   }
 
-  /* ---------- helpers ---------- */
 
+//Generate the avatar for each post. Function taken from Antony Hu (profile.html)
   function initials(name) {
     if (!name) return "?";
 
@@ -105,6 +115,7 @@
     return result || "?";
 }
 
+//Format the time at which posts were uploaded
   function timeAgo(ts) {
     const s = Math.floor((Date.now() - ts) / 1000);
     if (s < 60) return 'just now';
@@ -133,7 +144,7 @@
     return Array.isArray(post.tags) ? post.tags : [];
   }
 
-  /* ---------- tag picker (post box) ---------- */
+  
   function buildTagPicker() {
     universities.forEach((name) => {
       const label = el('label', 'tag-option');
@@ -150,6 +161,7 @@
     return Array.from(tagOptions.querySelectorAll('input:checked')).map((b) => b.value);
   }
 
+  //Update number displayed when tagging (before a post is submitted)
   function updateTagSummary() {
     const n = pickedTags().length;
     tagSummary.textContent = n ? 'Tags (' + n + ')' : 'Tag universities';
@@ -167,7 +179,7 @@
     }
   });
 
-  /* ---------- sidebar filter ---------- */
+  
   function renderSidebar() {
     filterList.replaceChildren();
     universities.forEach((name) => {
@@ -197,7 +209,7 @@
     renderAll();
   });
 
-  /* ---------- rendering posts ---------- */
+  
   function renderMeta(author, ts) {
     const wrap = el('div', 'post-header');
     const avatar = el('div', 'profile-picture', initials(author));
@@ -246,7 +258,7 @@
     actions.append(like, reply);
 
     if (post.mine) {
-      const confirming = pendingDelete === post.id;
+      const confirming = pendingDelete === post.id; //Must click twice to delete a post
       const del = el(
         'button',
         'action-btn delete-btn' + (confirming ? ' is-confirming' : ''),
@@ -296,10 +308,11 @@
   function renderPosts() {
     list.replaceChildren();
     if (!posts.length) {
-      list.appendChild(el('p', 'empty-state', 'No posts yet. Start the first discussion above.'));
+      list.appendChild(el('p', 'empty-state', 'No posts yet. Start the discussion!'));
       return;
     }
-    // A post shows if it has ANY of the selected tags
+
+    // A post shows if it has any of the selected tags
     const visible = activeFilters.size
       ? posts.filter((p) => tagsOf(p).some((t) => activeFilters.has(t)))
       : posts;
@@ -315,7 +328,7 @@
     renderPosts();
   }
 
-  /* ---------- new post ---------- */
+  
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const text = input.value.trim();
@@ -337,7 +350,7 @@
 
   input.addEventListener('input', () => showError(''));
 
-  /* ---------- actions on posts and replies ---------- */
+  /* ---------- Posts and Replies ---------- */
   list.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
@@ -416,7 +429,7 @@
     }
   });
 
-  /* ---------- start ---------- */
+  
   list.appendChild(el('p', 'empty-state', 'Loading posts…'));
   refresh().catch((err) => {
     list.replaceChildren(el('p', 'empty-state', 'Could not load posts.'));

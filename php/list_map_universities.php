@@ -1,5 +1,12 @@
 <?php
+/*
+Page build by Antony Hu (261053771)
 
+AI Usage:
+ Lines 51-57 Generated using DeepSeek on Nov 30th, 2026
+ Prompt/Purpose: "Why no work? Is it bad http request or is my json bad?
+ where do i add/show an error message if the map data cannot be loaded."
+*/ 
 header("Content-Type: application/json; charset=utf-8");
 require_once __DIR__ . "/db_connect.php";
 
